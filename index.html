@@ -78,6 +78,7 @@ h3{font-size:clamp(1.45rem,2.3vw,2.3rem);line-height:1;letter-spacing:-.04em}
 /* метка над заголовком: всегда на одном расстоянии от него */
 .tag{display:inline-block;background:#fff;color:var(--ink);font-size:12px;line-height:1.2;padding:3px 6px;letter-spacing:.01em;font-weight:500;text-transform:lowercase}
 .tag.inv{background:var(--ink);color:#fff}
+.tag.lil{background:var(--lil);color:var(--ink)}
 .tags{display:flex;flex-wrap:wrap;gap:4px}
 .bhead{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:0 0 .1em;margin-bottom:clamp(28px,3.4vw,44px)}
 .bhead h2{padding-bottom:.12em}
@@ -166,17 +167,10 @@ canvas.eat{display:block;margin:auto calc(-1*var(--edge)) 0;width:calc(100% + 2*
 
 /* 2. кейсы: бейджи и сетка в одном экране */
 .stage{scroll-margin-top:var(--head)}
-#filters{position:sticky;top:var(--head);z-index:30;background:#D4D4D4;border-bottom:1px solid #D4D4D4;transition:transform .3s ease,opacity .3s ease}
-#filters.gone{transform:translateY(-100%);opacity:0;pointer-events:none}
-#filters button[data-f="site"][aria-pressed="true"]{background:var(--accent);color:#fff}
-#filters button[data-f="site"][aria-pressed="true"] i{color:rgb(255 255 255 / .75)}
-#filters button[data-f="identity"][aria-pressed="true"]{background:var(--lil);color:var(--ink)}
-#filters button[data-f="content"][aria-pressed="true"]{background:var(--lime);color:var(--ink)}
-#filters button[data-f="identity"][aria-pressed="true"] i,#filters button[data-f="content"][aria-pressed="true"] i{color:rgb(13 13 13 / .6)}
-.panel{background:var(--card);margin:0 calc(-1*var(--edge));padding:28px var(--edge) calc(var(--edge) + 40px)}
+.panel{margin:0;padding:28px 0 clamp(84px,10vw,160px)}
 #contact{margin-top:0}
 .mosaic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
-.case{grid-column:span var(--span,4);background:var(--bg);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-width:0;padding:4px}
+.case{grid-column:span var(--span,4);background:#fff;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-width:0;padding:4px}
 .case[hidden]{display:none}
 .case.in{animation:stepin .4s ease both}
 @keyframes stepin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -188,9 +182,7 @@ canvas.eat{display:block;margin:auto calc(-1*var(--edge)) 0;width:calc(100% + 2*
 .case-body p{font-size:13px;line-height:1.4;color:var(--mute);max-width:52ch}
 .case .bars{border-radius:0 0 4px 4px;overflow:hidden}
 .case .bars.row{background:var(--line);gap:1px}
-.bar.cb{background:#fff;color:var(--ink);padding:14px 12px;font-size:14px;transition:color var(--ease)}
-.bar.wip{background:var(--bg);color:var(--mute);box-shadow:inset 0 0 0 1px #C8C8C8;border-radius:0 0 4px 4px;cursor:default;justify-content:center;transition:none}
-.case .bars.row:has(.wip){background:transparent}
+.bar.cb{background:var(--bg);color:var(--ink);padding:14px 12px;font-size:14px;transition:color var(--ease)}
 .invite{background:var(--ink);color:#fff}
 .invite-in{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:12px}
 .invite.wide .invite-in{flex-direction:row;justify-content:space-between;align-items:flex-end;gap:32px;min-height:220px}
@@ -295,8 +287,7 @@ canvas.dust{grid-area:pix;display:block;width:100%;height:100%;min-height:260px}
   .bar:hover{background:var(--ink)}
   .bar.ink:hover{background:var(--accent)}
   .hero .bar:not(.ink):hover{background:#fff;color:var(--accent)}
-  .bar.cb:not(.wip):hover{background:#fff;color:var(--accent)}
-  .bar.wip:hover{background:var(--bg);color:var(--mute)}
+  .bar.cb:hover{background:var(--bg);color:var(--accent)}
   .bar.go-cases:hover{background:var(--lil);color:var(--ink)}
   .bar.white:hover{background:var(--ink);color:#fff}
   .dark .bar:not(.ink):not(.white):hover,.foot .bar:hover,.menu .bar:hover{background:#fff;color:var(--ink)}
@@ -334,7 +325,7 @@ canvas.dust{grid-area:pix;display:block;width:100%;height:100%;min-height:260px}
   .seg{grid-auto-flow:row;grid-template-columns:1fr 1fr}
   .seg button{padding-top:14px;padding-bottom:14px;justify-content:space-between}
   .seg.main button{padding-top:18px;padding-bottom:18px;font-size:1.15rem}
-  .panel{padding:20px var(--edge) calc(var(--edge) + 20px)}
+  .panel{padding:20px 0 clamp(84px,10vw,160px)}
   .mosaic{display:flex;flex-direction:column;gap:12px}
   .invite.wide .invite-in{flex-direction:column;align-items:flex-start;min-height:0;gap:12px}
   .case h3{font-size:1.5rem}
@@ -434,12 +425,6 @@ canvas.dust{grid-area:pix;display:block;width:100%;height:100%;min-height:260px}
       <h2 id="h-cases">найдите задачу, похожую на&nbsp;вашу</h2>
     </div>
     <div class="stage" id="stage">
-      <div class="seg bleed" id="filters" role="group" aria-label="Фильтр кейсов">
-        <button type="button" data-f="all" aria-pressed="true">все <i class="num">5</i></button>
-        <button type="button" data-f="site" aria-pressed="false">сайты <i class="num">5</i></button>
-        <button type="button" data-f="identity" aria-pressed="false">фирстиль и&nbsp;печать <i class="num">2</i></button>
-        <button type="button" data-f="content" aria-pressed="false">контент <i class="num">3</i></button>
-      </div>
       <div class="panel">
       <div class="mosaic" id="mosaic">
         <article class="case" data-type="site">
@@ -458,9 +443,8 @@ canvas.dust{grid-area:pix;display:block;width:100%;height:100%;min-height:260px}
           <div class="bars flush row"><a class="bar cb" href="https://www.behance.net/gallery/212358379/sistema-proktoringa-ekzamus-rebrending" target="_blank" rel="noopener">кейс <svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a><a class="bar cb" href="https://ru.examus.net/" target="_blank" rel="noopener">сайт <svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></div>
         </article>
         <article class="case" data-type="site identity content">
-          <div class="cover"><img src="assets/v2/nura.webp" alt="Nura: первый экран сайта" width="706" height="439" loading="lazy" style="object-position:left top"><div class="tags"><span class="tag">сайт</span><span class="tag">фирстиль</span><span class="tag">контент</span><span class="tag">концепт</span></div></div>
+          <div class="cover"><img src="assets/v2/nura.webp" alt="Nura: первый экран сайта" width="706" height="439" loading="lazy" style="object-position:left top"><div class="tags"><span class="tag lil">в&nbsp;работе</span></div></div>
           <div class="case-body"><h3>nura</h3><p>бренд и&nbsp;сайт экосистемы устройств умного дома, которые заботятся о&nbsp;комфорте.</p></div>
-          <div class="bars flush row"><span class="bar cb wip">в&nbsp;работе</span></div>
         </article>
         <article class="case" data-type="site content">
           <div class="cover"><img src="assets/v2/enerjew.webp" alt="EnerJew: главная страница сайта" width="1200" height="785" loading="lazy" style="object-position:center 12%"><div class="tags"><span class="tag">сайт</span><span class="tag">tilda</span><span class="tag">контент</span></div></div>
@@ -656,46 +640,13 @@ canvas.dust{grid-area:pix;display:block;width:100%;height:100%;min-height:260px}
   all('a', menu).forEach(function(a){ a.addEventListener('click', function(){ setMenu(false, false); }); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && menu.classList.contains('open')) setMenu(false); });
 
-  /* ---------- кейсы: по бейджу остаются только подходящие карточки ---------- */
-  /* сетка без пустот: ряды по 2 или 3 кейса, обложки 16:9 */
-  var chips = all('#filters button'), cards = all('#mosaic .case[data-type]'), stage = $('stage');
+  /* ---------- кейсы: сетка без пустот, ряды по 2 или 3 кейса ---------- */
+  var cards = all('#mosaic .case[data-type]');
   var SPANS = {1:[6], 2:[6,6], 3:[4,4,4], 4:[6,6,6,6], 5:[6,6,4,4,4], 6:[4,4,4,4,4,4]};
-  function filter(f, animate){
-    var vis = cards.filter(function(c){
-      var ok = f === 'all' || c.dataset.type.split(' ').indexOf(f) >= 0;
-      c.hidden = !ok; c.classList.remove('odd-last'); return ok;
-    });
-    var sp = SPANS[vis.length] || [];
-    vis.forEach(function(c, i){
-      c.style.setProperty('--span', sp[i] || 4);
-      if (animate) { c.classList.remove('in'); void c.offsetWidth; c.classList.add('in'); }
-    });
-    if (vis.length % 2) vis[vis.length - 1].classList.add('odd-last');
-  }
-  chips.forEach(function(ch){
-    ch.addEventListener('click', function(){
-      chips.forEach(function(c){ c.setAttribute('aria-pressed', c === ch ? 'true' : 'false'); });
-      filter(ch.dataset.f, true);
-      var top = stage.getBoundingClientRect().top, head = document.querySelector('.top').offsetHeight;
-      if (top < head - 2) window.scrollTo({top: window.scrollY + top - head, behavior: reduce ? 'auto' : 'smooth'});
-    });
-  });
-  filter('all', false);
-
-  /* бейджи прилипают под шапкой и уходят, когда середина последнего кейса уже прошла под ними */
   (function(){
-    var bar = $('filters'), tick = false;
-    function upd(){
-      tick = false;
-      var vis = cards.filter(function(c){ return !c.hidden; }), last = vis[vis.length - 1];
-      if (!last) return;
-      var r = last.getBoundingClientRect(), line = document.querySelector('.top').offsetHeight + bar.offsetHeight;
-      bar.classList.toggle('gone', r.top + r.height / 2 < line);
-    }
-    window.addEventListener('scroll', function(){ if (!tick) { tick = true; requestAnimationFrame(upd); } }, {passive: true});
-    window.addEventListener('resize', upd);
-    chips.forEach(function(ch){ ch.addEventListener('click', function(){ setTimeout(upd, 450); }); });
-    upd();
+    var sp = SPANS[cards.length] || [];
+    cards.forEach(function(c, i){ c.style.setProperty('--span', sp[i] || 4); });
+    if (cards.length % 2) cards[cards.length - 1].classList.add('odd-last');
   })();
 
 })();
