@@ -772,6 +772,9 @@ html.is-loading .hero__text.is-active .hero__title,html.is-loading .hero__text.i
 .nav__sub{position:absolute;left:50%;top:100%;min-width:13.5rem;margin-top:.5rem;padding:.5rem;border-radius:1.25rem;display:flex;flex-direction:column;gap:.125rem;color:var(--ink);background:rgba(240,237,230,.86);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 1rem 2.5rem rgba(60,40,20,.14);opacity:0;visibility:hidden;transform:translate(-50%,-.375rem);transition:opacity .3s,transform .35s var(--ease),visibility .3s}
 .nav__sub::before{content:"";position:absolute;left:0;right:0;top:-.75rem;height:.75rem}
 .nav__dd:hover .nav__sub,.nav__dd:focus-within .nav__sub{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.nav__dd::after{content:"";position:absolute;left:-1.5rem;right:-1.5rem;top:100%;height:1.25rem}
+.nav__dd.is-open .nav__sub{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.nav__dd.is-open .nav__chev{transform:rotate(180deg)}
 .nav__dd.is-shut .nav__sub{opacity:0;visibility:hidden}
 .nav .nav__sub a{padding:.625rem .875rem;border-radius:.875rem;white-space:nowrap;transition:background-color .25s}
 .nav .nav__sub a::after{display:none}
@@ -3311,7 +3314,12 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
   })();
 
   /* ---------- «Поддержка» в шапке: подменю закрывается после выбора ---------- */
-  d.addEventListener('click',function(e){ var a=e.target.closest('.nav__dd a'); if(a) setTimeout(function(){ a.blur(); var dd=a.closest('.nav__dd'); dd.classList.add('is-shut'); setTimeout(function(){dd.classList.remove('is-shut')},600) },0) });
+  d.addEventListener('click',function(e){ var a=e.target.closest('.nav__dd a'); if(a) setTimeout(function(){ a.blur(); var dd=a.closest('.nav__dd'); dd.classList.remove('is-open'); dd.classList.add('is-shut'); setTimeout(function(){dd.classList.remove('is-shut')},600) },0) });
+  /* выпадающее меню не закрывается сразу, если мышь на миг вышла за край */
+  $$('.nav__dd').forEach(function(dd){ var t=0;
+    dd.addEventListener('pointerenter',function(e){ if(e.pointerType!=='mouse') return; clearTimeout(t); if(!dd.classList.contains('is-shut')) dd.classList.add('is-open') });
+    dd.addEventListener('pointerleave',function(e){ if(e.pointerType!=='mouse') return; clearTimeout(t); t=setTimeout(function(){ dd.classList.remove('is-open') },350) });
+  });
 
   /* ---------- карусели ---------- */
   function bindScroller(id){
