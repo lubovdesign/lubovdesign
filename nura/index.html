@@ -831,6 +831,7 @@ html.is-loading .hero__text.is-active .hero__title,html.is-loading .hero__text.i
 .hint .lead{margin-top:1rem}
 .hint__btns{display:flex;gap:.5rem}
 .hint__btns .btn{flex:1}
+.hint__btns .btn[hidden]{display:none}
 
 /* ---------- товар ---------- */
 .pd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:start}
@@ -2044,7 +2045,7 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
   <div class="pgrid" id="catGrid"></div>
   <div class="hint">
     <div><h2 class="h2">Не знаете, с чего начать?</h2><p class="lead">Соберём набор под вашу квартиру и привычки. Или начните с готового: устройства в наборах уже объединены в сценарий</p></div>
-    <div class="hint__btns"><a class="btn btn--dark" href="#catalog-sets">Готовые наборы</a><a class="btn btn--line" href="#support-contacts">Спросить совет</a></div>
+    <div class="hint__btns"><a class="btn btn--dark" id="hintSets" href="#catalog-sets">Готовые наборы</a><a class="btn btn--line" href="#support-contacts">Спросить совет</a></div>
   </div>
 </div>
 
@@ -2489,6 +2490,7 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
     else if(catState.sort==='desc') list.sort(function(a,b){return b.pr-a.pr});
     else list.sort(function(a,b){return a.rank-b.rank});
     $('#catGrid').innerHTML=list.map(function(p){return card(p,true)}).join('');
+    $('#hintSets').hidden=catState.cat==='sets';
     $('#catCount').textContent=list.length+' '+plural(list.length,'товар','товара','товаров');
   }
   $('#catSort').addEventListener('change',function(e){catState.sort=e.target.value; renderCatalog()});
