@@ -47,6 +47,7 @@ h1,h2,h3,p,ul,ol,figure,blockquote{margin:0;padding:0}
 ul,ol{list-style:none}
 h1,h2,h3{font-weight:400;letter-spacing:-.026em;text-wrap:balance}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:.5rem}
+a,button,label,summary,[role="link"],[role="button"]{-webkit-tap-highlight-color:transparent}
 .wrap{padding-inline:var(--gut)}
 .sec{padding-top:var(--sec)}
 .accent{background:linear-gradient(90deg,var(--accent-soft) 0%,var(--accent) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -984,6 +985,11 @@ textarea.inp{height:auto;min-height:6.5rem;padding:.875rem 1.125rem;resize:verti
 /* ---------- тост ---------- */
 .toast{position:fixed;left:50%;bottom:1.5rem;z-index:60;display:flex;align-items:center;gap:1rem;max-width:calc(100vw - 2rem);padding:.5rem .5rem .5rem 1.25rem;border-radius:99rem;background:var(--ink);color:var(--glass);font-size:.875rem;box-shadow:0 1rem 2.5rem rgba(30,20,10,.25);transform:translate(-50%,200%);transition:transform .6s var(--ease)}
 .toast.is-on{transform:translate(-50%,0)}
+.toast{width:max-content}
+.toast.toast--card{flex-direction:column;align-items:stretch;gap:1rem;width:min(21rem,calc(100vw - 2rem));padding:1.25rem;border-radius:var(--r-md);line-height:1.35}
+.toast.toast--card span{white-space:normal;overflow:visible;color:rgba(240,237,230,.72)}
+.toast.toast--card b{display:block;margin-bottom:.25rem;font-size:1rem;font-weight:500;color:var(--glass)}
+.toast.toast--card a{justify-content:center;height:2.75rem;font-size:.875rem}
 .toast span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .toast a{flex:none;display:inline-flex;align-items:center;height:2.25rem;padding:0 1rem;border-radius:99rem;background:var(--glass);color:var(--ink);font-weight:500;font-size:.8125rem}
 
@@ -1529,7 +1535,7 @@ html[data-page="about"] .footer{position:relative;z-index:1;margin-top:calc(var(
 [data-view="app"] .sec-head--center .lead{max-width:36rem}
 @media (max-width:699px){
   .num__t{min-height:3.75em}
-  .road{clip-path:inset(0 -3rem 0 -3rem)}
+  .road{clip-path:none}
   .trio .perk{min-height:0}
   .snav{grid-template-columns:repeat(2,minmax(0,1fr))}
   .snav a{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:.75rem;height:auto;min-height:6.5rem;padding:.875rem 1rem 1rem;border-radius:var(--r-md);font-size:.9375rem;line-height:1.15}
@@ -1564,7 +1570,14 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
   .prin .perk{min-height:0;padding:3.5rem 1.25rem 1.25rem}
   .block-head--road{text-align:center}
   .road li::before,.road li::after{display:none}
-  .road{clip-path:inset(0 -3rem 0 -3rem)}
+  .road{clip-path:none}
+  .road::before{top:calc(var(--dot)/2);left:50%;width:1rem;margin-left:-.5rem;transform:none;
+    background:radial-gradient(closest-side,rgba(220,104,57,.95),rgba(237,166,136,.5) 45%,rgba(237,166,136,0)) 50% -7rem/1rem 7rem no-repeat,
+      repeating-linear-gradient(180deg,var(--ink-3) 0 .4rem,transparent .4rem .75rem) 50% 0/2px 100% no-repeat;
+    animation:roadYb 4s linear infinite}
+  @keyframes roadYb{from{background-position:50% -7rem,50% 0}to{background-position:50% var(--road-h,60rem),50% 0}}
+  .road::after{display:none}
+  .road__ln{background:none}
 }
 [data-view="about"] .reel{padding-bottom:calc(var(--sec)*.9 + var(--r-xl) + 5rem)}
 [data-view="about"] .reel__bg img{object-position:50% 62%}
@@ -1950,7 +1963,7 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
     <div class="app__text">
       <h2 class="h2">Управляйте техникой, климатом, безопасностью и светом <span class="accent">из&nbsp;приложения</span></h2>
       <p class="lead">Управляйте светом, климатом, безопасностью и техникой из одного приложения или голосом. Настройте сценарии для утра, вечера, сна</p>
-      <div class="app__btns"><a class="btn btn--line" href="#app">Скачать на iOS</a><a class="btn btn--line" href="#app">Скачать на Android</a></div>
+      <div class="app__btns"><a class="btn btn--line" href="#app" data-demo>Скачать на iOS</a><a class="btn btn--line" href="#app" data-demo>Скачать на Android</a></div>
     </div>
     <div class="app__pic"><img src="img/phone-new.webp" alt="Приложение Nura Home на экране смартфона" width="1400" height="1309"></div>
   </div>
@@ -2182,7 +2195,7 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
       <div class="app__text">
         <h1 class="h2">Весь дом <span class="accent">в&nbsp;одном приложении</span></h1>
         <p class="lead">Управляйте светом, климатом, безопасностью и техникой из одного приложения или голосом. Настройте сценарии для утра, вечера, сна</p>
-        <div class="app__btns"><a class="btn btn--line" href="#app">Скачать на iOS</a><a class="btn btn--line" href="#app">Скачать на Android</a></div>
+        <div class="app__btns"><a class="btn btn--line" href="#app" data-demo>Скачать на iOS</a><a class="btn btn--line" href="#app" data-demo>Скачать на Android</a></div>
       </div>
       <div class="app__pic"><img src="img/phone-new.webp" alt="Приложение Nura Home на экране смартфона" width="1400" height="1309"></div>
     </div>
@@ -2223,20 +2236,14 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
       <article class="chan__card soft" data-rise style="--i:0">
         <span class="perk__ico"><svg class="icon"><use href="#i-send"/></svg></span>
         <div class="chan__info"><h2>Telegram</h2><p>Ответ за пару минут, можно прислать фото или видео</p></div>
-        <div class="chan__act"><button type="button" class="copy copy--light" data-copy="@nura_home_help_bot" aria-label="Скопировать: @nura_home_help_bot"><span class="copy__txt">@nura_home_help_bot</span><span class="copy__ico" aria-hidden="true"><svg class="icon icon--copy"><use href="#i-copy"/></svg><svg class="icon icon--ok"><use href="#i-ok"/></svg></span></button><a class="btn btn--dark" href="https://t.me/nura_home_help_bot" target="_blank" rel="noopener">Написать в Telegram</a></div>
+        <div class="chan__act"><button type="button" class="copy copy--light" data-copy="@nura_home_help_bot" aria-label="Скопировать: @nura_home_help_bot"><span class="copy__txt">@nura_home_help_bot</span><span class="copy__ico" aria-hidden="true"><svg class="icon icon--copy"><use href="#i-copy"/></svg><svg class="icon icon--ok"><use href="#i-ok"/></svg></span></button><a class="btn btn--dark" href="https://t.me/nura_home_help_bot" data-demo>Написать в Telegram</a></div>
       </article>
       <article class="chan__card soft" data-rise style="--i:1">
         <span class="perk__ico"><svg class="icon"><use href="#i-mail"/></svg></span>
         <div class="chan__info"><h2>Почта</h2><p>Для подробных вопросов, документов и возвратов</p></div>
-        <div class="chan__act"><button type="button" class="copy copy--light" data-copy="help@nura.home" aria-label="Скопировать: help@nura.home"><span class="copy__txt">help@nura.home</span><span class="copy__ico" aria-hidden="true"><svg class="icon icon--copy"><use href="#i-copy"/></svg><svg class="icon icon--ok"><use href="#i-ok"/></svg></span></button><a class="btn btn--line" href="mailto:help@nura.home">Написать письмо</a></div>
+        <div class="chan__act"><button type="button" class="copy copy--light" data-copy="help@nura.home" aria-label="Скопировать: help@nura.home"><span class="copy__txt">help@nura.home</span><span class="copy__ico" aria-hidden="true"><svg class="icon icon--copy"><use href="#i-copy"/></svg><svg class="icon icon--ok"><use href="#i-ok"/></svg></span></button><a class="btn btn--line" href="mailto:help@nura.home" data-demo>Написать письмо</a></div>
       </article>
     </div>
-    <nav class="snav" aria-label="Разделы поддержки">
-      <a class="btn btn--line" href="#support-delivery">Доставка и оплата<svg class="icon snav__go"><use href="#i-arrow"/></svg></a>
-      <a class="btn btn--line" href="#support-warranty">Гарантия и возврат<svg class="icon snav__go"><use href="#i-arrow"/></svg></a>
-      <a class="btn btn--line" href="#support-faq">Вопросы и ответы<svg class="icon snav__go"><use href="#i-arrow"/></svg></a>
-      <a class="btn btn--line" href="#support-contacts">Написать нам<svg class="icon snav__go"><use href="#i-arrow"/></svg></a>
-    </nav>
   </div>
   <section class="sec wrap" id="support-delivery">
     <div class="block-head"><h2 class="h2" data-rise>Доставка <span class="accent">и оплата</span></h2><p class="lead" data-rise>Оплатить заказ можно онлайн картой или через СБП, а также картой или наличными при получении</p></div>
@@ -2276,12 +2283,12 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
       <article class="chan__card soft" data-rise style="--i:1">
         <span class="perk__ico"><svg class="icon"><use href="#i-send"/></svg></span>
         <div class="chan__info"><h2>Telegram</h2><p>Ответ за пару минут, можно прислать фото или видео</p></div>
-        <div class="chan__act"><button type="button" class="copy copy--light" data-copy="@nura_home_help_bot" aria-label="Скопировать: @nura_home_help_bot"><span class="copy__txt">@nura_home_help_bot</span><span class="copy__ico" aria-hidden="true"><svg class="icon icon--copy"><use href="#i-copy"/></svg><svg class="icon icon--ok"><use href="#i-ok"/></svg></span></button><a class="btn btn--dark" href="https://t.me/nura_home_help_bot" target="_blank" rel="noopener">Написать в Telegram</a></div>
+        <div class="chan__act"><button type="button" class="copy copy--light" data-copy="@nura_home_help_bot" aria-label="Скопировать: @nura_home_help_bot"><span class="copy__txt">@nura_home_help_bot</span><span class="copy__ico" aria-hidden="true"><svg class="icon icon--copy"><use href="#i-copy"/></svg><svg class="icon icon--ok"><use href="#i-ok"/></svg></span></button><a class="btn btn--dark" href="https://t.me/nura_home_help_bot" data-demo>Написать в Telegram</a></div>
       </article>
       <article class="chan__card soft" data-rise style="--i:2">
         <span class="perk__ico"><svg class="icon"><use href="#i-mail"/></svg></span>
         <div class="chan__info"><h2>Почта</h2><p>Для подробных вопросов, документов и возвратов</p></div>
-        <div class="chan__act"><button type="button" class="copy copy--light" data-copy="help@nura.home" aria-label="Скопировать: help@nura.home"><span class="copy__txt">help@nura.home</span><span class="copy__ico" aria-hidden="true"><svg class="icon icon--copy"><use href="#i-copy"/></svg><svg class="icon icon--ok"><use href="#i-ok"/></svg></span></button><a class="btn btn--line" href="mailto:help@nura.home">Написать письмо</a></div>
+        <div class="chan__act"><button type="button" class="copy copy--light" data-copy="help@nura.home" aria-label="Скопировать: help@nura.home"><span class="copy__txt">help@nura.home</span><span class="copy__ico" aria-hidden="true"><svg class="icon icon--copy"><use href="#i-copy"/></svg><svg class="icon icon--ok"><use href="#i-ok"/></svg></span></button><a class="btn btn--line" href="mailto:help@nura.home" data-demo>Написать письмо</a></div>
       </article>
       <article class="chan__card soft" data-rise style="--i:3">
         <span class="perk__ico"><svg class="icon"><use href="#i-store"/></svg></span>
@@ -2338,9 +2345,9 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
         <div class="fcol"><h3>Поддержка</h3><ul><li><a href="#support-delivery">Доставка и оплата</a></li><li><a href="#support-warranty">Гарантия и возврат</a></li><li><a href="#support-faq">Вопросы и ответы</a></li><li><a href="#support-contacts">Контакты</a></li></ul></div>
       </div>
       <ul class="fsocial" aria-label="Соцсети Nura Home">
-        <li><a class="social" role="link" tabindex="0">Telegram<span class="copy__ico" aria-hidden="true"><svg class="icon"><use href="#i-go"/></svg></span></a></li>
-        <li><a class="social" role="link" tabindex="0">ВКонтакте<span class="copy__ico" aria-hidden="true"><svg class="icon"><use href="#i-go"/></svg></span></a></li>
-        <li><a class="social" role="link" tabindex="0">YouTube<span class="copy__ico" aria-hidden="true"><svg class="icon"><use href="#i-go"/></svg></span></a></li>
+        <li><a class="social" role="link" tabindex="0" data-demo>Telegram<span class="copy__ico" aria-hidden="true"><svg class="icon"><use href="#i-go"/></svg></span></a></li>
+        <li><a class="social" role="link" tabindex="0" data-demo>ВКонтакте<span class="copy__ico" aria-hidden="true"><svg class="icon"><use href="#i-go"/></svg></span></a></li>
+        <li><a class="social" role="link" tabindex="0" data-demo>YouTube<span class="copy__ico" aria-hidden="true"><svg class="icon"><use href="#i-go"/></svg></span></a></li>
       </ul>
     </div>
   </div>
@@ -3009,12 +3016,24 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
     if(cur==='checkout') renderOrderSum();
   }
   function bump(){cartN.classList.add('is-bump'); setTimeout(function(){cartN.classList.remove('is-bump')},260); $('#header').classList.remove('is-hidden')}
-  function say(text,href,label){
+  function say(text,href,label,ms,card){
     if(!toast){toast=d.createElement('div'); toast.className='toast'; toast.setAttribute('role','status'); d.body.appendChild(toast)}
-    toast.innerHTML='<span>'+text+'</span><a href="'+(href||'#cart')+'"'+(href==='#login'?' data-login':'')+'>'+(label||'В корзину')+'</a>';
+    var ext=/^https?:/.test(href||'');
+    toast.classList.toggle('toast--card',!!card);
+    toast.innerHTML='<span>'+text+'</span><a href="'+(href||'#cart')+'"'+(href==='#login'?' data-login':'')+(ext?' target="_blank" rel="noopener"':'')+'>'+(label||'В корзину')+'</a>';
     clearTimeout(toastT); requestAnimationFrame(function(){toast.classList.add('is-on')});
-    toastT=setTimeout(function(){toast.classList.remove('is-on')},3200);
+    toastT=setTimeout(function(){toast.classList.remove('is-on')},ms||3200);
   }
+  /* кнопки, которые в концепте никуда не ведут: подсказка про портфолио */
+  function demoSay(){ say('<b>Это проект для портфолио</b>Магазин, приложение и&nbsp;контакты здесь ненастоящие','https://lyubov.site/','Сайт автора',6000,true) }
+  d.addEventListener('click',function(e){
+    var t=e.target.closest('[data-demo],[data-copy]'); if(!t) return;
+    if(t.hasAttribute('data-demo')) e.preventDefault();
+    demoSay();
+  });
+  d.addEventListener('keydown',function(e){
+    if(e.key!=='Enter') return; var t=e.target.closest&&e.target.closest('[data-demo]:not([href])'); if(t){ e.preventDefault(); t.click() }
+  });
   function toggleFav(id,btn){
     if(!user){ pendingFav=id; openLogin('fav'); return }
     var i=favs.indexOf(id), on=i<0; if(on) favs.unshift(id); else favs.splice(i,1);
