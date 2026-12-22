@@ -1628,6 +1628,179 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
 @media (max-width:699px){.dcard{gap:1.25rem}}
 @media (max-width:400px){.num__t{font-size:.8125rem}}
 @media (max-width:360px){.num{padding:1rem}.num__t{font-size:.75rem}}
+
+/* ---------- 22.12: город, избранное без входа, вход по коду, профиль ---------- */
+html:not(.is-inner) .header{position:absolute;transition:none}
+html:not(.is-inner) .header::before{transition:none}
+html:not(.is-inner) .header.is-solid,html.menu-open .header{position:fixed}
+.header.is-drop{animation:hdrIn .5s var(--ease) both}
+.header.is-lift{animation:hdrOut .26s ease-in both}
+@keyframes hdrIn{from{transform:translateY(-105%)}to{transform:none}}
+@keyframes hdrOut{from{transform:none}to{transform:translateY(-105%)}}
+.header.is-solid .ctip,.menu-open .ctip{display:none}
+.header{column-gap:.75rem}
+.pd__info .h1{margin-top:0}
+/* на телефоне ховер залипает после тапа: снятый товар должен снова выглядеть как плюсик */
+@media (hover:none){.add:not(.is-added):hover{background:var(--glass);color:var(--ink);transform:none}}
+/* десктоп: фото и миниатюры целиком помещаются на первый экран */
+@media (min-width:1100px){
+  .pd__gallery{--gh:max(23rem,calc(100svh - 14rem));--g:.5rem;container-type:inline-size}
+  .pd__media{width:100%;max-height:var(--gh)}
+  .pd__gallery:not(.has-thumbs){--gh:max(30rem,calc(100svh - 14rem))}
+  /* пять квадратных миниатюр с зазорами ровно в высоту фото: ширина столбика считается из ширины галереи и высоты экрана */
+  .has-thumbs .pd__media,.has-thumbs .pd__thumbs{--th:min(calc((100cqw*.986 - var(--g)*4.986)/5.986),calc((var(--gh) - var(--g)*4)/5))}
+  .has-thumbs .pd__media{width:auto;margin-left:calc(var(--th) + var(--g));height:calc(var(--th)*5 + var(--g)*4);aspect-ratio:auto;max-height:none}
+  .has-thumbs .pd__thumbs{position:absolute;left:0;top:0;width:var(--th);margin:0;flex-direction:column;gap:var(--g)}
+  .pd__thumb{width:100%;border-radius:1.25rem}
+}
+.pd__zoom{position:absolute;inset:0;z-index:1;width:100%;height:100%;cursor:zoom-in}
+.pd__zoom:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;border-radius:inherit}
+.pd__nav,.zm__nav{position:absolute;right:1.25rem;bottom:1.25rem;z-index:2;display:flex;gap:.375rem}
+.pd__nav .round:first-child .icon,.zm__nav .round:first-child .icon{transform:rotate(180deg)}
+.pop--zoom{padding:0}
+.pop--zoom .pop__box{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border-radius:0;overflow:hidden;background:var(--bg)}
+.zm__stage{position:absolute;inset:0;display:flex;padding:1.5rem;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+.zm__stage::-webkit-scrollbar{display:none}
+.zm__stage img{flex:none;margin:auto;max-width:100%;max-height:100%;border-radius:var(--r-md);cursor:zoom-in}
+.zm__stage.is-zoomed{padding:0}
+.zm__stage.is-zoomed img{max-width:none;max-height:none;border-radius:0;cursor:zoom-out}
+.zm__n{position:absolute;left:1.5rem;bottom:1.5rem;z-index:2;padding:.5rem .875rem;border-radius:99rem;background:var(--glass);font-size:.8125rem;line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums}
+.pop--zoom .cp__x{position:absolute;left:auto;right:1.25rem;top:1.25rem;z-index:2}
+@media (hover:none){.pd__nav .round:hover,.zm__nav .round:hover{background:var(--glass);color:var(--ink);transform:none}}
+@media (max-width:699px){.pd__thumbs{display:none}.pd__nav{right:.875rem;bottom:.875rem}.zm__stage{padding:0}.zm__stage img{border-radius:0}.zm__n{left:var(--gut)}.zm__nav{right:var(--gut)}}
+@media (min-width:1100px){.header{grid-template-columns:auto 1fr auto}.header .nav{margin-left:3.75rem}}
+.cwrap{position:relative;min-width:0}
+.hcity{display:flex;align-items:center;gap:.4375rem;height:2.375rem;max-width:11rem;padding:0 1rem 0 .75rem;border-radius:99rem;font-size:.8125rem;letter-spacing:-.012em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.42);transition:transform .4s var(--ease),background-color .3s}
+.hcity:hover{transform:translateY(-1px);background-color:rgba(255,255,255,.12)}
+.header.is-solid .hcity,.is-inner .hcity,.menu-open .hcity{box-shadow:inset 0 0 0 1px rgba(35,34,30,.22)}
+.menu-open .header__side>:not(.burger){display:none}
+.menu__city{grid-column:1/-1;display:flex;align-items:center;gap:.5rem;padding:.875rem .25rem;border-top:1px solid rgba(35,34,30,.12);font-size:1rem;letter-spacing:-.015em;text-align:left}
+.menu__city small{margin-left:auto;font-size:.8125rem;color:var(--ink-2)}
+.menu__city .icon{flex:none;font-size:1.125rem}.menu__city .menu__chev{font-size:1rem;color:var(--ink-2);transform:rotate(-90deg)}
+.lp__fav{display:flex;align-items:center;gap:.625rem;margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid rgba(35,34,30,.12);font-size:.9375rem;text-align:left}
+.lp__fav .icon{flex:none;font-size:1.125rem;color:var(--accent)}
+.lp__fav small{margin-left:auto;font-size:.8125rem;color:var(--ink-2)}
+.hcity .icon{flex:none;font-size:1.0625rem}
+.hcity span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.header__side{gap:.75rem;min-width:0}
+.header__side .cwrap{margin-right:.375rem}
+.ctip{position:absolute;right:0;top:calc(100% + .625rem);z-index:5;display:flex;align-items:center;gap:.25rem;width:max-content;padding:.375rem .375rem .375rem 1.125rem;border-radius:1.25rem;background:var(--ink);color:var(--glass);font-size:.875rem;line-height:1.2;letter-spacing:-.012em;box-shadow:0 1rem 2.5rem rgba(30,20,10,.28);opacity:0;transform:translateY(-.5rem);transition:opacity .35s,transform .45s var(--ease)}
+.ctip[hidden],.utip[hidden]{display:none}
+.ctip.is-on{opacity:1;transform:none}
+.ctip::before{content:"";position:absolute;right:2.25rem;top:-.3rem;width:.7rem;height:.7rem;border-radius:.15rem;background:var(--ink);transform:rotate(45deg)}
+.ctip__t{margin-right:.75rem}
+.ctip__t b{display:block;font-weight:500}
+.ctip__t small{display:block;margin-top:.125rem;font-size:.75rem;color:rgba(240,237,230,.62)}
+.ctip>button{flex:none;height:2.125rem;padding:0 1rem;border-radius:99rem;font-size:.8125rem;font-weight:500;transition:transform .4s var(--ease),background-color .3s}
+.ctip>button:hover{transform:translateY(-1px)}
+.ctip__yes{background:linear-gradient(90deg,#EDA688,#DC6839);color:#fff}
+.ctip__no{background:rgba(255,255,255,.12);color:var(--glass)}
+.ctip__no:hover{background:rgba(255,255,255,.2)}
+.citylink{color:var(--ink);border-bottom:1px solid currentColor;line-height:1.15;transition:color .3s}
+.citylink:hover{color:var(--accent)}
+.ship{display:flex;align-items:flex-start;gap:.625rem;margin-top:1.25rem;font-size:.9375rem;line-height:1.35}
+.ship .icon{flex:none;margin-top:.1rem;font-size:1.125rem;color:var(--accent)}
+.ship b{font-weight:500}
+.sum .ship{margin:1.25rem 0 0;font-size:.875rem}
+.cp__foot .ship{margin:.75rem 0;font-size:.875rem}
+@media (min-width:700px){.pop--city .pop__box{width:min(46rem,calc(100vw - 2rem));padding:2.5rem 2rem 2rem}}
+.cities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;text-align:left}
+.cities h3{margin:0 0 .625rem .875rem;font-size:.8125rem;font-weight:400;color:var(--ink-2)}
+.cities__list{display:grid;gap:.25rem}
+.cbtn{display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;height:2.625rem;padding:0 .875rem;border-radius:.875rem;font-size:.9375rem;letter-spacing:-.015em;text-align:left;transition:background-color .3s,color .3s}
+.cbtn:hover{background:rgba(255,255,255,.55)}
+.cbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cbtn small{flex:none;font-size:.8125rem;color:var(--ink-2)}
+.cbtn.is-on{background:var(--ink);color:var(--glass)}
+.cbtn.is-on small{color:rgba(240,237,230,.62)}
+.code{position:relative;display:grid;grid-template-columns:repeat(4,4rem);justify-content:center;gap:.5rem}
+.code input{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;font-size:16px;cursor:text}
+.code span{display:grid;place-items:center;height:4.5rem;border-radius:1.125rem;background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9);font-size:1.75rem;letter-spacing:0;pointer-events:none;transition:box-shadow .25s,background-color .25s}
+.code span.is-on{background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.code+.lp__note{margin-top:1.5rem;line-height:1.5;font-variant-numeric:tabular-nums}
+.acc__ava .icon{font-size:1.1em}
+.acc__side .acc__name--tel{font-size:1.375rem}
+.me{display:grid;gap:var(--gap)}
+.me__card{padding:2rem;border-radius:var(--r-lg)}
+.me__card h2{font-size:1.375rem;letter-spacing:-.025em}
+.me__card p{margin-top:.5rem;max-width:34rem;font-size:.9375rem;line-height:1.4;color:var(--ink-2)}
+.me__card .fields{margin:1.25rem 0 1rem}
+.me__card .seg{max-width:22rem;margin-top:1.25rem}
+.me__mail{max-width:34rem;margin-top:1rem}.me__mail[hidden]{display:none}
+.me__city{display:flex;align-items:center;justify-content:space-between;text-align:left}
+.me__city{gap:.5rem;cursor:pointer}.me__city span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.me__city .icon{flex:none;color:var(--accent)}
+.me__news{display:flex;align-items:center;justify-content:space-between;gap:1.5rem 2rem}
+.me__news .btn{flex:none}
+.newacc{display:block;margin-top:2rem;padding:1.5rem;border-radius:1.5rem;background:rgba(255,255,255,.5);text-align:left}
+.newacc b{font-size:1.125rem;font-weight:500;letter-spacing:-.02em}
+.newacc p{margin-top:.375rem;font-size:.875rem;line-height:1.4;color:var(--ink-2)}
+.newacc .field{margin-top:1.25rem}
+.newacc__row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem}
+.newacc__row .btn{height:3.25rem}
+.newacc+.done__box{margin-top:.5rem}
+.favask{display:flex;align-items:center;gap:1.25rem;margin-bottom:var(--head-gap);padding:1.25rem 1.25rem 1.25rem 1.5rem;border-radius:var(--r-lg)}
+.favask .fav-demo{display:grid;place-items:center;flex:none;width:3.25rem;height:3.25rem;border-radius:50%;background:var(--glass);box-shadow:inset 0 0 0 1.5px #fff;color:var(--accent)}
+.favask .fav-demo svg{width:1.375rem;height:1.375rem;fill:currentColor}
+.favask p{flex:1;font-size:.9375rem;line-height:1.4;color:var(--ink-2)}
+.favask b{display:block;font-size:1.125rem;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
+.favask .btn{flex:none}
+/* на планшете плашка встает в свободное место шапки, а не на заголовок */
+@media (min-width:700px) and (max-width:1099px){.ctip{right:calc(100% + .75rem);top:50%;transform:translate(.5rem,-50%)}.ctip.is-on{transform:translateY(-50%)}.ctip::before{right:-.3rem;top:50%;margin-top:-.35rem}}
+@media (max-width:699px){.toast:not(.toast--card){border-radius:1.5rem}.toast span{white-space:normal;line-height:1.25}}
+.me__card p,.newacc p,.favask p,.toast span,.lp__lead{text-wrap:pretty}
+.newacc--ok{display:flex;align-items:center;justify-content:space-between;gap:1rem 1.5rem}.newacc--ok .btn{flex:none}
+.addrs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:1.25rem}
+.addrs[hidden]{display:none}
+.who .acc__ava{color:#fff;font-size:1.0625rem}
+.addrs--pick{margin:0}
+.addr{position:relative;display:flex;gap:.875rem;padding:1.125rem 3rem 1.125rem 1.125rem;border-radius:1.25rem;background:rgba(255,255,255,.45);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85);font-size:.875rem;line-height:1.35}
+.addr>.icon{flex:none;margin-top:.1rem;font-size:1.125rem;color:var(--accent)}
+.addr>div{min-width:0}
+.addr b{display:block;font-size:1rem;font-weight:500}
+.addr span{display:block;margin-top:.25rem;color:var(--ink-2)}
+.addr .citylink{margin-top:.625rem;font-size:.8125rem}
+.addr__x{position:absolute;right:.625rem;top:.625rem;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;color:var(--ink-2);transition:background-color .3s,color .3s}
+.addr__x .icon{transform:rotate(45deg)}
+.addr__x:hover{background:var(--glass);color:var(--ink)}
+.opt--addr{height:100%}.opt--addr>span{height:100%}
+.opt--addr span span{all:unset;display:block;margin-top:.25rem}
+.addr-new{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:4.5rem;padding:1rem;border-radius:1.25rem;border:1.5px dashed rgba(35,34,30,.22);font-size:.9375rem;transition:background-color .3s,border-color .3s}
+.addr-new:hover{background:rgba(255,255,255,.45);border-color:rgba(35,34,30,.4)}
+.has-addr #oShip,.has-addr #oPoint,.has-addr #oCourier>.field:not(.field--wide){display:none}
+#oAddrs:not([hidden])+#oShip{margin-top:1rem}
+@media (min-width:700px){.pop--addr .pop__box{width:min(38rem,calc(100vw - 2rem))}}
+.af{margin-top:1.5rem}.af .fields{margin-top:1rem}.af .points{margin-top:1rem}
+.chk{display:flex;align-items:center;gap:.75rem;margin-top:1.25rem;cursor:pointer;font-size:.9375rem}
+.chk input{position:absolute;opacity:0;pointer-events:none}
+.chk i{display:grid;place-items:center;flex:none;width:1.5rem;height:1.5rem;border-radius:.5rem;background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1.5px rgba(35,34,30,.22);color:transparent;font-size:.875rem;transition:background-color .25s,color .25s}
+.chk input:checked+i{background:var(--ink);box-shadow:none;color:var(--glass)}
+.chk input:focus-visible+i{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:699px){.addrs{grid-template-columns:minmax(0,1fr)}.addr-new{min-height:3.5rem}.newacc--ok{flex-direction:column;align-items:stretch}.af .fields--addr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1279px) and (min-width:1100px){.header .nav{gap:1.25rem;margin-left:2.5rem}}
+@media (max-width:699px){
+  .header__side{gap:.375rem}
+  .hcity,.user{display:none}
+  .uwrap{position:static}.utip{right:var(--gut)}.utip::before,.ctip::before{display:none}
+  .header__side .cwrap{position:static;margin-right:0}
+  .ctip{left:var(--gut);right:var(--gut);top:calc(100% + .25rem);width:auto;padding-left:1rem}
+  .ctip__t{flex:1;min-width:0;margin-right:.25rem}
+  .ctip>button{padding:0 .875rem}
+  .cities{grid-template-columns:minmax(0,1fr);gap:1.25rem}
+  .cities__list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cities h3{margin-left:.75rem}
+  .cbtn{flex-direction:column;align-items:flex-start;justify-content:center;gap:.125rem;height:3.25rem;padding:0 .75rem}
+  .cbtn span{max-width:100%}
+  .cbtn small{font-size:.75rem}
+  .me__card{padding:1.25rem}
+  .me__news{flex-direction:column;align-items:stretch}
+  .me__card>.btn{width:100%}
+  .favask{flex-wrap:wrap;padding:1.25rem}
+  .favask p{flex:1 1 60%}
+  .favask .btn{width:100%}
+  .acc__tabs .fchip{padding:0 .75rem}
+  .newacc{padding:1.25rem}
+}
+@media (max-width:359px){.ctip{flex-wrap:wrap}}
 </style>
 <noscript><style>.loader{display:none}</style></noscript>
 </head>
@@ -1725,6 +1898,10 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
     </div>
   </nav>
   <div class="header__side">
+    <div class="cwrap">
+      <button type="button" class="hcity" data-city-open aria-label="Выбрать город"><svg class="icon"><use href="#i-pin"/></svg><span data-city>Москва</span></button>
+      <div class="ctip" id="cTip" role="status" hidden><span class="ctip__t"><b>Ваш город <span data-city>Москва</span>?</b><small>Привезем <span data-city-dates></span></small></span><button type="button" class="ctip__yes" data-city-yes>Да</button><button type="button" class="ctip__no" data-city-open>Нет, другой</button></div>
+    </div>
     <a class="cart" href="#cart" aria-label="Корзина"><svg class="icon"><use href="#i-cart"/></svg><span class="cart__n" id="cartN" style="display:none">0</span></a>
     <span class="uwrap">
       <a class="cart user" href="#account" id="userBtn" aria-label="Войти в кабинет"><svg class="icon"><use href="#i-user"/></svg><img class="user__ava" alt="" hidden><span class="cart__n" id="userN" style="display:none">0</span></a>
@@ -1742,7 +1919,7 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
     <a href="#reviews">Отзывы</a>
     <a href="#support">Поддержка</a>
   </nav>
-  <div class="menu__foot"><a class="btn btn--light menu__cart" href="#cart"><svg class="icon"><use href="#i-cart"/></svg>Корзина<span class="menu__cn" data-cart-n hidden>0</span></a><a class="btn btn--light" href="#account"><svg class="icon"><use href="#i-user"/></svg><span data-acc-link>Войти</span><span class="menu__cn" data-user-n hidden>0</span></a><a class="btn btn--dark menu__wide" href="#catalog">В каталог</a></div>
+  <div class="menu__foot"><button type="button" class="menu__city" data-city-open aria-label="Выбрать город"><svg class="icon"><use href="#i-pin"/></svg><span data-city>Москва</span><small>доставим <span data-city-dates></span></small><svg class="icon menu__chev"><use href="#i-chev"/></svg></button><a class="btn btn--light" href="#favorites"><svg class="icon"><use href="#i-heart"/></svg>Избранное<span class="menu__cn" data-fav-n hidden>0</span></a><a class="btn btn--light" href="#account"><svg class="icon"><use href="#i-user"/></svg><span data-acc-link>Войти</span><span class="menu__cn" data-user-n hidden>0</span></a><a class="btn btn--light menu__wide" href="#cart"><svg class="icon"><use href="#i-cart"/></svg>Корзина<span class="menu__cn" data-cart-n hidden>0</span></a><a class="btn btn--dark menu__wide" href="#catalog">В каталог</a></div>
 </div>
 
 <main>
@@ -2085,20 +2262,20 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
         <h2><i>1</i>Контакты</h2>
         <div class="who" id="oWho" hidden></div>
         <div class="fields" id="oContactFields">
-          <div class="field"><label for="oName">Имя</label><input class="inp" id="oName" name="name" autocomplete="name" placeholder="Как к вам обращаться"><span class="field__err">Напишите имя</span></div>
-          <div class="field"><label for="oPhone">Телефон</label><input class="inp" id="oPhone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (900) 000-00-00"><span class="field__err">Проверьте номер: в нём должно быть 11 цифр</span></div>
-          <div class="field field--wide"><label for="oMail">Почта для чека</label><input class="inp" id="oMail" name="email" type="email" autocomplete="email" placeholder="name@mail.ru"><span class="field__err">Проверьте адрес почты</span></div>
+          <div class="field field--wide"><label for="oPhone">Телефон</label><input class="inp" id="oPhone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (900) 000-00-00"><span class="field__err">Проверьте номер: в нём должно быть 11 цифр</span></div>
         </div>
-        <p class="sum__note" id="oLoginHint">Есть кабинет? <a href="#account" data-login="checkout" style="color:var(--ink);border-bottom:1px solid">Войдите</a>, и контакты подставятся сами</p>
+        <p class="sum__note" id="oReceipt"></p>
+        <p class="sum__note" id="oLoginHint" style="margin-top:.375rem">Есть кабинет? <a href="#account" data-login="checkout" style="color:var(--ink);border-bottom:1px solid">Войдите</a>, и адрес подставится сам</p>
       </fieldset>
       <fieldset class="fset soft" style="border:0;margin:.5rem 0 0">
         <h2><i>2</i>Доставка</h2>
-        <div class="opts opts--2">
-          <label class="opt"><input type="radio" name="ship" value="courier" checked><span><b>Курьер</b>1–3 дня, до двери</span></label>
-          <label class="opt"><input type="radio" name="ship" value="point"><span><b>Пункт выдачи</b>2–4 дня, а в магазине Nura в Москве — в день заказа</span></label>
+        <div class="addrs addrs--pick" id="oAddrs" hidden></div>
+        <div class="opts opts--2" id="oShip">
+          <label class="opt"><input type="radio" name="ship" value="courier" checked><span><b>Курьер</b><bdi data-days="c">1–3 дня</bdi>, до двери</span></label>
+          <label class="opt"><input type="radio" name="ship" value="point"><span><b>Пункт выдачи</b><bdi data-point-note>2–4 дня, а в магазине Nura в Москве — в день заказа</bdi></span></label>
         </div>
         <div class="fields fields--addr" id="oCourier">
-          <div class="field"><label for="oCityC">Город</label><input class="inp" id="oCityC" autocomplete="address-level2" placeholder="Москва"><span class="field__err">Укажите город</span></div>
+          <div class="field"><span class="flabel">Город</span><button type="button" class="inp me__city" data-city-open aria-label="Выбрать город доставки"><span data-city>Москва</span><svg class="icon"><use href="#i-pin"/></svg></button><input type="hidden" id="oCityC"></div>
           <div class="field f3"><label for="oStreet">Улица</label><input class="inp" id="oStreet" autocomplete="address-line1" placeholder="ул. Садовая"><span class="field__err">Укажите улицу</span></div>
           <div class="field"><label for="oHouse">Дом</label><input class="inp" id="oHouse" placeholder="12, корп. 1"><span class="field__err">Укажите дом</span></div>
           <div class="field"><label for="oFlat">Квартира</label><input class="inp" id="oFlat" inputmode="numeric"></div>
@@ -2107,7 +2284,7 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
           <div class="field field--wide"><label for="oNote">Комментарий курьеру</label><textarea class="inp" id="oNote" name="note" placeholder="Например, код домофона или позвонить за час"></textarea></div>
         </div>
         <div id="oPoint" class="opoint" hidden>
-          <div class="field"><label for="oCity">Город</label><span class="select select--wide"><select id="oCity"></select></span></div>
+          <div class="field"><span class="flabel">Город</span><button type="button" class="inp me__city" id="oCity" data-city-open="points" aria-label="Выбрать город с пунктом выдачи"><span id="oCityT">Выберите город</span><svg class="icon"><use href="#i-pin"/></svg></button></div>
           <div class="points" id="oPoints" role="radiogroup" aria-label="Пункты выдачи"></div>
           <p class="perr" id="oPointErr" hidden>Выберите пункт выдачи</p>
         </div>
@@ -2126,6 +2303,12 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
 
 <!-- ============ ЗАКАЗ ПРИНЯТ ============ -->
 <div class="view page wrap" data-view="order" hidden><div id="orderRoot"></div></div>
+
+<!-- ============ ИЗБРАННОЕ (без входа) ============ -->
+<div class="view page wrap" data-view="favorites" hidden>
+  <nav class="crumbs" aria-label="Хлебные крошки"><a href="#home">Главная</a><span>Избранное</span></nav>
+  <div id="favRoot"></div>
+</div>
 
 <!-- ============ КАБИНЕТ ============ -->
 <div class="view page wrap" data-view="account" hidden>
@@ -2249,10 +2432,10 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
     </div>
   </div>
   <section class="sec wrap" id="support-delivery">
-    <div class="block-head"><h2 class="h2" data-rise>Доставка <span class="accent">и оплата</span></h2><p class="lead" data-rise>Оплатить заказ можно онлайн картой или через СБП, а также картой или наличными при получении</p></div>
+    <div class="block-head"><h2 class="h2" data-rise>Доставка <span class="accent">и оплата</span></h2><p class="lead" data-rise>Оплатить заказ можно онлайн картой или через СБП, а также картой или наличными при получении. Сроки показаны для города <button type="button" class="citylink" data-city-open data-city>Москва</button></p></div>
     <div class="trio">
-      <article class="dcard soft" data-rise style="--i:0"><span class="perk__ico"><svg class="icon"><use href="#i-truck"/></svg></span><div><h3>Курьер за 1–3 дня</h3><p>Привезём до двери в удобное время. 390 ₽, бесплатно от 5 000 ₽</p></div></article>
-      <article class="dcard soft" data-rise style="--i:1"><span class="perk__ico"><svg class="icon"><use href="#i-pin"/></svg></span><div><h3>Пункт выдачи за 2–4 дня</h3><p>Рядом с домом в восьми городах. 190 ₽, бесплатно от 3 000 ₽</p></div></article>
+      <article class="dcard soft" data-rise style="--i:0"><span class="perk__ico"><svg class="icon"><use href="#i-truck"/></svg></span><div><h3>Курьер за <span data-days="c">1–3 дня</span></h3><p>Привезём до двери в удобное время. 390 ₽, бесплатно от 5 000 ₽</p></div></article>
+      <article class="dcard soft" data-rise style="--i:1"><span class="perk__ico"><svg class="icon"><use href="#i-pin"/></svg></span><div><h3>Пункт выдачи за <span data-days="p">2–4 дня</span></h3><p>Рядом с домом в восьми городах. 190 ₽, бесплатно от 3 000 ₽</p></div></article>
       <article class="dcard soft" data-rise style="--i:2"><span class="perk__ico"><svg class="icon"><use href="#i-store"/></svg></span><div><h3>Самовывоз в тот же день</h3><p>Магазин Nura в Москве, Тёплый переулок, 7. Бесплатно, а устройства можно посмотреть в работе</p></div></article>
     </div>
   </section>
@@ -2308,7 +2491,7 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
   <nav class="crumbs" aria-label="Хлебные крошки"><a href="#home">Главная</a><span>Документы</span></nav>
   <div class="legal">
     <h1 class="h1">Документы</h1>
-    <p class="demo-note">Nura Home — учебный проект. Тексты ниже показывают структуру страницы и не являются юридическими документами</p>
+    <p class="demo-note">Nura Home — учебный проект. Тексты ниже показывают структуру страницы и не являются юридическими документами</p>
     <h2 id="legal-privacy">Политика конфиденциальности</h2>
     <p>Мы собираем только те данные, которые нужны, чтобы доставить заказ и поддерживать работу устройств: имя, контакты и адрес доставки. Данные не передаются третьим лицам, кроме служб доставки и оплаты.</p>
     <p>Записи голоса и расписание сценариев хранятся на устройствах у вас дома. Вы можете удалить аккаунт и все связанные с ним данные в приложении в любой момент.</p>
@@ -2449,8 +2632,8 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
   var orders=store.get('nura-orders',[]); if(!Array.isArray(orders)) orders=[];
   var user=store.get('nura-user',null);
   var favs=store.get('nura-fav',[]); if(!Array.isArray(favs)) favs=[]; favs=favs.filter(function(id){return byId[id]});
-  var pendingFav=null, accTab='orders';
-  function isFav(p){return !!user&&favs.indexOf(p.id)>-1}
+  var accTab='orders';
+  function isFav(p){return favs.indexOf(p.id)>-1}
   var lastOrder=null, promoMsg='', ship='courier';
   function save(){store.set('nura-cart-v2',cart)}
   function parse(k){var a=String(k).split('~'),p=byId[a[0]]; if(!p) return null; var vi=p.v?Math.min(+a[1]||0,p.v.length-1):0; return {p:p,vi:vi,label:p.n+(p.v?' · '+p.v[vi].n:'')}}
@@ -2463,6 +2646,21 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
     var del=delCost(after,cnt);
     return {sub:sub,cnt:cnt,disc:disc,del:del,total:after+del};
   }
+
+  /* ---------- город: по умолчанию Москва, выбор хранится в браузере ----------
+     d — срок курьера в днях, пункт выдачи на день дольше; to — форма «в какой город» */
+  var CITIES={
+    'Россия':[{n:'Москва',to:'Москву',d:[1,3]},{n:'Санкт-Петербург',d:[2,3]},{n:'Нижний Новгород',d:[2,3]},{n:'Казань',d:[2,4]},{n:'Самара',to:'Самару',d:[3,4]},{n:'Краснодар',d:[3,5]},{n:'Ростов-на-Дону',d:[3,5]},{n:'Екатеринбург',d:[3,5]},{n:'Уфа',to:'Уфу',d:[3,5]},{n:'Новосибирск',d:[4,6]}],
+    'Казахстан':[{n:'Алматы',d:[5,7]},{n:'Астана',to:'Астану',d:[4,6]},{n:'Шымкент',d:[6,8]},{n:'Караганда',to:'Караганду',d:[5,7]},{n:'Актобе',d:[4,6]},{n:'Тараз',d:[6,8]},{n:'Павлодар',d:[5,7]},{n:'Усть-Каменогорск',d:[6,8]},{n:'Атырау',d:[5,7]},{n:'Костанай',d:[4,6]}]
+  };
+  function findCity(n){n=String(n||'').trim().toLowerCase(); var r=null; Object.keys(CITIES).forEach(function(k){CITIES[k].forEach(function(c){if(c.n.toLowerCase()===n) r=c})}); return r}
+  var city=findCity(store.get('nura-city','Москва'))||CITIES['Россия'][0];
+  function daysText(c,p){var a=c.d[0]+(p?1:0), b=c.d[1]+(p?1:0); return a+'–'+b+' '+plural(b,'день','дня','дней')}
+  function datesText(c,p){
+    var a=addDays(new Date(),c.d[0]+(p?1:0)), b=addDays(new Date(),c.d[1]+(p?1:0));
+    return (a.getMonth()===b.getMonth()?a.getDate()+'–'+b.getDate():fmtDay(a)+' – '+b.getDate())+' '+MONTHS[b.getMonth()];
+  }
+  function shipLine(){return '<p class="ship">'+ico('truck')+'<span>Доставим в <button type="button" class="citylink" data-city-open aria-label="Сменить город: '+city.n+'">'+(city.to||city.n)+'</button> <b>'+datesText(city)+'</b></span></p>'}
 
   /* ---------- шаблоны ---------- */
   function mCls(m){return m.sc?' scene--'+m.sc:''}
@@ -2507,23 +2705,61 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
 
   /* ---------- товар ---------- */
   var pd={id:null,vi:0,mi:0,qty:1,acc:0};
+  function navHtml(cls){return '<div class="'+cls+'"><button type="button" class="round" data-mstep="-1" aria-label="Предыдущее фото">'+ico('arrow')+'</button><button type="button" class="round" data-mstep="1" aria-label="Следующее фото">'+ico('arrow')+'</button></div>'}
+  function mediaHtml(p,list,m){
+    return '<div class="pd__media pic'+mCls(m)+'">'+(p.tag?'<span class="chip '+(mDark(m)?'chip--glass':'chip--ink')+'">'+p.tag+'</span>':'')+mHtml(m,p.n)+
+      '<button type="button" class="pd__zoom" data-zoom aria-label="Открыть фото в полном размере"></button>'+(list.length>1?navHtml('pd__nav'):'')+'</div>';
+  }
+  /* меняем только фото, остальная карточка не перерисовывается */
+  function setMi(i,step){
+    var p=byId[pd.id], list=ims(p,pd.vi), n=list.length, ref=step&&d.activeElement&&d.activeElement.closest('.pd__nav'); pd.mi=(i+n)%n;
+    var t=d.createElement('div'); t.innerHTML=mediaHtml(p,list,list[pd.mi]); $('.pd__media').replaceWith(t.firstChild);
+    $$('.pd__thumb').forEach(function(b,k){b.classList.toggle('is-on',k===pd.mi)});
+    if(ref) $('.pd__nav [data-mstep="'+step+'"]').focus({preventScroll:true});
+    if(isOpen(zoomPop)) zoomShow();
+  }
+  /* полный размер: нажатие приближает, дальше фото можно двигать */
+  var zoomPop=null;
+  function openZoom(){
+    var list=ims(byId[pd.id],pd.vi);
+    if(!zoomPop) zoomPop=popShell('pop--zoom','Фото товара');
+    $('.pop__box',zoomPop).innerHTML='<div class="zm__stage"><img alt=""></div><button type="button" class="round cp__x" data-pop-close aria-label="Закрыть">'+ico('plus')+'</button>'+(list.length>1?'<span class="zm__n"></span>'+navHtml('zm__nav'):'');
+    zoomShow(); popOpen(zoomPop);
+  }
+  function zoomShow(){
+    var p=byId[pd.id], list=ims(p,pd.vi), im=$('.zm__stage img'); im.removeAttribute('style'); $('.zm__stage').classList.remove('is-zoomed');
+    im.src='img/'+list[pd.mi].s; im.alt=p.n; if($('.zm__n')) $('.zm__n').textContent=(pd.mi+1)+' / '+list.length;
+  }
+  function zoomPan(st,x,y){ var b=st.getBoundingClientRect(); st.scrollLeft=(x-b.left)/b.width*(st.scrollWidth-st.clientWidth); st.scrollTop=(y-b.top)/b.height*(st.scrollHeight-st.clientHeight) }
+  d.addEventListener('click',function(e){
+    var t=e.target.closest('[data-zoom],[data-mstep],.zm__stage'); if(!t) return;
+    if(t.hasAttribute('data-zoom')) openZoom();
+    else if(t.hasAttribute('data-mstep')) setMi(pd.mi+ +t.dataset.mstep,t.dataset.mstep);
+    else { var im=$('img',t); if(t.classList.contains('is-zoomed')){ im.removeAttribute('style'); t.classList.remove('is-zoomed') }
+      else if(e.target===im){ im.style.width=im.offsetWidth*(innerWidth<700?2.5:1.9)+'px'; t.classList.add('is-zoomed'); zoomPan(t,e.clientX,e.clientY) } else popClose(zoomPop) }
+  });
+  d.addEventListener('pointermove',function(e){ if(e.pointerType!=='mouse'||!isOpen(zoomPop)) return; var st=$('.zm__stage'); if(st.classList.contains('is-zoomed')) zoomPan(st,e.clientX,e.clientY) });
+  d.addEventListener('keydown',function(e){ if(isOpen(zoomPop)&&/^Arrow(Left|Right)$/.test(e.key)&&ims(byId[pd.id],pd.vi).length>1){ e.preventDefault(); setMi(pd.mi+(e.key==='ArrowLeft'?-1:1)) } });
+  var swX=null, swY=0;
+  d.addEventListener('touchstart',function(e){ var a=e.target.closest('.pd__media,.zm__stage:not(.is-zoomed)'); swX=a&&e.touches.length===1?e.touches[0].clientX:null; swY=e.touches[0].clientY },{passive:true});
+  d.addEventListener('touchend',function(e){ if(swX===null) return; var dx=e.changedTouches[0].clientX-swX, dy=e.changedTouches[0].clientY-swY; swX=null; if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4&&ims(byId[pd.id],pd.vi).length>1) setMi(pd.mi+(dx<0?1:-1)) });
   function renderProduct(){
     var p=byId[pd.id], list=ims(p,pd.vi), m=list[pd.mi]||list[0], def=DEF[p.c], f=p.f||def.f, sp=p.sp||def.sp;
     var box=[p.n,'Кабель питания USB‑C','Краткая инструкция','Карточка с кодом для приложения'];
     var acc=[['Характеристики','<dl class="specs">'+sp.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'}).join('')+'</dl>'],
              ['Что в коробке','<ul class="box">'+box.map(function(b){return '<li>'+MARK+b+'</li>'}).join('')+'</ul>'],
-             ['Доставка и гарантия','<p>Курьером за 1–3 дня, бесплатно при заказе от 5 000 ₽. Гарантия 365 дней, возврат в течение 30 дней. Подробности в разделе <a href="#support-delivery" style="color:var(--ink);border-bottom:1px solid">«Поддержка»</a></p>']];
+             ['Доставка и гарантия','<p>Курьером в '+(city.to||city.n)+' за '+daysText(city)+', бесплатно при заказе от 5 000 ₽. Гарантия 365 дней, возврат в течение 30 дней. Подробности в разделе <a href="#support-delivery" style="color:var(--ink);border-bottom:1px solid">«Поддержка»</a></p>']];
     var rel=P.filter(function(x){return x.c===p.c&&x.id!==p.id}).concat(P.filter(function(x){return x.c!==p.c&&POPULAR.indexOf(x.id)>-1})).slice(0,4);
     $('#pdRoot').innerHTML=
       '<nav class="crumbs" aria-label="Хлебные крошки"><a href="#home">Главная</a><a href="#catalog">Каталог</a><a href="#catalog-'+p.c+'">'+CATNAME[p.c]+'</a><span>'+p.n+'</span></nav>'+
-      '<div class="pd"><div class="pd__gallery"><div class="pd__media pic'+mCls(m)+'">'+(p.tag?'<span class="chip '+(mDark(m)?'chip--glass':'chip--ink')+'">'+p.tag+'</span>':'')+mHtml(m,p.n)+'</div>'+
+      '<div class="pd"><div class="pd__gallery'+(list.length>1?' has-thumbs':'')+'">'+mediaHtml(p,list,m)+
         (list.length>1?'<div class="pd__thumbs">'+list.map(function(q,i){return '<button type="button" class="pd__thumb pic'+mCls(q)+(i===pd.mi?' is-on':'')+'" data-mi="'+i+'" aria-label="Фото '+(i+1)+'">'+mHtml(q,'')+'</button>'}).join('')+'</div>':'')+'</div>'+
-      '<div class="pd__info"><a class="chip chip--ink" href="#catalog-'+p.c+'">'+MARK+CATNAME[p.c]+'</a><h1 class="h1">'+p.n+'</h1><p class="lead">'+p.d+'</p>'+
+      '<div class="pd__info"><h1 class="h1">'+p.n+'</h1><p class="lead">'+p.d+'</p>'+
         '<div class="pd__price"><span>'+money(p.pr)+'</span>'+(p.old?'<s>'+money(p.old)+'</s><span class="chip">−'+Math.round((1-p.pr/p.old)*100)+'%</span>':'')+'</div>'+
         (p.v?'<div class="pd__vars">Цвет: <b>'+p.v[pd.vi].n+'</b><div class="swatches">'+p.v.map(function(v,i){return '<button type="button" class="sw'+(i===pd.vi?' is-on':'')+'" data-vi="'+i+'" style="--c:'+v.col+'" aria-label="'+v.n+'" title="'+v.n+'"></button>'}).join('')+'</div></div>':'')+
         '<ul class="pd__feats">'+f.map(function(x){return '<li>'+MARK+'<span>'+x+'</span></li>'}).join('')+'</ul>'+
         '<div class="pd__buy">'+qtyHtml('data-pq',pd.qty)+'<button type="button" class="btn btn--dark" data-buy>В корзину · '+money(p.pr*pd.qty)+'</button>'+favBtn(p)+'</div>'+
-        '<ul class="pd__perks"><li><b>1–3 дня</b>доставка курьером</li><li><b>365 дней</b>гарантии</li><li><b>30 дней</b>на возврат</li></ul>'+
+        shipLine()+'<ul class="pd__perks"><li><b>'+daysText(city)+'</b>доставка курьером</li><li><b>365 дней</b>гарантии</li><li><b>30 дней</b>на возврат</li></ul>'+
         '<div class="pd__acc">'+acc.map(function(a,i){return '<div class="qa'+(i===pd.acc?' is-open':'')+'" data-acc="'+i+'"><button type="button" class="qa__q" aria-expanded="'+(i===pd.acc)+'"><span>'+a[0]+'</span><span class="qa__btn" aria-hidden="true">'+ico('plus')+'</span></button><div class="qa__a"><div><div>'+a[1]+'</div></div></div></div>'}).join('')+'</div>'+
       '</div></div>'+related('С этим покупают',rel);
   }
@@ -2547,7 +2783,7 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
       '<aside class="sum"><h2>Ваш заказ</h2>'+sumRows(t)+
         '<form class="promo" id="promoForm" novalidate><input id="promoInp" name="promo" aria-label="Промокод" placeholder="Промокод" autocomplete="off" value="'+esc(cart.promo||'')+'"><button class="btn btn--dark" type="submit">Применить</button></form>'+
         '<p class="promo__msg'+(cart.promo?' is-ok':'')+'">'+(promoMsg||(cart.promo?'Скидка 10% применена':'Для первого заказа: NURA10'))+'</p>'+
-        '<a class="btn btn--dark" href="#checkout">Оформить заказ</a>'+
+        shipLine()+'<a class="btn btn--dark" href="#checkout">Оформить заказ</a>'+
         '<p class="sum__note">'+(t.del?'До бесплатной доставки не хватает '+money(5000-(t.sub-t.disc)):'Доставка курьером бесплатная')+'. Способ доставки можно выбрать на следующем шаге</p></aside></div>'+
       (rec.length?related('Добавьте к заказу',rec):'');
   }
@@ -2564,6 +2800,7 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
     var r='+7'; if(x.length>1) r+=' ('+x.slice(1,4); if(x.length>=4) r+=')'; if(x.length>4) r+=' '+x.slice(4,7); if(x.length>7) r+='-'+x.slice(7,9); if(x.length>9) r+='-'+x.slice(9,11);
     return r;
   }
+  function telT(v){return fmtPhone(v).replace(/ /g,'\u00a0').replace(/-/g,'\u2011')}
   function okPhone(v){return digits(v).length===11}
   function okMail(v){return /^\S+@\S+\.\S+$/.test(String(v||'').trim())}
   d.addEventListener('input',function(e){ var el=e.target; if(el.matches&&el.matches('input[type=tel]')&&el.selectionEnd===el.value.length) el.value=fmtPhone(el.value) });
@@ -2584,14 +2821,17 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
     {city:'Екатеринбург',list:[{id:'ekb-mal',name:'Пункт выдачи на Малышева',addr:'ул. Малышева, 51',hours:'Ежедневно 10:00–20:00'}]},
     {city:'Новосибирск',list:[{id:'nsk-kra',name:'Пункт выдачи на Красном',addr:'Красный проспект, 86',hours:'Ежедневно 10:00–20:00'}]},
     {city:'Нижний Новгород',list:[{id:'nnv-pok',name:'Пункт выдачи на Покровской',addr:'ул. Большая Покровская, 18',hours:'Пн–Сб 10:00–20:00'}]},
-    {city:'Краснодар',list:[{id:'krd-kra',name:'Пункт выдачи на Красной',addr:'ул. Красная, 120',hours:'Ежедневно 10:00–20:00'}]}
+    {city:'Краснодар',list:[{id:'krd-kra',name:'Пункт выдачи на Красной',addr:'ул. Красная, 120',hours:'Ежедневно 10:00–20:00'}]},
+    {city:'Алматы',list:[{id:'ala-aba',name:'Пункт выдачи на Абая',addr:'проспект Абая, 52',hours:'Ежедневно 10:00–20:00'}]}
   ];
   var pointById={}; POINTS.forEach(function(c){c.list.forEach(function(p){p.city=c.city; pointById[p.id]=p})});
-  var co={ship:'courier',city:'',point:'',edit:false};
+  var co={addr:null,ship:'courier',city:'',point:'',edit:false};
   /* курьер — бесплатно от 5 000 ₽, пункт партнёра — от 3 000 ₽, свой магазин — всегда бесплатно */
   function delCost(after,cnt){ if(!cnt) return 0; if(co.ship==='point'){var p=pointById[co.point]; if(p&&p.store) return 0; return after>=3000?0:190} return after>=5000?0:390 }
   function delLabel(){ if(co.ship==='point'){var p=pointById[co.point]; return p&&p.store?'Самовывоз из магазина':'Доставка в пункт выдачи'} return 'Доставка курьером' }
-  function etaDate(){ if(co.ship==='point'){var p=pointById[co.point]; return p&&p.store?new Date():addDays(new Date(),3)} return addDays(new Date(),2) }
+  function hasPoints(n){return POINTS.some(function(x){return x.city===n})}
+  function shipCity(){ return co.ship==='point'?(findCity(co.city)||city):(findCity($('#oCityC').value)||city) }
+  function etaDate(){ var p=pointById[co.point], c=shipCity(), mid=c.d[0]+Math.ceil((c.d[1]-c.d[0])/2); if(co.ship==='point') return p&&p.store?new Date():addDays(new Date(),mid+1); return addDays(new Date(),mid) }
   function addrText(o){
     if(o.ship==='point'){var p=pointById[o.point]; return p?p.name+', '+p.city+', '+p.addr:''}
     var a=o.addr||{}; return [a.city,a.street,a.house&&'д. '+a.house,a.flat&&'кв. '+a.flat,a.entr&&'подъезд '+a.entr,a.floor&&'этаж '+a.floor].filter(Boolean).map(esc).join(', ');
@@ -2599,33 +2839,60 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
 
   /* ---------- оформление ---------- */
   var form=$('#orderForm');
-  function avaHtml(size){ var ini=user?esc(user.name.charAt(0).toUpperCase()):''; return '<span class="acc__ava'+(size?' acc__ava--'+size:'')+'" aria-hidden="true">'+(user&&user.ava?'<img src="'+user.ava+'" alt="">':ini)+'</span>' }
+  function avaHtml(size){ var ini=user&&user.name?esc(user.name.charAt(0).toUpperCase()):ico('user'); return '<span class="acc__ava'+(size?' acc__ava--'+size:'')+'" aria-hidden="true">'+(user&&user.ava?'<img src="'+user.ava+'" alt="">':ini)+'</span>' }
   function renderCheckout(){
     if(user){
-      if(!$('#oName').value) $('#oName').value=user.name;
-      if(!$('#oMail').value) $('#oMail').value=user.email;
       if(!$('#oPhone').value&&user.phone) $('#oPhone').value=fmtPhone(user.phone);
-      var a=user.addr; if(a&&!$('#oStreet').value){ $('#oCityC').value=a.city||''; $('#oStreet').value=a.street||''; $('#oHouse').value=a.house||''; $('#oFlat').value=a.flat||''; $('#oEntr').value=a.entr||''; $('#oFloor').value=a.floor||'' }
-      if(user.point&&!co.point&&pointById[user.point]){ co.point=user.point; co.city=pointById[user.point].city }
+      if(co.addr===null&&!$('#oStreet').value){ var a0=addrIn(city.n); if(a0) fillAddr(a0); else co.addr='' }
     }
-    var filled=$('#oName').value.trim().length>1&&okPhone($('#oPhone').value)&&okMail($('#oMail').value);
+    renderAddrs(); $('#oCityC').value=city.n;
+    if(!co.city&&hasPoints(city.n)) co.city=city.n;
+    var filled=okPhone($('#oPhone').value);
     var short=!!user&&!co.edit&&filled;
     $('#oWho').hidden=!short; $('#oContactFields').hidden=short; $('#oLoginHint').hidden=!!user;
-    if(short) $('#oWho').innerHTML=avaHtml('sm')+'<div><b>'+esc($('#oName').value.trim())+'</b><span>'+esc($('#oPhone').value)+'<em> · </em><br class="who__br">'+esc($('#oMail').value.trim())+'</span></div><button type="button" class="btn btn--light btn--sm" data-edit-contacts>Изменить</button>';
+    if(short) $('#oWho').innerHTML=avaHtml('sm')+'<div><b>'+(user.name?esc(user.name):esc($('#oPhone').value))+'</b><span>'+(user.name?esc($('#oPhone').value):'Получатель заказа')+'</span></div><button type="button" class="btn btn--light btn--sm" data-edit-contacts>Изменить</button>';
+    $('#oReceipt').innerHTML=user&&receiptMail()?'Электронный чек придет на почту '+esc(user.email):'На этот номер придут электронный чек и статус заказа';
     $$('input[name=ship]',form).forEach(function(r){r.checked=r.value===co.ship});
     $('#oCourier').hidden=co.ship!=='courier'; $('#oPoint').hidden=co.ship!=='point';
-    var sel=$('#oCity'); if(sel.options.length<2) sel.innerHTML='<option value="">Выберите город</option>'+POINTS.map(function(c){return '<option>'+c.city+'</option>'}).join('');
-    sel.value=co.city;
+    $('#oCityT').textContent=co.city||'Выберите город';
     renderPoints(); renderOrderSum();
+  }
+  function receiptMail(){return !!user&&user.rc==='mail'&&okMail(user.email)}
+  /* ---------- адреса: один кабинет, сколько угодно мест доставки ----------
+     адрес: {id,label,ship,point | city,street,house,flat,entr,floor, to:{name,phone}} */
+  function addrs(){
+    if(!user) return [];
+    if(!Array.isArray(user.addrs)){ user.addrs=[];
+      if(user.addr&&user.addr.street) addAddr(Object.assign({ship:'courier'},user.addr));
+      if(user.point&&pointById[user.point]) addAddr({ship:'point',point:user.point,city:pointById[user.point].city}); }
+    return user.addrs;
+  }
+  function addAddr(a){ a.id='a'+Date.now().toString(36)+user.addrs.length; user.addrs.push(a); store.set('nura-user',user); return a }
+  function addrById(id){return addrs().filter(function(a){return a.id===id})[0]}
+  function addrIn(n){ var l=addrs().filter(function(a){return a.city===n}); return l.filter(function(a){return a.id===user.last})[0]||l[0] }
+  function addrLine(a){return a.ship==='point'?addrText({ship:'point',point:a.point}):addrText({ship:'courier',addr:a})}
+  function addrName(a){return a.label||(a.to?a.to.name:a.ship==='point'?'Пункт выдачи':'Мой адрес')}
+  function addrHtml(a){return '<b>'+esc(addrName(a))+'</b><span>'+addrLine(a)+'</span>'+(a.to?'<span>Получит '+esc(a.to.name)+', '+telT(a.to.phone)+'</span>':'')}
+  function fillAddr(a){
+    co.addr=a.id; co.ship=a.ship; co.edit=co.edit||false;
+    if(a.ship==='point'){ co.point=a.point; co.city=a.city } else { co.point='';
+      $('#oStreet').value=a.street||''; $('#oHouse').value=a.house||''; $('#oFlat').value=a.flat||''; $('#oEntr').value=a.entr||''; $('#oFloor').value=a.floor||'' }
+  }
+  function clearAddr(){ co.addr=''; ['oStreet','oHouse','oFlat','oEntr','oFloor'].forEach(function(id){$('#'+id).value=''}) }
+  function useAddr(a){ co.addr=a.id; if(a.city!==city.n) setCity(a.city,true); fillAddr(a); renderCheckout() }
+  function renderAddrs(){
+    var l=addrs(), el=$('#oAddrs'); el.hidden=!l.length; form.classList.toggle('has-addr',!!co.addr&&!!addrById(co.addr));
+    el.innerHTML=l.map(function(a){return '<label class="opt opt--addr"><input type="radio" name="addr" value="'+a.id+'"'+(a.id===co.addr?' checked':'')+'><span>'+addrHtml(a)+'</span></label>'}).join('')+
+      '<button type="button" class="addr-new" data-addr-new>'+ico('plus')+'<span>Другой адрес</span></button>';
   }
   function renderPoints(){
     var c=POINTS.filter(function(x){return x.city===co.city})[0], el=$('#oPoints');
-    if(!c){ el.innerHTML='<p class="points__empty">Выберите город, и здесь появятся пункты выдачи. Пока мы работаем в семи городах</p>'; return }
-    el.innerHTML=c.list.map(function(p){return '<label class="opt opt--point"><input type="radio" name="point" value="'+p.id+'"'+(p.id===co.point?' checked':'')+'><span><b>'+p.name+'</b>'+p.addr+'<small>'+p.hours+'</small><em>'+(p.store?'Сегодня':'2–4 дня')+'</em></span></label>'}).join('');
+    if(!c){ el.innerHTML='<p class="points__empty">Выберите город, и здесь появятся пункты выдачи. Пока они есть в восьми городах</p>'; return }
+    el.innerHTML=c.list.map(function(p){return '<label class="opt opt--point"><input type="radio" name="point" value="'+p.id+'"'+(p.id===co.point?' checked':'')+'><span><b>'+p.name+'</b>'+p.addr+'<small>'+p.hours+'</small><em>'+(p.store?'Сегодня':daysText(findCity(p.city)||city,true))+'</em></span></label>'}).join('');
   }
   function renderOrderSum(){
     var t=totals(), waitPoint=co.ship==='point'&&!co.point, p=pointById[co.point];
-    var eta=waitPoint?'Выберите пункт выдачи, и мы покажем дату':(co.ship==='point'?(p.store?'Можно забрать ':'Привезём в пункт '):'Доставим ')+'<b>'+relDay(etaDate())+'</b>'+(co.ship==='point'&&p&&p.store?' после 18:00':'');
+    var eta=waitPoint?'Выберите пункт выдачи, и мы покажем дату':(co.ship==='point'?(p.store?'Можно забрать ':'Привезём в пункт '):'Доставим ')+'<b>'+(co.ship==='point'&&p&&p.store?'сегодня':datesText(shipCity(),co.ship==='point'))+'</b>'+(co.ship==='point'&&p&&p.store?' после 18:00':'');
     $('#orderSum').innerHTML='<h2>Ваш заказ</h2><div class="sum__items">'+Object.keys(cart.items).map(function(k){
         var it=parse(k), q=cart.items[k], m=ims(it.p,it.vi)[0];
         return '<div class="sum__item"><span class="pic'+mCls(m)+'">'+mHtml(m,'')+'</span><span>'+it.label+'<small>'+q+' шт.</small></span><span>'+money(it.p.pr*q)+'</span></div>';
@@ -2641,28 +2908,35 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
   }
   form.addEventListener('change',function(e){
     var n=e.target.name;
+    if(n==='addr'){ var ad=addrById(e.target.value); if(ad) useAddr(ad); return }
     if(n==='ship'){co.ship=e.target.value; renderCheckout()}
-    else if(e.target.id==='oCity'){co.city=e.target.value; co.point=''; $('#oPointErr').hidden=true; renderPoints(); renderOrderSum()}
     else if(n==='point'){co.point=e.target.value; $('#oPointErr').hidden=true; renderOrderSum()}
   });
   form.addEventListener('input',function(e){var f=e.target.closest('.field'); if(f) f.classList.remove('is-bad')});
-  d.addEventListener('click',function(e){ if(e.target.closest('[data-edit-contacts]')){ co.edit=true; renderCheckout(); $('#oName').focus() } });
+  d.addEventListener('click',function(e){ if(e.target.closest('[data-edit-contacts]')){ co.edit=true; renderCheckout(); $('#oPhone').focus() } });
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var bad=[];
     function check(id,ok){var el=$('#'+id), f=el.closest('.field'); f.classList.toggle('is-bad',!ok); if(!ok) bad.push(el)}
-    check('oName',$('#oName').value.trim().length>1); check('oPhone',okPhone($('#oPhone').value)); check('oMail',okMail($('#oMail').value));
+    check('oPhone',okPhone($('#oPhone').value));
     if(bad.length){ co.edit=true; renderCheckout(); bad[0].focus(); return }
     if(co.ship==='courier'){ check('oCityC',$('#oCityC').value.trim().length>1); check('oStreet',$('#oStreet').value.trim().length>2); check('oHouse',$('#oHouse').value.trim().length>0) }
     else if(!co.point){ $('#oPointErr').hidden=false; bad.push(co.city?$('#oPoints input'):$('#oCity')) }
     if(bad.length){ if(bad[0]) bad[0].focus(); return }
     var t=totals(), num=String(Math.floor(100000+Math.random()*900000));
     var o={num:num,id:'N‑'+num,date:new Date().toISOString(),sub:t.sub,disc:t.disc,del:t.del,total:t.total,cnt:t.cnt,ship:co.ship,pay:form.pay.value,status:'assembling',eta:etaDate().toISOString(),reviews:{},
-      contact:{name:$('#oName').value.trim(),phone:fmtPhone($('#oPhone').value),email:$('#oMail').value.trim()},
+      contact:{name:user&&user.name||'',phone:fmtPhone($('#oPhone').value)}, receipt:receiptMail()?user.email:fmtPhone($('#oPhone').value),
       items:Object.keys(cart.items).map(function(k){return {k:k,q:cart.items[k]}})};
     if(co.ship==='courier'){ o.addr={city:$('#oCityC').value.trim(),street:$('#oStreet').value.trim(),house:$('#oHouse').value.trim(),flat:$('#oFlat').value.trim(),entr:$('#oEntr').value.trim(),floor:$('#oFloor').value.trim()}; o.note=$('#oNote').value.trim() }
     else o.point=co.point;
-    if(user){ user.phone=digits(o.contact.phone); if(o.addr) user.addr=o.addr; if(o.point) user.point=o.point; store.set('nura-user',user) }
+    /* гость оформил заказ — кабинет создается по номеру телефона, имя можно добавить на следующем экране */
+    justMade=!user; if(!user){ user={phone:digits(o.contact.phone),name:'',email:''}; store.set('nura-demo',1); mergeFavs() }
+    /* выбранный адрес может быть чужим: тогда у заказа свой получатель. Новый адрес запоминаем в кабинете */
+    var ua=co.addr&&addrById(co.addr);
+    if(ua&&ua.to) o.to={name:ua.to.name,phone:fmtPhone(ua.to.phone)};
+    if(!ua){ var na=o.addr?Object.assign({ship:'courier'},o.addr):{ship:'point',point:o.point,city:pointById[o.point].city};
+      ua=addrs().filter(function(a){return !a.to&&addrLine(a)===addrLine(na)})[0]||addAddr(na) }
+    user.last=ua.id; store.set('nura-user',user); co.addr=null; co.point=''; ['oStreet','oHouse','oFlat','oEntr','oFloor'].forEach(function(id){$('#'+id).value=''});
     orders.unshift(o); saveOrders(); lastOrder=o;
     cart={items:{},promo:''}; promoMsg=''; save(); $('#oNote').value=''; co.edit=false; sync();
     location.hash='order';
@@ -2682,15 +2956,16 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
   }
   orders=orders.map(normOrder);
   function saveOrders(){store.set('nura-orders',orders)}
-  /* демо: у вошедшего пользователя уже есть доставленный заказ и заказ в пути */
+  /* у вошедшего пользователя уже есть доставленный заказ и заказ в пути */
   function seedDemo(){
     if(!user||store.get('nura-demo',0)) return;
-    var now=new Date(), c={name:user.name,phone:fmtPhone(user.phone||''),email:user.email};
+    var now=new Date(), c={name:user.name||'',phone:fmtPhone(user.phone||'')};
     orders.push(normOrder({num:'482913',id:'N‑482913',date:addDays(now,-6).toISOString(),eta:addDays(now,-1).toISOString(),status:'delivered',ship:'point',point:'msk-pokr',pay:'online',
       items:[{k:'glow',q:1},{k:'aroma',q:1}],sub:9780,disc:0,del:0,total:9780,cnt:2,contact:c}));
     orders.push(normOrder({num:'517204',id:'N‑517204',date:addDays(now,-1).toISOString(),eta:addDays(now,1).toISOString(),status:'transit',ship:'courier',pay:'cod',
       addr:{city:'Москва',street:'ул. Садовая-Черногрязская',house:'12',flat:'34',entr:'2',floor:'5'},items:[{k:'mini~0',q:1}],sub:4990,disc:0,del:390,total:5380,cnt:1,contact:c}));
     orders.sort(function(a,b){return new Date(b.date)-new Date(a.date)});
+    if(!addrs().length) addAddr({label:'Дом',ship:'courier',city:'Москва',street:'ул. Садовая-Черногрязская',house:'12',flat:'34',entr:'2',floor:'5'});
     saveOrders(); store.set('nura-demo',1);
   }
   seedDemo();
@@ -2716,6 +2991,13 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
 
   /* ---------- страница «Заказ принят» ---------- */
   function orderLines(o){return o.items.map(function(x){var it=parse(x.k); return it?'<div class="sum__row"><span>'+it.label+' × '+x.q+'</span><span>'+money(it.p.pr*x.q)+'</span></div>':''}).join('')}
+  var justMade=false, nameSaved=false;
+  function newAccHtml(o){
+    if(!user||!justMade) return '';
+    if(nameSaved&&user.name) return '<div class="newacc newacc--ok"><b>'+esc(user.name)+', приятно познакомиться!</b><a class="btn btn--dark" href="#account">Перейти в личный кабинет</a></div>';
+    return '<form class="newacc" id="nameForm" novalidate><b>Мы создали для вас кабинет</b><p>В нем статус заказа, избранное и чеки. Вход по номеру '+telT(user.phone)+', без пароля</p>'+
+      '<div class="field"><label for="nName">Как к вам обращаться?</label><div class="newacc__row"><input class="inp" id="nName" name="name" autocomplete="given-name" placeholder="Имя"><button class="btn btn--dark" type="submit">Сохранить</button></div><span class="field__err">Напишите имя</span></div></form>';
+  }
   function renderOrder(){
     var o=lastOrder||orders[0];
     if(!o){ $('#orderRoot').innerHTML='<div class="empty">'+botSvg()+'<h1 class="h2">Заказов пока нет</h1><p class="lead">Когда вы оформите заказ, здесь появится его номер и состав</p><a class="btn btn--dark" href="#catalog">В каталог</a></div>'; return }
@@ -2723,7 +3005,8 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
     $('#orderRoot').innerHTML='<div class="done"><span class="done__ico">'+ico('ok')+'</span><h1 class="h2">Заказ '+o.id+' принят</h1>'+
       '<p class="lead">Спасибо! Мы уже собираем коробку и напишем, когда заказ будет в пути. '+w[0]+' — <b>'+w[1]+'</b></p>'+
       '<p class="demo-note">Демо-версия: заказ никуда не отправлен, оплата не списана</p>'+
-      '<div class="done__box"><div class="sum__rows">'+orderLines(o)+'<div class="sum__row"><span>'+(o.ship==='point'?'Пункт выдачи':'Адрес')+'</span><span style="text-align:right">'+addrText(o)+'</span></div><div class="sum__row"><span>Оплата</span><span>'+(o.pay==='cod'?'При получении':'Онлайн')+'</span></div></div>'+
+      newAccHtml(o)+
+      '<div class="done__box"><div class="sum__rows">'+orderLines(o)+'<div class="sum__row"><span>'+(o.ship==='point'?'Пункт выдачи':'Адрес')+'</span><span style="text-align:right">'+addrText(o)+'</span></div>'+(o.to?'<div class="sum__row"><span>Получатель</span><span style="text-align:right">'+esc(o.to.name)+', '+telT(o.to.phone)+'</span></div>':'')+'<div class="sum__row"><span>Оплата</span><span>'+(o.pay==='cod'?'При получении':'Онлайн')+'</span></div>'+(o.receipt?'<div class="sum__row"><span>Электронный чек</span><span style="text-align:right;white-space:nowrap">'+esc(o.receipt)+'</span></div>':'')+'</div>'+
       '<div class="sum__total"><span>Итого</span><b>'+money(o.total)+'</b></div></div>'+
       '<div class="done__btns"><a class="btn btn--dark" href="#account">Мои заказы</a><a class="btn btn--line" href="#catalog">Продолжить покупки</a></div></div>';
   }
@@ -2732,29 +3015,70 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
   function renderAccount(){
     var el=$('#accRoot');
     if(!user){
-      el.innerHTML='<div class="login-card soft"><span class="lp__mark" aria-hidden="true"><svg><use href="#mark"/></svg></span><h1 class="h2">Вход в кабинет</h1><p class="lead">Здесь хранятся ваши заказы, избранное и контакты для быстрого оформления</p><button type="button" class="btn btn--dark" data-login>Войти</button></div>';
+      el.innerHTML='<div class="login-card soft"><span class="lp__mark" aria-hidden="true"><svg><use href="#mark"/></svg></span><h1 class="h2">Вход в кабинет</h1><p class="lead">Заказы, избранное и чеки в одном месте. Нужен только номер телефона</p><button type="button" class="btn btn--dark" data-login>Войти</button></div>';
       return;
     }
     var fl=favs.map(function(id){return byId[id]}).filter(Boolean);
-    var tabs=[['orders','Заказы',orders.length],['fav','Избранное',fl.length]], body;
+    var tabs=[['orders','Заказы',orders.length],['fav','Избранное',fl.length],['me','Профиль','']], body;
     if(accTab==='fav') body=fl.length?'<div class="pgrid">'+fl.map(function(p){return card(p,true)}).join('')+'</div>'
       :'<div class="acc__empty soft"><span class="fav-demo">'+HEART+'</span><div><h2 class="h2">Здесь будут любимые устройства</h2></div><p class="lead">Нажмите на сердечко на карточке товара, и он сохранится в этой подборке</p><a class="btn btn--accent" href="#catalog">В каталог</a></div>';
+    else if(accTab==='me') body=profileHtml();
     else body=orders.length?'<div class="olist">'+orders.map(ocard).join('')+'</div>'
       :'<div class="acc__empty soft"><div><h2 class="h2">Заказов пока нет</h2></div><p class="lead">Оформите первый заказ, и он появится здесь вместе со статусом и датой доставки</p><a class="btn btn--accent" href="#catalog">В каталог</a></div>';
     el.innerHTML='<div class="acc"><aside class="acc__side soft">'+
         '<label class="acc__photo" title="Сменить фото">'+avaHtml('lg')+'<span class="acc__cam" aria-hidden="true">'+ico('camera')+'</span><input type="file" accept="image/*" id="avaInp" class="sr" aria-label="Загрузить фото профиля"></label>'+
-        '<div class="acc__who"><h1 class="acc__name">'+esc(user.name)+'</h1><p class="acc__mail">'+esc(user.email)+(user.phone?'<br>'+fmtPhone(user.phone):'')+'</p></div>'+
+        '<div class="acc__who"><h1 class="acc__name'+(user.name?'':' acc__name--tel')+'">'+(user.name?esc(user.name):fmtPhone(user.phone))+'</h1><p class="acc__mail">'+(user.name?fmtPhone(user.phone):'<button type="button" class="citylink" data-tab="me">Добавить имя</button>')+'</p></div>'+
         '<button type="button" class="btn btn--light btn--sm" data-logout>Выйти</button></aside>'+
-      '<div class="acc__main"><div class="acc__tabs" role="tablist">'+tabs.map(function(t){var on=t[0]===accTab;return '<button type="button" role="tab" class="fchip'+(on?' is-on':'')+'" aria-selected="'+on+'" data-tab="'+t[0]+'">'+t[1]+'<span>'+t[2]+'</span></button>'}).join('')+'</div>'+body+'</div></div>';
+      '<div class="acc__main"><div class="acc__tabs" role="tablist">'+tabs.map(function(t){var on=t[0]===accTab;return '<button type="button" role="tab" class="fchip'+(on?' is-on':'')+'" aria-selected="'+on+'" data-tab="'+t[0]+'">'+t[1]+(t[2]===''?'':'<span>'+t[2]+'</span>')+'</button>'}).join('')+'</div>'+body+'</div></div>';
   }
+  /* профиль: имя, город, куда присылать чек и подписка — каждое отдельным действием */
+  function profileHtml(){
+    var mail=user.rc==='mail', to=okMail(user.email)?esc(user.email):telT(user.phone);
+    return '<div class="me">'+
+      '<form class="me__card soft" id="meForm" novalidate><h2>Контакты</h2><div class="fields">'+
+        '<div class="field"><label for="meName">Имя</label><input class="inp" id="meName" autocomplete="given-name" placeholder="Как к вам обращаться" value="'+esc(user.name||'')+'"></div>'+
+        '<div class="field"><span class="flabel">Город доставки</span><button type="button" class="inp me__city" data-city-open><span>'+city.n+'</span>'+ico('pin')+'</button></div></div>'+
+        '<button class="btn btn--light" type="submit">Сохранить</button></form>'+
+      '<section class="me__card soft"><h2>Адреса доставки</h2><p>Второй дом, родители или друзья в другом городе. При оформлении останется выбрать нужный адрес</p><div class="addrs">'+
+        addrs().map(function(a){return '<div class="addr">'+ico(a.ship==='point'?'pin':'truck')+'<div>'+addrHtml(a)+'<button type="button" class="citylink" data-addr-edit="'+a.id+'">Изменить</button></div><button type="button" class="addr__x" data-addr-del="'+a.id+'" aria-label="Удалить адрес: '+esc(addrName(a))+'">'+ico('plus')+'</button></div>'}).join('')+
+        '<button type="button" class="addr-new" data-addr-new>'+ico('plus')+'<span>Добавить адрес</span></button></div></section>'+
+      '<form class="me__card soft" id="rcForm" novalidate><h2>Электронный чек</h2><p>По умолчанию приходит на телефон '+telT(user.phone)+'. Если удобнее, присылайте на почту</p>'+
+        '<div class="seg" role="radiogroup" aria-label="Куда присылать чек"><label><input type="radio" name="rc" value="tel"'+(mail?'':' checked')+'><span>На телефон</span></label><label><input type="radio" name="rc" value="mail"'+(mail?' checked':'')+'><span>На почту</span></label></div>'+
+        '<div class="me__mail"'+(mail?'':' hidden')+'><div class="field"><label for="meMail">Почта</label><div class="newacc__row"><input class="inp" id="meMail" type="email" autocomplete="email" placeholder="name@mail.ru" value="'+esc(user.email||'')+'"><button class="btn btn--light" type="submit">Сохранить</button></div><span class="field__err">Проверьте адрес почты</span></div></div></form>'+
+      '<div class="me__card me__news soft"><div><h2>Скидки и новинки</h2><p>'+(user.news?'Вы подписаны. Письма и промокоды приходят на '+to:'Раз в месяц: промокоды, новые устройства и сценарии для дома. Пришлем на '+to)+'</p></div>'+
+        '<button type="button" class="btn '+(user.news?'btn--line':'btn--dark')+'" data-news>'+(user.news?'Отписаться':'Подписаться')+'</button></div></div>';
+  }
+  function saveUser(){store.set('nura-user',user)}
+  d.addEventListener('submit',function(e){
+    var f=e.target;
+    if(f.id==='nameForm'){ e.preventDefault(); var n=$('#nName'), v=n.value.trim(); n.closest('.field').classList.toggle('is-bad',v.length<2); if(v.length<2){n.focus(); return}
+      user.name=v; saveUser(); if(lastOrder&&lastOrder.contact){lastOrder.contact.name=v; saveOrders()} nameSaved=true; renderOrder() }
+    else if(f.id==='meForm'){ e.preventDefault(); user.name=$('#meName').value.trim(); saveUser(); renderAccount(); say('Сохранили','#catalog','В каталог') }
+    else if(f.id==='rcForm'){ e.preventDefault(); var m=$('#meMail'), ok=okMail(m.value); m.closest('.field').classList.toggle('is-bad',!ok); if(!ok){m.focus(); return}
+      user.email=m.value.trim(); user.rc='mail'; saveUser(); renderAccount(); say('Чеки будут приходить на '+esc(user.email),'#catalog','В каталог') }
+  });
+  d.addEventListener('change',function(e){
+    if(e.target.name!=='rc') return; var mail=e.target.value==='mail'; $('.me__mail').hidden=!mail;
+    if(!mail){ user.rc='tel'; saveUser() } else if(okMail(user.email)){ user.rc='mail'; saveUser() } else $('#meMail').focus();
+  });
+  d.addEventListener('click',function(e){ if(!e.target.closest('[data-news]')) return;
+    user.news=!user.news; saveUser(); renderAccount(); say(user.news?'Готово, вы подписаны на скидки и новинки':'Вы отписались от рассылки','#catalog','В каталог') });
+  /* избранное гостя переезжает в кабинет и возвращается при следующем входе */
+  function mergeFavs(){ var old=store.get('nura-fav-acc',[]); if(!Array.isArray(old)) old=[]; old.forEach(function(id){ if(byId[id]&&favs.indexOf(id)<0) favs.push(id) }); store.set('nura-fav',favs); store.del('nura-fav-acc') }
   function doLogin(){
-    var n=$('#lName'), ph=$('#lPhone'), m=$('#lMail'), okN=n.value.trim().length>1, okP=okPhone(ph.value), okM=okMail(m.value);
-    [[n,okN],[ph,okP],[m,okM]].forEach(function(x){x[0].closest('.field').classList.toggle('is-bad',!x[1])});
-    if(!okN||!okP||!okM){ [n,ph,m][[okN,okP,okM].indexOf(false)].focus(); return }
-    user={name:n.value.trim(),phone:digits(ph.value),email:m.value.trim()}; store.set('nura-user',user);
-    seedDemo(); accTab='orders';
-    if(pendingFav&&favs.indexOf(pendingFav)<0){ favs.unshift(pendingFav); store.set('nura-fav',favs); accTab='fav'; say(byId[pendingFav].n+' в избранном','#catalog','В каталог') }
-    pendingFav=null; sync(); if(isOpen(loginPop)) loginDone(); else renderAccount();
+    var was=store.get('nura-acc',null);
+    user=was&&was.phone===lgPhone?was:{phone:lgPhone,name:'',email:''}; saveUser();
+    mergeFavs(); seedDemo(); accTab=popWho==='fav'?'fav':'orders';
+    sync(); if(isOpen(loginPop)) loginDone(); else renderAccount();
+  }
+
+  /* ---------- избранное: работает без входа, кабинет предлагаем позже ---------- */
+  function renderFav(){
+    var fl=favs.map(function(id){return byId[id]}).filter(Boolean);
+    $('#favRoot').innerHTML='<div class="page-head"><h1 class="h1">Избранное'+(fl.length?' <span class="count">'+fl.length+' '+plural(fl.length,'товар','товара','товаров')+'</span>':'')+'</h1></div>'+
+      (fl.length?(user?'':'<div class="favask soft"><span class="fav-demo">'+HEART+'</span><p><b>Чтобы список не потерялся</b>Сейчас он хранится только в этом браузере. Войдите по номеру телефона, и он откроется на любом устройстве</p><button type="button" class="btn btn--dark" data-login="fav">Сохранить в кабинете</button></div>')+
+        '<div class="pgrid">'+fl.map(function(p){return card(p,true)}).join('')+'</div>'
+      :'<div class="empty">'+botSvg()+'<h2 class="h2">Пока ничего не выбрано</h2><p class="lead">Нажмите на сердечко на карточке товара, и он появится здесь. Входить для этого не нужно</p><a class="btn btn--dark" href="#catalog">В каталог</a></div>');
   }
   /* уменьшаем фото в браузере, чтобы аватар и фото к отзыву помещались в хранилище */
   function shrink(file,max,square,cb){
@@ -2815,7 +3139,7 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
     var rows=[[o.ship==='point'?(p&&p.store?'Самовывоз':'Пункт выдачи'):'Курьер',addrText(o)]];
     if(o.ship==='point'&&p) rows.push(['Часы работы',p.hours]);
     rows.push([w[0],'<b>'+w[1]+'</b>']);
-    if(o.contact) rows.push(['Получатель',esc(o.contact.name)+'<br>'+esc(o.contact.phone)]);
+    if(o.contact) rows.push(['Получатель',o.to?esc(o.to.name)+'<br>'+esc(o.to.phone):(o.contact.name?esc(o.contact.name)+'<br>':'')+esc(o.contact.phone)]);
     rows.push(['Оплата',o.pay==='cod'?'При получении':'Онлайн, оплачено']);
     var items=o.items.map(function(x){var it=parse(x.k); if(!it) return ''; var m=ims(it.p,it.vi)[0]; return '<a class="om__item" href="#p-'+it.p.id+'"><span class="othumb pic'+mCls(m)+'">'+mHtml(m,'')+'</span><span>'+it.label+'<small>'+x.q+' шт.</small></span><b>'+money(it.p.pr*x.q)+'</b></a>'}).join('');
     var can=o.status==='assembling'||o.status==='transit', after=o.status==='delivered'||o.status==='received';
@@ -2886,7 +3210,7 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
     userBtn.setAttribute('aria-label',user?'Кабинет'+(n?', активных заказов: '+n:''):'Войти в кабинет');
   }
   function showTip(){
-    var o=user&&orders.filter(function(x){return x.status==='delivered'})[0]; if(!o||tipShown) return; tipShown=true;
+    var o=user&&orders.filter(function(x){return x.status==='delivered'})[0]; if(!o||tipShown||!cTip.hidden||!store.get('nura-city-ok',0)) return; tipShown=true;
     $('#uTipText').textContent=o.ship==='point'?'Заказ '+o.id+' ждёт вас в пункте выдачи':'Заказ '+o.id+' доставлен';
     tip.hidden=false; requestAnimationFrame(function(){tip.classList.add('is-on')}); tipT=setTimeout(hideTip,10000);
   }
@@ -2955,7 +3279,7 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
         '<div class="cp__sum"><div><span>Товары, '+t.cnt+' шт.</span><span>'+money(t.sub)+'</span></div>'+
         (t.disc?'<div><span>Скидка</span><span>−'+money(t.disc)+'</span></div>':'')+
         '<div class="cp__total"><span>Итого</span><b>'+money(t.sub-t.disc)+'</b></div></div>'+
-        '<a class="btn btn--dark cp__go" href="#checkout" data-pop-go>Оформить заказ</a>'+
+        shipLine()+'<a class="btn btn--dark cp__go" href="#checkout" data-pop-go>Оформить заказ</a>'+
         '<p class="cp__note">Стоимость доставки посчитаем на следующем шаге</p></div>';
     box.scrollTop=top;
   }
@@ -2970,35 +3294,150 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
     popWho=why||null;
     $('.pop__box',loginPop).innerHTML='<button type="button" class="round cp__x" data-pop-close aria-label="Закрыть">'+ico('plus')+'</button>'+
       '<span class="lp__mark" aria-hidden="true"><svg><use href="#mark"/></svg></span>'+
-      '<h2 class="lp__title">Вход в кабинет</h2><p class="lp__lead">'+(why==='fav'?'Войдите, чтобы сохранять устройства в избранное':why==='checkout'?'Контакты подставятся в заказ сами':'Заказы, избранное и контакты для быстрого оформления')+'</p>'+
-      '<form id="loginForm" novalidate><div class="fields">'+
-      '<div class="field field--wide"><label for="lName">Имя</label><input class="inp" id="lName" name="name" autocomplete="given-name"><span class="field__err">Напишите имя</span></div>'+
-      '<div class="field field--wide"><label for="lPhone">Телефон</label><input class="inp" id="lPhone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (900) 000-00-00"><span class="field__err">Проверьте номер: в нём должно быть 11 цифр</span></div>'+
-      '<div class="field field--wide"><label for="lMail">Почта</label><input class="inp" id="lMail" name="email" type="email" autocomplete="email" placeholder="name@mail.ru"><span class="field__err">Проверьте адрес почты</span></div></div>'+
-      '<button class="btn btn--dark lp__btn" type="submit">Войти</button>'+
-      '<p class="lp__note">Демо-режим: код подтверждения не отправляется, данные хранятся только в вашем браузере</p></form>';
-    popOpen(loginPop);
-    setTimeout(function(){ var n=$('#lName'); if(n&&matchMedia('(pointer:fine)').matches) n.focus({preventScroll:true}) },380);
+      '<div id="lpBody"></div>';
+    lgStep='phone'; renderLogin(); popOpen(loginPop); lgFocus(380);
   }
+  var lgStep='phone', lgPhone='', lgT=0;
+  function lgFocus(ms){ setTimeout(function(){ var n=$('#lPhone')||$('#lCode'); if(n&&(lgStep==='code'||matchMedia('(pointer:fine)').matches)) n.focus({preventScroll:true}) },ms||0) }
+  function renderLogin(){
+    var why=popWho; clearInterval(lgT);
+    if(lgStep==='phone'){
+      $('#lpBody').innerHTML='<h2 class="lp__title">'+(why==='fav'?'Сохраним ваш список':'Вход в кабинет')+'</h2><p class="lp__lead">'+(why==='fav'?'Избранное откроется на любом устройстве, где вы войдете по этому номеру':why==='checkout'?'Адрес подставится в заказ сам':'Введите номер, и мы пришлем код. Если кабинета еще нет, он создастся сам')+'</p>'+
+        '<form id="loginForm" novalidate><div class="field"><label for="lPhone">Телефон</label><input class="inp" id="lPhone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (900) 000-00-00" value="'+fmtPhone(lgPhone)+'"><span class="field__err">Проверьте номер: в нем должно быть 11 цифр</span></div>'+
+        '<button class="btn btn--dark lp__btn" type="submit">Получить код</button><p class="lp__note">Демо-режим: код не отправляется, номер хранится только в вашем браузере</p></form>';
+      if(favs.length&&why!=='fav'&&why!=='checkout') $('#lpBody').insertAdjacentHTML('beforeend','<a class="lp__fav" href="#favorites" data-pop-go>'+ico('heart')+'<span>Избранное</span><small>'+favs.length+' '+plural(favs.length,'товар','товара','товаров')+', вход не нужен</small></a>');
+      return;
+    }
+    $('#lpBody').innerHTML='<h2 class="lp__title">Код из сообщения</h2><p class="lp__lead">Отправили на '+telT(lgPhone)+'<br><button type="button" class="citylink" data-lg-back>Изменить номер</button></p>'+
+      '<form id="loginForm" novalidate><div class="code"><input id="lCode" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="4" aria-label="Код из четырех цифр"><span></span><span></span><span></span><span></span></div>'+
+      '<p class="lp__note"><span id="lgWait"></span><br>Демо-режим: подойдут любые 4 цифры</p></form>';
+    codeBoxes(); var left=30;
+    (function step(){ var el=$('#lgWait'); if(!el){clearInterval(lgT); return}
+      el.innerHTML=left>0?'Отправить еще раз через 0:'+(left<10?'0':'')+left:'<button type="button" class="citylink" data-lg-again>Отправить код еще раз</button>'; if(left--<=0) clearInterval(lgT); if(left===29) lgT=setInterval(step,1000) })();
+  }
+  function codeBoxes(){ var i=$('#lCode'); if(!i) return; var v=i.value, on=d.activeElement===i; $$('.code span').forEach(function(b,k){ b.textContent=v[k]||''; b.classList.toggle('is-on',on&&k===Math.min(v.length,3)) }) }
+  d.addEventListener('input',function(e){ if(e.target.id!=='lCode') return; e.target.value=digits(e.target.value).slice(0,4); codeBoxes(); if(e.target.value.length===4) setTimeout(function(){ if(lgStep==='code'&&$('#lCode')) { lgStep='done'; doLogin() } },350) });
+  d.addEventListener('focusin',function(e){ if(e.target.id==='lCode') codeBoxes() }); d.addEventListener('focusout',function(e){ if(e.target.id==='lCode') setTimeout(codeBoxes,0) });
+  d.addEventListener('click',function(e){
+    if(e.target.closest('[data-lg-back]')){ lgStep='phone'; renderLogin(); lgFocus() }
+    else if(e.target.closest('[data-lg-again]')){ renderLogin(); lgFocus() }
+  });
+  function sendLogin(){
+    if(lgStep==='phone'){ var ph=$('#lPhone'), ok=okPhone(ph.value); ph.closest('.field').classList.toggle('is-bad',!ok); if(!ok){ph.focus(); return} lgPhone=digits(ph.value); lgStep='code'; renderLogin(); lgFocus() }
+  }
+
+  /* ---------- окно адреса: новый или изменить ---------- */
+  var addrPop=null, af=null;
+  function openAddr(a){
+    if(!addrPop) addrPop=popShell('pop--login pop--addr','Адрес доставки');
+    af=a?JSON.parse(JSON.stringify(a)):{ship:'courier',city:city.n}; af.other=!!af.to; af.to=af.to||{};
+    renderAddrForm(); popOpen(addrPop);
+  }
+  function fld(id,label,val,ph,err,cls,extra){return '<div class="field '+(cls||'')+'"><label for="'+id+'">'+label+'</label><input class="inp" id="'+id+'" value="'+esc(val||'')+'" placeholder="'+(ph||'')+'" '+(extra||'')+'>'+(err?'<span class="field__err">'+err+'</span>':'')+'</div>'}
+  function addrTop(){return '<button type="button" class="round cp__x" data-pop-close aria-label="Закрыть">'+ico('plus')+'</button>'}
+  function renderAddrForm(){
+    var pt=af.ship==='point', list=POINTS.filter(function(x){return x.city===af.city})[0], box=$('.pop__box',addrPop);
+    box.innerHTML=addrTop()+'<h2 class="lp__title">'+(af.id?'Изменить адрес':'Новый адрес')+'</h2><form id="addrForm" class="af" novalidate>'+
+      '<div class="seg" role="radiogroup" aria-label="Способ доставки"><label><input type="radio" name="afship" value="courier"'+(pt?'':' checked')+'><span>Курьер</span></label><label><input type="radio" name="afship" value="point"'+(pt?' checked':'')+'><span>Пункт выдачи</span></label></div>'+
+      '<div class="fields fields--addr">'+
+      fld('afLabel','Название',af.label,'Например, дом или мама','','field--wide')+
+      '<div class="field field--wide"><span class="flabel">Город</span><button type="button" class="inp me__city" data-af-city><span>'+af.city+'</span>'+ico('pin')+'</button></div>'+
+      (pt?'':fld('afStreet','Улица',af.street,'ул. Садовая','Укажите улицу','f3')+fld('afHouse','Дом',af.house,'12','Укажите дом')+fld('afFlat','Квартира',af.flat,'','','','inputmode="numeric"')+fld('afEntr','Подъезд',af.entr,'','','','inputmode="numeric"')+fld('afFloor','Этаж',af.floor,'','','','inputmode="numeric"'))+'</div>'+
+      (pt?'<div class="points">'+(list?list.list.map(function(p){return '<label class="opt opt--point"><input type="radio" name="afpoint" value="'+p.id+'"'+(p.id===af.point?' checked':'')+'><span><b>'+p.name+'</b>'+p.addr+'<small>'+p.hours+'</small></span></label>'}).join(''):'<p class="points__empty">В этом городе пока нет пунктов выдачи. Выберите другой город или доставку курьером</p>')+'</div><p class="perr" id="afPointErr" hidden>Выберите пункт выдачи</p>':'')+
+      '<label class="chk"><input type="checkbox" id="afOther"'+(af.other?' checked':'')+'><i>'+ico('ok')+'</i><span>Заказ получит другой человек</span></label>'+
+      (af.other?'<div class="fields">'+fld('afName','Имя получателя',af.to.name,'Мария','Напишите имя')+fld('afPhone','Телефон получателя',fmtPhone(af.to.phone),'+7 (900) 000-00-00','Проверьте номер: в нем должно быть 11 цифр','','type="tel"')+'</div>':'')+
+      '<button class="btn btn--dark lp__btn" type="submit">Сохранить адрес</button></form>';
+  }
+  function readAddr(){
+    var m={afLabel:'label',afStreet:'street',afHouse:'house',afFlat:'flat',afEntr:'entr',afFloor:'floor'};
+    Object.keys(m).forEach(function(id){var e=$('#'+id); if(e) af[m[id]]=e.value.trim()});
+    if($('#afName')) af.to={name:$('#afName').value.trim(),phone:digits($('#afPhone').value)};
+  }
+  function saveAddr(){
+    readAddr(); var bad=[], pt=af.ship==='point';
+    function ck(id,ok){var e=$('#'+id); e.closest('.field').classList.toggle('is-bad',!ok); if(!ok) bad.push(e)}
+    if(pt){ var okP=af.point&&pointById[af.point].city===af.city; $('#afPointErr').hidden=!!okP; if(!okP) bad.push($('#addrForm [name=afpoint]')||$('[data-af-city]')) }
+    else { ck('afStreet',af.street.length>2); ck('afHouse',af.house.length>0) }
+    if(af.other){ ck('afName',af.to.name.length>1); ck('afPhone',okPhone(af.to.phone)) }
+    if(bad.length){ bad[0].focus(); return }
+    var a={label:af.label,ship:af.ship,city:af.city}; if(pt) a.point=af.point; else ['street','house','flat','entr','floor'].forEach(function(k){a[k]=af[k]||''}); if(af.other) a.to=af.to;
+    var l=addrs(); if(af.id){ a.id=af.id; user.addrs=l.map(function(x){return x.id===a.id?a:x}); saveUser() } else addAddr(a);
+    popClose(addrPop); if(cur==='checkout') useAddr(a); else { if(co.addr===a.id){clearAddr(); co.addr=null; co.point=''} renderAccount(); say('Адрес сохранен','#catalog','В каталог') }
+  }
+  d.addEventListener('submit',function(e){ if(e.target.id==='addrForm'){ e.preventDefault(); saveAddr() } });
+  d.addEventListener('change',function(e){
+    if(!e.target.closest('#addrForm')) return; var n=e.target.name;
+    if(n==='afpoint'){ af.point=e.target.value; $('#afPointErr').hidden=true }
+    else if(n==='afship'||e.target.id==='afOther'){ readAddr(); if(n==='afship') af.ship=e.target.value; else af.other=e.target.checked; var t=$('.pop__box',addrPop).scrollTop; renderAddrForm(); $('.pop__box',addrPop).scrollTop=t; if(af.other&&n!=='afship') $('#afName').focus() }
+  });
+  d.addEventListener('input',function(e){ if(e.target.closest('#addrForm')){ var f=e.target.closest('.field'); if(f) f.classList.remove('is-bad') } });
+  d.addEventListener('click',function(e){
+    var t=e.target, x;
+    if(t.closest('[data-addr-new]')) openAddr();
+    else if(x=t.closest('[data-addr-edit]')) openAddr(addrById(x.dataset.addrEdit));
+    else if(x=t.closest('[data-addr-del]')){ user.addrs=addrs().filter(function(a){return a.id!==x.dataset.addrDel}); if(co.addr===x.dataset.addrDel){clearAddr(); co.addr=null; co.point=''} saveUser(); renderAccount(); say('Адрес удален','#catalog','В каталог') }
+    else if(t.closest('[data-af-city]')){ readAddr(); $('.pop__box',addrPop).innerHTML=addrTop()+'<h2 class="lp__title">Выберите город</h2><p class="lp__lead"><button type="button" class="citylink" data-af-back>Вернуться к адресу</button></p>'+citiesHtml(af.ship==='point',af.city,'data-af-pick'); $('.pop__box',addrPop).scrollTop=0 }
+    else if(x=t.closest('[data-af-pick]')){ if(af.city!==x.dataset.afPick){ af.city=x.dataset.afPick; af.point='' } renderAddrForm() }
+    else if(t.closest('[data-af-back]')) renderAddrForm();
+  });
+
+  /* ---------- выбор города ---------- */
+  function citiesHtml(pts,sel,attr){
+    return '<div class="cities">'+Object.keys(CITIES).map(function(k){return '<section><h3>'+k+'</h3><div class="cities__list">'+CITIES[k].filter(function(c){return !pts||hasPoints(c.n)}).map(function(c){var on=c.n===sel; return '<button type="button" class="cbtn'+(on?' is-on':'')+'" '+attr+'="'+c.n+'"'+(on?' aria-current="true"':'')+'><span>'+c.n+'</span><small>'+daysText(c,pts)+'</small></button>'}).join('')+'</div></section>'}).join('')+'</div>';
+  }
+  var cityPop=null, cTip=$('#cTip'), cityFromCart=false;
+  /* город открыли из корзины — после выбора или закрытия возвращаемся в корзину */
+  function closeCity(){ popClose(cityPop); if(cityFromCart){ cityFromCart=false; openCart() } }
+  function openCity(pts){
+    cityFromCart=isOpen(cartPop);
+    if(!cityPop) cityPop=popShell('pop--login pop--city','Выбор города');
+    hideCityTip(); hideTipSoft(); if(root.classList.contains('menu-open')) $('#burger').click(); popClose(cartPop,true);
+    $('.pop__box',cityPop).innerHTML='<button type="button" class="round cp__x" data-pop-close aria-label="Закрыть">'+ico('plus')+'</button>'+
+      '<h2 class="lp__title">'+(pts?'Где забрать заказ?':'Куда доставить?')+'</h2><p class="lp__lead">'+(pts?'Города, где есть пункты выдачи':'Покажем срок доставки для вашего города')+'</p>'+citiesHtml(pts,city.n,'data-city-pick');
+    popOpen(cityPop);
+  }
+  function setCity(n,quiet){
+    var c=findCity(n); if(!c) return; var ch=c!==city; city=c; store.set('nura-city',c.n); store.set('nura-city-ok',1); hideCityTip();
+    if(ch){ $('#oPointErr').hidden=true; var sel=co.addr&&addrById(co.addr); if(!sel||sel.city!==c.n){ var near=user&&addrIn(c.n); if(sel) clearAddr(); if(near) fillAddr(near) } if(co.point?pointById[co.point].city!==c.n:true){ co.point=''; co.city=hasPoints(c.n)?c.n:'' } }
+    syncCity(); if(!ch) return;
+    if(cur==='product') renderProduct(); else if(cur==='cart') renderCart(); else if(cur==='checkout') renderCheckout(); else if(cur==='account') renderAccount();
+    if(!quiet&&cur!=='checkout'&&cur!=='cart') say('Доставим в '+(c.to||c.n)+' <bdi style="white-space:nowrap">'+datesText(c)+'</bdi>','#catalog','В каталог');
+  }
+  function syncCity(){
+    $$('[data-city]').forEach(function(e){e.textContent=city.n}); $$('[data-city-dates]').forEach(function(e){e.textContent=datesText(city)});
+    $$('[data-days]').forEach(function(e){e.textContent=daysText(city,e.dataset.days==='p')});
+    var pn=$('[data-point-note]'); pn.textContent=city.n==='Москва'?daysText(city,true)+', а в магазине Nura в Москве — в день заказа':hasPoints(city.n)?daysText(city,true)+', рядом с домом':'В вашем городе пока нет, но привезет курьер';
+  }
+  function hideCityTip(){ if(cTip.hidden) return; cTip.classList.remove('is-on'); setTimeout(function(){cTip.hidden=true},400) }
+  function cityAsked(){return !!store.get('nura-city-ok',0)}
+  syncCity();
+  (function waitCity(){ if(cityAsked()) return; if(!root.classList.contains('is-ready')) return setTimeout(waitCity,300);
+    setTimeout(function(){ if(cityAsked()||isOpen(cityPop)) return; cTip.hidden=false; requestAnimationFrame(function(){cTip.classList.add('is-on')}) },900) })();
+  d.addEventListener('click',function(e){
+    if(e.target.closest('[data-city-yes]')){ setCity(city.n); setTimeout(showTip,700); return }
+    var co1=e.target.closest('[data-city-open]'); if(co1){ e.preventDefault(); openCity(co1.dataset.cityOpen==='points'); return }
+    var p=e.target.closest('[data-city-pick]'); if(p){ setCity(p.dataset.cityPick,cityFromCart); closeCity(); setTimeout(showTip,3600) }
+  });
   function loginDone(){
     var why=popWho; popClose(loginPop); popWho=null;
     if(cur==='account') renderAccount();
     if(cur==='checkout') renderCheckout();
-    if(why!=='fav') say('Здравствуйте, '+esc(user.name)+'!','#account','В кабинет');
+    if(cur==='favorites') renderFav();
+    if(why==='fav') say('Список сохранен в кабинете','#account','Открыть'); else say(user.name?'Здравствуйте, '+esc(user.name)+'!':'Вы вошли в кабинет','#account','В кабинет');
     tipShown=false; setTimeout(showTip,why==='fav'?1400:3600);
   }
   function hideTipSoft(){ if(tip&&!tip.hidden) hideTip() }
 
   d.addEventListener('click',function(e){
     var t=e.target;
-    if(t.closest('[data-pop-close]')){ popClose(isOpen(cartPop)?cartPop:loginPop); return }
+    if(t.closest('[data-pop-close]')){ if(isOpen(cityPop)) closeCity(); else popClose(isOpen(zoomPop)?zoomPop:isOpen(addrPop)?addrPop:isOpen(cartPop)?cartPop:loginPop); return }
     var go=t.closest('[data-pop-go]'); if(go){ popClose(cartPop,true); return }
     var lg=t.closest('[data-login]'); if(lg){ e.preventDefault(); if(toast) toast.classList.remove('is-on'); openLogin(lg.dataset.login||null); return }
     var a=t.closest('a[href="#cart"]'); if(a&&cur!=='cart'&&!e.metaKey&&!e.ctrlKey){ e.preventDefault(); if(toast) toast.classList.remove('is-on'); if(root.classList.contains('menu-open')) $('#burger').click(); openCart(); return }
     var u=t.closest('#userBtn'); if(u&&!user){ e.preventDefault(); openLogin(); return }
   },true);
-  d.addEventListener('keydown',function(e){ if(e.key==='Escape'){ if(isOpen(loginPop)) popClose(loginPop); else if(isOpen(cartPop)) popClose(cartPop) } });
-  window.addEventListener('hashchange',function(){ popClose(cartPop,true); popClose(loginPop,true) });
+  d.addEventListener('keydown',function(e){ if(e.key==='Escape'){ if(isOpen(cityPop)) closeCity(); else if(isOpen(zoomPop)) popClose(zoomPop); else if(isOpen(addrPop)) popClose(addrPop); else if(isOpen(loginPop)) popClose(loginPop); else if(isOpen(cartPop)) popClose(cartPop) } });
+  window.addEventListener('hashchange',function(){ popClose(cartPop,true); popClose(loginPop,true); popClose(cityPop,true); popClose(addrPop,true); popClose(zoomPop,true) });
 
   function askWay(w){ var a=$('#aMail'); if(!a) return; var tel=w==='tel';
     a.type=tel?'tel':'email'; a.autocomplete=tel?'tel':'email'; a.placeholder=tel?'+7 (900) 000-00-00':'name@mail.ru'; a.value='';
@@ -3010,9 +3449,10 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
   function sync(){
     var t=totals(); cartN.textContent=t.cnt; cartN.style.display=t.cnt?'':'none';
     [].forEach.call(document.querySelectorAll('[data-cart-n]'),function(e){e.textContent=t.cnt; e.hidden=!t.cnt});
-    $$('[data-add]').forEach(function(b){b.classList.toggle('is-added',inCart(byId[b.dataset.add]))});
+    $$('[data-add]').forEach(function(b){var p=byId[b.dataset.add], on=inCart(p); b.classList.toggle('is-added',on); b.setAttribute('aria-pressed',!!on); b.setAttribute('aria-label',(on?'Убрать из корзины: ':'Добавить в корзину: ')+p.n)});
     $$('[data-acc-link]').forEach(function(a){a.textContent=user?'Кабинет':'Войти'});
     $$('[data-fav]').forEach(function(b){var on=isFav(byId[b.dataset.fav]); b.classList.toggle('is-on',on); b.setAttribute('aria-pressed',on)});
+    $$('[data-fav-n]').forEach(function(e){e.textContent=favs.length; e.hidden=!favs.length});
     syncUser();
     if(cur==='cart') renderCart();
     if(isOpen(cartPop)) renderCartPop();
@@ -3023,7 +3463,7 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
     if(!toast){toast=d.createElement('div'); toast.className='toast'; toast.setAttribute('role','status'); d.body.appendChild(toast)}
     var ext=/^https?:/.test(href||'');
     toast.classList.toggle('toast--card',!!card);
-    toast.innerHTML='<span>'+text+'</span><a href="'+(href||'#cart')+'"'+(href==='#login'?' data-login':'')+(ext?' target="_blank" rel="noopener"':'')+'>'+(label||'В корзину')+'</a>';
+    toast.innerHTML='<span>'+text+'</span><a href="'+(href||'#cart')+'"'+(href==='#login'?' data-login="fav"':'')+(ext?' target="_blank" rel="noopener"':'')+'>'+(label||'В корзину')+'</a>';
     clearTimeout(toastT); requestAnimationFrame(function(){toast.classList.add('is-on')});
     toastT=setTimeout(function(){toast.classList.remove('is-on')},ms||3200);
   }
@@ -3039,12 +3479,19 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
     if(e.key!=='Enter') return; var t=e.target.closest&&e.target.closest('.fsocial .social:not([href])'); if(t){ e.preventDefault(); t.click() }
   });
   function toggleFav(id,btn){
-    if(!user){ pendingFav=id; openLogin('fav'); return }
     var i=favs.indexOf(id), on=i<0; if(on) favs.unshift(id); else favs.splice(i,1);
     store.set('nura-fav',favs); sync();
     if(btn&&on){btn.classList.remove('is-pop'); void btn.offsetWidth; btn.classList.add('is-pop')}
-    say(on?byId[id].n+' в избранном':'Убрано из избранного','#account','Избранное');
-    if(cur==='account') renderAccount();
+    /* третье устройство в списке — хороший момент один раз предложить кабинет */
+    if(on&&!user&&favs.length>=3&&!store.get('nura-fav-ask',0)){ store.set('nura-fav-ask',1); say('<b>В избранном уже '+favs.length+' '+plural(favs.length,'устройство','устройства','устройств')+'</b>Войдите по номеру телефона, чтобы список не потерялся','#login','Сохранить список',7000,true) }
+    else say(on?byId[id].n+' в избранном':'Убрано из избранного','#favorites','Избранное');
+    if(cur==='account') renderAccount(); if(cur==='favorites') renderFav();
+  }
+  /* повторное нажатие на галочку убирает товар; количество меняется только в корзине */
+  function toggleAdd(p){
+    if(!inCart(p)) return add(keyOf(p,0));
+    Object.keys(cart.items).forEach(function(k){var it=parse(k); if(it&&it.p===p) delete cart.items[k]});
+    save(); sync(); say('Убрали из корзины: '+p.n,'#cart','Корзина');
   }
   function add(key,q){cart.items[key]=(cart.items[key]||0)+(q||1); save(); sync(); bump(); say(parse(key).label+' в корзине')}
 
@@ -3053,14 +3500,14 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
     if(!t) return;
     if(t.hasAttribute('data-fav')){ e.preventDefault(); toggleFav(t.dataset.fav,t) }
     else if(t.hasAttribute('data-tab')){ accTab=t.dataset.tab; renderAccount() }
-    else if(t.hasAttribute('data-add')){ e.preventDefault(); add(keyOf(byId[t.dataset.add],0)) }
+    else if(t.hasAttribute('data-add')){ e.preventDefault(); toggleAdd(byId[t.dataset.add]) }
     else if(t.hasAttribute('data-buy')){ add(keyOf(byId[pd.id],pd.vi),pd.qty); pd.qty=1; renderProduct() }
     else if(t.hasAttribute('data-pq')){ pd.qty=Math.max(1,Math.min(9,pd.qty+ +t.dataset.d)); renderProduct() }
     else if(t.hasAttribute('data-qty')){ var k=t.dataset.qty, q=(cart.items[k]||0)+ +t.dataset.d; if(q<1) delete cart.items[k]; else cart.items[k]=Math.min(q,9); save(); sync() }
     else if(t.hasAttribute('data-del')){ delete cart.items[t.dataset.del]; save(); sync() }
-    else if(t.hasAttribute('data-mi')){ pd.mi=+t.dataset.mi; renderProduct() }
+    else if(t.hasAttribute('data-mi')){ setMi(+t.dataset.mi) }
     else if(t.hasAttribute('data-vi')){ pd.vi=+t.dataset.vi; pd.mi=0; renderProduct() }
-    else if(t.hasAttribute('data-logout')){ user=null; store.del('nura-user'); sync(); renderAccount() }
+    else if(t.hasAttribute('data-logout')){ store.set('nura-acc',user); store.set('nura-fav-acc',favs); favs=[]; store.set('nura-fav',favs); user=null; justMade=false; clearAddr(); co.addr=null; co.point=''; store.del('nura-user'); sync(); renderAccount() }
     else if(t.hasAttribute('data-again')){ var o=orders[+t.dataset.again]; o.items.forEach(function(x){ if(parse(x.k)) cart.items[x.k]=Math.min(9,(cart.items[x.k]||0)+x.q) }); save(); sync(); openCart() }
     else { /* аккордеон: вопросы и вкладки товара */
       var item=t.parentNode, open=!item.classList.contains('is-open');
@@ -3077,7 +3524,7 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
       if(v==='NURA10'){cart.promo=v; promoMsg='Скидка 10% применена'} else {cart.promo=''; promoMsg=v?'Такого промокода нет. Попробуйте NURA10':'Введите промокод'}
       save(); sync();
     } else if(f.id==='loginForm'){
-      e.preventDefault(); doLogin();
+      e.preventDefault(); sendLogin();
     } else if(f.id==='askForm'){
       e.preventDefault();
       var a=$('#aMail'), x=$('#aText'), tel=a.type==='tel', okA=tel?okPhone(a.value):okMail(a.value), okX=x.value.trim().length>3, note=$('#askNote');
@@ -3112,7 +3559,7 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
   /* ---------- роутер ---------- */
   var views={}, cur=null;
   $$('.view').forEach(function(v){views[v.dataset.view]=v});
-  var TITLES={home:'Nura Home',catalog:'Каталог',cart:'Корзина',checkout:'Оформление заказа',order:'Заказ принят',account:'Кабинет',about:'О бренде',app:'Приложение',support:'Поддержка',legal:'Документы',nf:'Страница не найдена'};
+  var TITLES={home:'Nura Home',catalog:'Каталог',cart:'Корзина',checkout:'Оформление заказа',order:'Заказ принят',account:'Кабинет',favorites:'Избранное',about:'О бренде',app:'Приложение',support:'Поддержка',legal:'Документы',nf:'Страница не найдена'};
   function route(){
     var h=''; try{h=decodeURIComponent(location.hash.replace(/^#/,''))}catch(e){}
     var name='home', target=null, title=null;
@@ -3127,6 +3574,7 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
     else if(name==='cart') renderCart();
     else if(name==='checkout') renderCheckout();
     else if(name==='order') renderOrder();
+    else if(name==='favorites') renderFav();
     else if(name==='account'){ renderAccount(); if(!user) setTimeout(function(){openLogin()},250) }
     var same=cur===name; cur=name;
     Object.keys(views).forEach(function(k){views[k].hidden=k!==name});
@@ -3192,9 +3640,14 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
 
   /* ---------- шапка ---------- */
   var header=$('#header'), hero=$('#top'), lastY=0;
+  var hdrT=0;
   function onScroll(){
-    var y=window.scrollY, edge=root.classList.contains('is-inner')?8:hero.offsetHeight-header.offsetHeight-8;
-    header.classList.toggle('is-solid',y>edge);
+    var y=window.scrollY, inner=root.classList.contains('is-inner'), solid=y>(inner?8:hero.offsetHeight), was=header.classList.contains('is-solid'), c=header.classList;
+    if(inner){ clearTimeout(hdrT); c.remove('is-drop','is-lift'); c.toggle('is-solid',solid) }
+    else if(solid){ clearTimeout(hdrT); hdrT=0; c.remove('is-lift'); if(!was) c.add('is-solid','is-drop') }
+    else if(was&&!hdrT){ var off=function(){hdrT=0; c.remove('is-solid','is-drop','is-lift')};
+      if(y<header.offsetHeight) off(); else { c.remove('is-drop'); c.add('is-lift'); hdrT=setTimeout(off,260) } }
+    else if(hdrT&&y<header.offsetHeight){ clearTimeout(hdrT); hdrT=0; c.remove('is-solid','is-drop','is-lift') }
     lastY=y;
     parallax();
   }
@@ -3347,7 +3800,7 @@ html[data-page="home"] .footer{position:relative;z-index:1;margin-top:calc(var(-
     }).then(function(){ b.classList.add('is-done'); clearTimeout(b._t); b._t=setTimeout(function(){b.classList.remove('is-done')},1800) });
   });
 
-  /* ---------- подписка (демо: отправлять некуда) ---------- */
+  /* ---------- подписка ---------- */
   var form=$('#subForm'), note=$('#subNote');
   form.addEventListener('submit',function(e){
     e.preventDefault();
