@@ -50,7 +50,7 @@ h1,h2,h3{font-weight:400}ul{list-style:none;padding:0}.nb{white-space:nowrap}
 .bd{display:none}
 
 /* первый экран */
-.hero{height:var(--H);margin-top:calc(-1*var(--hd)*var(--u))}.hero.nogl{background:url(assets/v3/still-wave.webp) center/cover}
+.hero{height:var(--H);margin-top:calc(-1*var(--hd)*var(--u))}.hero{background:url(assets/v3/still-wave.webp) center/cover}
 .hi{left:0;right:0;top:calc(120*var(--u));text-align:center;font-size:calc(18*var(--u));line-height:1.3;letter-spacing:-.05em;color:#DADADA;pointer-events:none}
 h1{left:0;right:0;top:calc(158*var(--u));text-align:center;font-size:calc(55*var(--u));line-height:.86;letter-spacing:-.084em;white-space:nowrap;pointer-events:none}
 h1>span{display:block}
@@ -60,8 +60,8 @@ h1>span{display:block}
 .hero .glass{height:calc(158*var(--u))}
 
 /* хедер закреплен: логотип, телеграм, меню. темная подложка появляется при прокрутке */
-.top{position:sticky;top:0;height:calc(var(--hd)*var(--u));z-index:5;isolation:isolate;transition:background .25s}
-.top:not(.at0){background:rgb(24 24 24/.985)}
+.top{position:sticky;top:0;height:calc(var(--hd)*var(--u));z-index:5;isolation:isolate}
+.top:before{content:"";position:absolute;inset:0;z-index:-2;background:rgb(24 24 24/.985);opacity:0;transition:opacity .25s;will-change:opacity}.top:not(.at0):before{opacity:1}
 .logo{position:absolute;left:calc(25*var(--u));top:calc((var(--hd) - 26)/2*var(--u));width:calc(26*var(--u));height:calc(26*var(--u))}.logo:before{content:"";position:absolute;inset:-10px}.logo svg{position:absolute;inset:0;width:100%;height:100%}
 .logo .g{opacity:0;pointer-events:none}.logo.glitch{animation:jitter .22s steps(1) both}.logo.glitch .ga{animation:split-a .22s steps(1) both}.logo.glitch .gb{animation:split-b .22s steps(1) both}
 @keyframes jitter{0%,100%{translate:0}20%{translate:2px}40%{translate:-2px}65%{translate:1px}85%{translate:0}}
@@ -113,8 +113,8 @@ h3 b{display:inline-block;white-space:nowrap;position:relative;top:calc(-1.5*var
 }
 
 /* контакты */
-.contact{height:max(calc(956*var(--u)),min(var(--H) - var(--hd)*var(--u),1040*var(--u)))}.contact.nogl{background:url(assets/v3/still-echo.webp) center/cover}
-@container site (min-width:1000px){.hero.nogl{background-image:url(assets/v3/wide-wave.webp)}.contact.nogl{background-image:url(assets/v3/wide-echo.webp)}}
+.contact{height:max(calc(956*var(--u)),min(var(--H) - var(--hd)*var(--u),1040*var(--u)))}.contact{background:url(assets/v3/still-echo.webp) center/cover}
+@container site (min-width:1000px){.hero{background-image:url(assets/v3/wide-wave.webp)}.contact{background-image:url(assets/v3/wide-echo.webp)}}
 .contact h2{left:0;right:0;top:calc(66*var(--u));font-size:calc(55*var(--u));line-height:.9;white-space:nowrap;pointer-events:none}
 .hrt{left:50%;top:calc((100% - 40*var(--u))/2);width:calc(278*var(--u));aspect-ratio:7/6;translate:-50% -50%;pointer-events:none}
 .contact .glass{height:calc(190*var(--u))}
@@ -235,7 +235,7 @@ h3 b{display:inline-block;white-space:nowrap;position:relative;top:calc(-1.5*var
  <p class="star">*компания meta platforms inc. (а&nbsp;также ее&nbsp;продукты) признана экстремистской организацией на&nbsp;территории&nbsp;рф</p>
 </footer>
 </div>
-<script src="assets/v3/stage.js"></script>
+<script src="assets/v3/stage.js?v=2"></script>
 <script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], calm=matchMedia('(prefers-reduced-motion: reduce)');
