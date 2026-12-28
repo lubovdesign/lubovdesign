@@ -76,7 +76,7 @@ void main(){
   vec2 n=(ce-H.xy)/(M*C); float sc=pow(1.-F,1.6)*1.1+ho*ho*.22;                        // россыпь собирается в форму, под пальцем расходится
   vec2 src=hi-floor((vec2(h1(id+1.7),h1(id+4.3))-.5)*vec2(8.)*M*sc+.5);
   float in0=inH(hi), h=inH(src)*step(h1(id+9.7),1.-.72*clamp((sc-.05)*1.4,0.,1.))*(1.-gl)*clamp(dot(ce,Z.xy)+Z.z,0.,1.);
-  float g=form(H.xy+(ce-H.xy)*.82-vec2(0.,26.*W)), b=clamp(smoothstep(.05,.72,g)*1.05+.44-.05*(n.x*.7+n.y*1.1),0.,1.);   // свет слева сверху, как на портрете
+  float g=h>0.?form(H.xy+(ce-H.xy)*.82-vec2(0.,26.*W)):0., b=clamp(smoothstep(.05,.72,g)*1.05+.44-.05*(n.x*.7+n.y*1.1),0.,1.);   // свет слева сверху, как на портрете
   col=mix(col,.051+f*.30,in0*smoothstep(.5,1.,F)*(1.-min(1.,ho*1.2)));
   float sz=C*mix(.10,.48,b), v=mix(.56,.97,b);
   col=mix(col,v,sq(p,ce,sz)*h);
@@ -91,12 +91,12 @@ const still=matchMedia('(prefers-reduced-motion: reduce)');
 
 // place(w,h) -> {c:[x,y] центр, w: масштаб волны, u: единица макета, p:[x0,x1,y] плашка, n: тень под заголовком, z: где гаснет россыпь, cell}
 window.stage=function(cv,fx,place){
-  const gl=cv.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'low-power'}); if(!gl) return null;
+  const gl=cv.getContext('webgl2',{alpha:true,antialias:false,preserveDrawingBuffer:true,powerPreference:'low-power'}); if(!gl) return null;
   const B=prog(gl,FX[fx]), U=(p,n)=>gl.getUniformLocation(p,n);
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
   gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
   const tex=(unit,min,mag=min)=>{ const t=gl.createTexture(); gl.activeTexture(gl.TEXTURE0+unit); gl.bindTexture(gl.TEXTURE_2D,t); for(const [k,v] of [['MIN_FILTER',min],['MAG_FILTER',mag],['WRAP_S',gl.CLAMP_TO_EDGE],['WRAP_T',gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D,gl['TEXTURE_'+k],v); return t; };
-  const st={x:0,y:0,tx:0,ty:0,vis:false,raf:0,last:0,t:2,ready:true,f:0,p:0};
+  const st={x:0,y:0,tx:0,ty:0,vis:false,raf:0,last:0,t:fx==='heart'?22:4,ready:true,f:0,p:0};
   tex(2,gl.NEAREST);
   const ub={}; for(const k of ['K','R','D','T','C','H','V','A','F','U','W','X','P','N','Z','M']) ub[k]=U(B,k);
   let G=null,W=0,H=0,D=1,C=8,gw=1,gh=1,heat=new Float32Array(1),bytes=new Uint8Array(1);
@@ -113,8 +113,8 @@ window.stage=function(cv,fx,place){
   }
   const loop=now=>{ st.raf=0; if(!st.vis) return; const dt=Math.min(.05,(now-(st.last||now))/1000); st.last=now; if(!still.matches) st.t+=dt; draw(st.t,dt||.016); if(!still.matches||heat.some(v=>v>.05)) st.raf=requestAnimationFrame(loop); };
   const kick=()=>{ if(!st.raf) st.raf=requestAnimationFrame(loop); };
-  new ResizeObserver(()=>{ size(); kick(); }).observe(cv);
-  new IntersectionObserver(e=>{ st.vis=e.at(-1).isIntersecting; st.last=0; if(st.vis) kick(); }).observe(cv);
+  new ResizeObserver(()=>{ size(); draw(st.t); kick(); }).observe(cv);          // смена размера стирает холст, рисуем в том же кадре
+  new IntersectionObserver(e=>{ st.vis=e.at(-1).isIntersecting; st.last=0; if(st.vis) kick(); },{rootMargin:'60% 0px'}).observe(cv);                  // оживает заранее, до появления на экране
   cv.addEventListener('webglcontextlost',e=>{ e.preventDefault(); st.vis=false; cv.style.visibility='hidden'; });
   return {st,resize(){ size(); kick(); },at(t,f=st.f){ size(); st.f=st.p=f; draw(t); },
     form(p){ st.p=p; kick(); },
