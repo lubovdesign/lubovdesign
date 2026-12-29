@@ -130,7 +130,7 @@ const Cards = (() => {
     const lim=low?(T?72:50):card.layout==='back'?135:full&&num.some(Boolean)?(T?112:98):1e3, S0=sum(); if(S0>lim) caps=caps.map(c=>c*lim/S0);
     const total=sum(); if(dry) return total;
     let y = card.layout==='back' ? (T?113:119)-total/2 : low ? (T?TH-46:230)-total : T?42:10.2; const spots=[], left=card.layout==='left';
-    caps.forEach((c,i)=>{ y+=i?pitch(i):c*ink[0][0]; const size=c/R, at=(left?(T?14:10):card.w/2-c*w1[i]/2)-sp[i].l*c, h=card.rope&&!i;
+    caps.forEach((c,i)=>{ y+=i?pitch(i):c*ink[0][0]; const size=c/R, at=(left?(T?14:10):card.w/2-c*w1[i]/2)-sp[i].l*c, h=card.rope&&!i; if(num[i]&&i&&/\S\s+\S/.test(rows[i-1])) spots.year=y-c;
       line(ctx,rows[i],f,size,at,y,'left',(ch,px)=>{ ctx.fillText(ch,px,0); if(h) [...ch].forEach((q,n,all)=>{ const o=/\S/.test(q)&&hole(f,q), pre=n?ctx.measureText(all.slice(0,n+1).join('')).width-ctx.measureText(q).width:0; if(o) spots.push([at+((px+pre)/100+o.x)*size*f.sx,y+o.y*size,y+o.top*size,/В/i.test(q)]); }); }); });
     return spots;
   }
@@ -169,8 +169,9 @@ const Cards = (() => {
     const cover=(im,w,h)=>{ const k=T?H/h:1; ctx.drawImage(im,(W-w*k)/2,0,w*k,h*k); };
     if(card.photo){
       ctx.fillStyle=p.g[0]; ctx.fillRect(0,0,W,H); ctx.globalCompositeOperation='overlay'; cover(img.glitter,156.51,242); ctx.globalCompositeOperation='source-over';
-      note(ctx,s.top,s,p.t,T?38:19); note(ctx,s.sign,s,p.t,T?H-27:228,1); headline(ctx,card,s,p.t,T);
-      const [k,ox,oy]=shot(T); ctx.save(); ctx.translate(ox,oy); ctx.scale(k,k); ctx.drawImage(img.shadow,33.1,67.33,90.77,104.3);
+      note(ctx,s.top,s,p.t,T?38:19); note(ctx,s.sign,s,p.t,T?H-27:228,1); const year=headline(ctx,card,s,p.t,T)?.year;
+      // над годом строка из двух слов: фото опускается на цифры, чтобы слова читались целиком
+      const [k,ox,oy0]=shot(T), oy=year&&!T?Math.max(0,Math.min(46,year+13-78)):oy0; ctx.save(); ctx.translate(ox,oy); ctx.scale(k,k); ctx.drawImage(img.shadow,33.1,67.33,90.77,104.3);
       ctx.save(); ctx.transform(PM[0]/563,PM[1]/563,PM[2]/658,PM[3]/658,PM[4],PM[5]); ctx.drawImage(img.polaroid,0,0);
       ctx.beginPath(); ctx.rect(...WIN); ctx.clip(); const src=photo?(s.bw?photo.grey:photo.color):blankPhoto(), keep=photo?s:{zoom:100,px:0,py:0}; ctx.drawImage(src,...place(keep,src)); ctx.restore();
       ctx.save(); ctx.transform(21.16/368,-.82/368,.82/368,21.16/368,41.95,81.51); ctx.globalAlpha=.8; ctx.drawImage(img.clip,0,0); ctx.restore(); ctx.restore();
