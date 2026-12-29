@@ -4,6 +4,7 @@ const fresh = (c,l) => ({text:c.text[l][0], top:c.top?c.top[l]:'', sign:c.sign[l
 let S={lang:'ru', on:'polaroid', format:'card', st:{}}, photo=null, loaded=false, tab='', dl=null;
 try{ const o=JSON.parse(localStorage.getItem(KEY)); if(o&&o.st) S={...S,...o}; }catch{}
 for(const c of CARDS) S.st[c.id]={...fresh(c,S.lang),...S.st[c.id]};
+if(S.st.polaroid.text==='Happy\nNew\nYear') S.st.polaroid.text=CARDS[0].text.en[0]; // этого варианта на открытке с фото больше нет
 const card = () => CARDS.find(c=>c.id===S.on)||CARDS[0], st = () => S.st[card().id];
 const thumbs={}, view=$('view'), stage=$('stage');
 const dlReady=window.claude?.use?.('downloads').then(d=>dl=d).catch(()=>{}); // только для просмотра внутри claude, на сайте не используется
@@ -52,12 +53,12 @@ function sync(){ const c=card(), s=st();
   view.classList.toggle('grab',!!c.photo&&!!photo); dirty();
 }
 // надпись и свои слова в подписи общие для всех открыток, переносы строк у каждой свои
-const share = () => { const t=st().text, k=flat(t).trim().toLowerCase(); for(const c of CARDS) if(c!==card()) S.st[c.id].text=c.text[S.lang].find(x=>flat(x).toLowerCase()===k)??t; };
+const share = () => { const t=st().text, k=flat(t).trim().toLowerCase(), ready=card().text[S.lang].includes(t); for(const c of CARDS) if(c!==card()) S.st[c.id].text=c.text[S.lang].find(x=>flat(x).toLowerCase()===k)??(ready&&c.text[S.lang].length===1?c.text[S.lang][0]:t); };
 const shareSign = () => { const t=st().sign, own=t!==card().sign[S.lang]; for(const c of CARDS) if(c!==card()) S.st[c.id].sign=own?t:c.sign[S.lang]; };
 let allT; const others = () => { clearTimeout(allT); allT=setTimeout(()=>CARDS.forEach(thumb),260); };
 choose('says',v=>{ st().text=card().text[S.lang][v]; share(); sync(); others(); });
 // язык меняет все открытки, но не трогает то, что человек написал сам
-choose('lang',v=>{ const was=S.lang; if(v===was) return; S.lang=v; for(const c of CARDS){ const s=S.st[c.id], i=c.text[was].indexOf(s.text); if(i>=0) s.text=c.text[v][i]; if(s.sign===c.sign[was]) s.sign=c.sign[v]; if(c.top&&s.top===c.top[was]) s.top=c.top[v]; } share(); sync(); others(); });
+choose('lang',v=>{ const was=S.lang; if(v===was) return; S.lang=v; for(const c of CARDS){ const s=S.st[c.id], i=c.text[was].indexOf(s.text); if(i>=0) s.text=c.text[v][i]??c.text[v][0]; if(s.sign===c.sign[was]) s.sign=c.sign[v]; if(c.top&&s.top===c.top[was]) s.top=c.top[v]; } share(); sync(); others(); });
 choose('bw',v=>{ st().bw=!!v; sync(); }); choose('format',v=>{ S.format=v; sync(); });
 choose('pal',v=>{ Object.assign(st(),{pal:+v,hue:null}); sync(); });
 /* свой цвет: квадрат (насыщенность и светлота) и полоса спектра, одинаково на компьютере и телефоне */
@@ -90,7 +91,7 @@ let from=[0,0], moved=false; view.addEventListener('click',()=>{ if(!moved) look
 view.addEventListener('pointerdown',e=>{ if(e.isPrimary){ from=[e.clientX,e.clientY]; moved=false; } else moved=true; if(!moving()) return; view.setPointerCapture(e.pointerId); pts.set(e.pointerId,[e.clientX,e.clientY]); pinch=0; });
 view.addEventListener('pointermove',e=>{ if(Math.hypot(e.clientX-from[0],e.clientY-from[1])>6&&e.buttons) moved=true; const a=pts.get(e.pointerId); if(!a||!moving()||!moved) return; const s=st();
   if(pts.size===2){ pts.set(e.pointerId,[e.clientX,e.clientY]); const [p,q]=[...pts.values()], d=Math.hypot(p[0]-q[0],p[1]-q[1]); if(pinch) s.zoom=Math.max(100,Math.min(300,s.zoom*d/pinch)); pinch=d; $('zoom').value=s.zoom; }
-  else { const T=S.format==='story', k=card().w/view.clientWidth/Cards.shot(T)[0], dx=(e.clientX-a[0])*k, dy=(e.clientY-a[1])*k, M=Cards.PM, A=M[0]/563,B=M[1]/563,C=M[2]/658,D=M[3]/658, z=A*D-B*C; s.px+=(D*dx-C*dy)/z; s.py+=(A*dy-B*dx)/z; pts.set(e.pointerId,[e.clientX,e.clientY]); }
+  else { const T=S.format==='story', k=card().w/view.clientWidth/Cards.shot(T,Cards.small(s,T))[0], dx=(e.clientX-a[0])*k, dy=(e.clientY-a[1])*k, M=Cards.PM, A=M[0]/563,B=M[1]/563,C=M[2]/658,D=M[3]/658, z=A*D-B*C; s.px+=(D*dx-C*dy)/z; s.py+=(A*dy-B*dx)/z; pts.set(e.pointerId,[e.clientX,e.clientY]); }
   if(moved) dirty(); });
 for(const n of ['pointerup','pointercancel']) view.addEventListener(n,e=>{ pts.delete(e.pointerId); pinch=0; });
 view.addEventListener('wheel',e=>{ if(!moving()) return; e.preventDefault(); const s=st(); s.zoom=Math.max(100,Math.min(300,s.zoom-e.deltaY*.25)); $('zoom').value=s.zoom; dirty(); },{passive:false});

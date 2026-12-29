@@ -13,7 +13,7 @@ const RU1 = 'С новым\nгодом\n2027', EN = 'Happy\nNew\nYear';
 // a: поворот оттенка холодной части иллюстрации, b: теплой. t: заголовок, s: подпись
 const CARDS = [
  {id:'polaroid', name:'фото', w:156, layout:'back', font:'roscha', photo:true,
-  text:{ru:[RU1,'С наступающим\nновым годом\n2027'], en:['Happy\nNew Year\n2027','Happy\nNew\nYear']},
+  text:{ru:[RU1,'С наступающим\nновым годом\n2027'], en:['Happy\nNew Year\n2027']},
   top:{ru:'Дорогая семья,',en:'Dear family,'}, sign:{ru:'Пусть этот год\nбудет самым теплым',en:'Wishing you\na warm and bright year'},
   pal:[['#ffcf99','#351711'],['#ffb4cb','#5a0f2c'],['#b5d0ff','#14265f'],['#bfe0b2','#12352a'],['#d3c2ff','#2f1b60'],['#d3282c','#fff1e2'],['#20336f','#ffe7c4'],['#eee9e1','#1b1b1b']].map(([g,t])=>({g:[g,g],t,s:t}))},
  {id:'ball', name:'шар', drop:52, w:182, layout:'left', maxW:146, font:'play', img:'ball', at:[53.88,-25,218.25,291], tall:[26,66,268,357], hue:270,
@@ -162,7 +162,8 @@ const Cards = (() => {
   function place(s,src){ const k=Math.max(WIN[2]/src.width,WIN[3]/src.height)*s.zoom/100, w=src.width*k, h=src.height*k, mx=(w-WIN[2])/2, my=(h-WIN[3])/2; s.px=Math.max(-mx,Math.min(mx,s.px)); s.py=Math.max(-my,Math.min(my,s.py)); return [WIN[0]-mx+s.px, WIN[1]-my+s.py, w, h]; }
 
   // полароид с фото: в сторис крупнее и ниже
-  const shot = T => { const k=T?1.24:1, x=78*(1-k), y=(T?197:129)-129*k; return [k,x,y]; };
+  const small = (s,T) => !T&&s.text===CARDS[0].text.en[0]; // английская надпись: фото меньше и по центру
+  const shot = (T,en) => { if(en) return [.8,78-79*.8,119-125*.8]; const k=T?1.24:1, x=78*(1-k), y=(T?197:129)-129*k; return [k,x,y]; };
   // T: сторис 9:16. своя раскладка, важное не попадает под кнопки инстаграма сверху и снизу
   function draw(ctx,card,s,photo,T){
     const W=card.w, H=T?W*16/9:242, p=palette(card,s); ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,H); ctx.clip(); ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
@@ -171,7 +172,7 @@ const Cards = (() => {
       ctx.fillStyle=p.g[0]; ctx.fillRect(0,0,W,H); ctx.globalCompositeOperation='overlay'; cover(img.glitter,156.51,242); ctx.globalCompositeOperation='source-over';
       note(ctx,s.top,s,p.t,T?38:19); note(ctx,s.sign,s,p.t,T?H-27:228,1); const year=headline(ctx,card,s,p.t,T)?.year;
       // над годом строка из двух слов: фото опускается на цифры, чтобы слова читались целиком
-      const [k,ox,oy0]=shot(T), oy=year&&!T?Math.max(0,Math.min(46,year+13-78)):oy0; ctx.save(); ctx.translate(ox,oy); ctx.scale(k,k); ctx.drawImage(img.shadow,33.1,67.33,90.77,104.3);
+      const en=small(s,T), [k,ox,oy0]=shot(T,en), oy=year&&!T&&!en?Math.max(0,Math.min(46,year+13-78)):oy0; ctx.save(); ctx.translate(ox,oy); ctx.scale(k,k); ctx.drawImage(img.shadow,33.1,67.33,90.77,104.3);
       ctx.save(); ctx.transform(PM[0]/563,PM[1]/563,PM[2]/658,PM[3]/658,PM[4],PM[5]); ctx.drawImage(img.polaroid,0,0);
       ctx.beginPath(); ctx.rect(...WIN); ctx.clip(); const src=photo?(s.bw?photo.grey:photo.color):blankPhoto(), keep=photo?s:{zoom:100,px:0,py:0}; ctx.drawImage(src,...place(keep,src)); ctx.restore();
       ctx.save(); ctx.transform(21.16/368,-.82/368,.82/368,21.16/368,41.95,81.51); ctx.globalAlpha=.8; ctx.drawImage(img.clip,0,0); ctx.restore(); ctx.restore();
@@ -206,5 +207,5 @@ const Cards = (() => {
     return s.hue==null?p:{...p,a:s.hue-card.hue};
   }
   const toned = (card,h) => fromLch(.66,.15,h);
-  return {ready,draw,grey,canvas,palette,place,toned,WIN,PM,shot};
+  return {ready,draw,grey,canvas,palette,place,toned,WIN,PM,shot,small};
 })();
