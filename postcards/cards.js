@@ -24,7 +24,7 @@ const CARDS = [
   text:{ru:[RU1,'С наступающим\nновым годом\n2027'], en:[EN,'Happy\nNew Year\n2027']},
   sign:{ru:'Пусть загаданное\nобязательно сбудется',en:'May all your\nwishes come true'},
   pal:[{g:['#7e5cbf','#3b2b59'],t:'#fff',s:'#ff5e00',a:0,b:0},{g:['#c4202b','#6e0d18'],t:'#fff',s:'#b01823',a:-138,b:12},{g:['#2a64c4','#12316f'],t:'#fff',s:'#1c4794',a:-32,b:0},{g:['#1a6b50','#0a3427'],t:'#fff',s:'#125240',a:-135,b:-24},{g:['#f286ae','#c63f78'],t:'#fff',s:'#c63f78',a:62,b:-20},{g:['#f36f12','#c24400'],t:'#fff',s:'#d85200',a:0,b:38},{g:['#23222e','#07070b'],t:'#fff',s:'#23222e',a:0,b:0},{g:['#f1ecff','#cdc0f4'],t:'#6a4bb5',s:'#6a4bb5',a:0,b:0}]},
- {id:'gift', name:'подарок', w:182, layout:'full', font:'play', img:'gift', at:[-.25,12,181.5,242], tall:[-14,54,210,280], hue:292,
+ {id:'gift', name:'подарок', w:182, layout:'full', font:'play', img:'gift', at:[-.25,12,181.5,242], tall:[-14,54,210,280], drop:26, dropTall:14, hue:292,
   text:{ru:['С новым\nгодом 2027','С наступающим\nновым годом\n2027'], en:['Happy\nNew Year','Happy\nNew Year 2027']},
   sign:{ru:'Самого лучшего\nв новом году',en:'All the best\nin the new year'},
   pal:[{g:['#e15300','#ffae7e'],t:'#fff',s:'#ff5e00',a:0,b:0},{g:['#c91f2a','#f58f8a'],t:'#fff',s:'#b81a25',a:-138,b:0},{g:['#1c4aa8','#93b8f0'],t:'#fff',s:'#1c4aa8',a:-28,b:0},{g:['#0c5540','#86c9a9'],t:'#fff',s:'#0c5540',a:82,b:0},{g:['#4732a4','#b1a2f0'],t:'#fff',s:'#4732a4',a:68,b:0},{g:['#e4548e','#ffc6da'],t:'#fff',s:'#d23f7c',a:0,b:0},{g:['#12131f','#4b4a70'],t:'#fff',s:'#2b2a48',a:0,b:0},{g:['#fff6ec','#ffd9b8'],t:'#e15300',s:'#e15300',a:0,b:0}]},
@@ -180,7 +180,7 @@ const Cards = (() => {
       const g=ctx.createLinearGradient(0,0,0,H), low=card.layout==='low'; g.addColorStop(0,p.g[0]); g.addColorStop(1,p.g[1]);
       if(card.under){ ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H); ctx.drawImage(img[card.under],...(T?card.tall:card.at)); ctx.globalCompositeOperation='multiply'; ctx.fillStyle=g; ctx.fillRect(0,0,W,H); ctx.globalCompositeOperation='source-over'; }
       else { ctx.fillStyle=g; ctx.fillRect(0,0,W,H); }
-      const L=s.text.trim().split('\n'), digits=L.some(t=>/^\s*\d+\s*$/.test(t)), year=L.length>2&&(digits||s.font!==card.font), ill=tinted(card,p.a,p.b), at=T?card.tall:[...card.at]; if(!T&&year&&card.drop) at[1]+=card.drop;
+      const L=s.text.trim().split('\n'), digits=L.some(t=>/^\s*\d+\s*$/.test(t)), year=L.length>2&&(digits||s.font!==card.font), ill=tinted(card,p.a,p.b), at=[...(T?card.tall:card.at)]; if(year) at[1]+=(T?card.dropTall:card.drop)||0;
       const hook=low||headline(ctx,card,s,p.t,T); if(card.over) sticker(ctx,card,s,p.s,T);
       // под крупный год иллюстрация немного опускается, ленточка шара при этом дотягивается до верха
       const [X,Y,W1,H1]=at; ctx.drawImage(ill,X,Y,W1,H1); if(Y>0&&card.id==='ball') ctx.drawImage(ill,0,0,768,8,X,0,W1,Y+1);
