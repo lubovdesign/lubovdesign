@@ -37,6 +37,8 @@ h3{font-size:24px;line-height:1.12;letter-spacing:-.055em}
 .sub{color:var(--m);max-width:44ch;margin:20px auto 0;text-align:center;text-wrap:balance}
 /* контурная пилюля, как в портфолио на сайте */
 .pill{display:inline-block;font:400 .9em/1 "LR Sans Cut","LR Sans",sans-serif;letter-spacing:-.05em;border:1.2px solid currentColor;border-radius:99px;padding:.1em .42em .18em;white-space:nowrap}
+/* цифра в ровном круге. --n: диаметр */
+.num{--n:34px;display:inline-grid;place-items:center;flex:none;width:var(--n);height:var(--n);padding-bottom:calc(var(--n)*.07);border:1.2px solid currentColor;border-radius:50%;font:400 calc(var(--n)*.6)/1 "LR Sans Cut","LR Sans",sans-serif;letter-spacing:-.05em}
 .go,.cta{display:grid;place-items:center;width:100%;height:var(--b);font:400 17px/1 "LR Sans Semi","LR Sans",sans-serif;letter-spacing:-.02em;text-align:center;transition:background .2s,color .2s}
 .go{background:var(--g);color:var(--k)}.go:active,.go.done{background:var(--o);color:#fff}
 .cta{background:var(--o);color:#fff;position:relative}
@@ -89,8 +91,8 @@ canvas{position:absolute;left:0;top:0;width:100%;height:calc(100% - var(--b));z-
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 10px;padding:0 10px}
 .tile{display:block;width:100%;height:100%}
 .tile video{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:var(--p)}
-.tile span{display:flex;gap:7px;align-items:baseline;padding:12px 4px 0;font-size:18px;line-height:1.12;letter-spacing:-.05em}
-.tile .pill{transition:background .2s,color .2s}
+.tile span{display:flex;gap:8px;align-items:flex-start;padding:12px 4px 0;font-size:18px;line-height:1.12;letter-spacing:-.05em}
+.tile .num{--n:28px;margin-top:-4px;transition:background .2s,color .2s}
 
 /* экран шаблона */
 dialog{border:0;padding:0;margin:0;width:100%;height:100dvh;max-width:none;max-height:none;background:var(--k);color:var(--g);overflow:hidden}
@@ -99,13 +101,13 @@ dialog::backdrop{background:rgb(0 0 0/.72)}
 .bar{display:flex;align-items:stretch;font:400 15px/1 "LR Sans Semi","LR Sans",sans-serif}
 .bar p{margin:auto auto auto 0;padding-left:var(--e);color:var(--m)}
 .bar button{padding:0 18px;min-width:56px;display:grid;place-items:center;transition:background .2s,color .2s}
-.bar svg{width:22px;height:22px}#next{margin-right:6px}
+#next{margin:0 12px 0 8px}
 .bar .x{background:var(--g);color:var(--k)}
 .scroll{overflow-y:auto;overscroll-behavior:contain;padding-bottom:28px}
 .scroll video{width:auto;height:min(46svh,133vw);aspect-ratio:3/4;margin:8px auto 0;object-fit:cover;background:var(--p)}
 .txt{padding:24px var(--e) 0}
 .txt:focus{outline:0}.txt h3{font-size:32px;line-height:1.08;letter-spacing:-.07em}
-.txt h3 .pill{margin-right:.2em}
+.txt h3 .num{--n:40px;margin-right:.3em;vertical-align:middle;position:relative;top:-.04em}
 .txt h4,.steps h4{font:inherit;color:var(--m)}
 .txt>p{margin-top:14px}.txt h4{margin-top:24px}.txt h4+p{margin-top:4px}
 .txt .note{color:var(--m)}
@@ -115,8 +117,8 @@ dialog::backdrop{background:rgb(0 0 0/.72)}
 .wrap{max-width:880px;margin:0 auto}.wrap,.way{text-wrap:pretty}
 .steps{display:grid;gap:40px;padding:0 var(--e)}
 .steps>li{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:start}
-.steps .pill{font-size:21px;justify-self:start}
-.steps .apps{display:grid;gap:10px;margin:14px 0 16px}.steps .apps li{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center;line-height:1.2}.steps .apps .pill{font-size:18px}
+.steps>li>.num{margin-top:-4px}
+.steps .apps{display:grid;gap:10px;margin:14px 0 16px}.steps .apps li{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center;line-height:1.2}.steps .apps .pill{font-size:18px;justify-self:start}
 .steps p{margin-top:8px;max-width:52ch}.steps b{font-family:"LR Sans Semi","LR Sans",sans-serif}
 .steps p:not(:first-of-type){color:var(--m)}
 .box{background:var(--p);border-radius:20px 20px 0 0;padding:22px var(--e) 24px}
@@ -131,8 +133,10 @@ dialog::backdrop{background:rgb(0 0 0/.72)}
 .plan::-webkit-scrollbar{display:none}
 .plan.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
 .arrows{display:none}
+/* все стрелки в контурном круге, как в подвале */
+.arrows button,#prev,#next{width:44px;height:44px;min-width:0;padding:0;align-self:center;display:grid;place-items:center;border:1.2px solid var(--g);border-radius:50%;transition:background .2s}.arrows svg,.bar svg{width:18px;height:18px}
 .card{flex:none;width:min(82vw,340px);min-height:clamp(320px,46svh,400px);scroll-snap-align:start;background:var(--p);border-radius:20px;padding:18px 18px 20px;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden}
-.card h3{display:flex;gap:9px;align-items:center;line-height:1.05}.card h3 .pill{font-size:21px;flex:none}
+.card h3{display:flex;gap:9px;align-items:center;line-height:1.05}
 .card p{margin-top:12px;color:var(--m)}
 .card .say{align-self:stretch;margin-top:auto;padding:14px 16px 16px;border-radius:14px;background:var(--k);color:var(--g);line-height:1.3;overflow-wrap:anywhere}
 .full{padding:0}.full>div{flex:1;padding:18px 18px 20px}
@@ -179,17 +183,17 @@ details p{padding:0 18px 22px;color:#D0D0D0;max-width:60ch}
  .glass span{font-size:20px}
  .block{padding-top:168px}.head{margin-bottom:64px}
  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 16px;padding:0 var(--e);max-width:1480px;margin:0 auto}
- .tile span{font-size:22px;padding-top:14px}
+ .tile span{font-size:22px;padding-top:16px}.tile .num{--n:34px;margin-top:-5px}
  h3{font-size:28px}
  .wrap{width:min(880px,100% - 2*var(--e))}
  .faq{padding-inline:0}
- .steps{gap:52px;padding:0}.steps>li{grid-template-columns:72px minmax(0,1fr)}.steps>li>.pill{font-size:25px}.sos{margin:88px 0 0}.sos>div{padding:28px 28px 36px}
+ .steps{gap:52px;padding:0}.steps>li{grid-template-columns:72px minmax(0,1fr)}.steps>li>.num{--n:44px;margin-top:-7px}.sos{margin:88px 0 0}.sos>div{padding:28px 28px 36px}
  .code{grid-column:2;margin:18px 0 0}.box{padding-inline:28px}
  .way .head{display:grid;grid-template-columns:1fr auto;align-items:end}.way h2{grid-column:1/-1}
- .arrows{display:flex;gap:8px;grid-column:2}.arrows button{width:56px;height:56px;display:grid;place-items:center;background:var(--g);color:var(--k);transition:background .2s,color .2s}.arrows svg{width:22px;height:22px}.arrows [aria-disabled=true]{background:var(--p);color:#777;cursor:default}
+ .arrows{display:flex;gap:8px;grid-column:2}.arrows [aria-disabled=true]{opacity:.35;cursor:default}
  .way .sub{margin-top:18px}.way .head{margin-bottom:40px}.way br{display:none}
  .plan{gap:16px}.card{width:clamp(340px,33vw,560px);min-height:clamp(340px,44svh,440px);padding:26px 26px 28px}
- .card h3{display:block}.card h3 .pill{display:table;font-size:25px;margin-bottom:26px}
+ .card h3{display:block}.card .num{--n:44px;display:grid;margin-bottom:22px}
  .full{padding:0}.full>div{padding:26px 26px 24px}.card .ask{font-size:clamp(22px,1.9vw,28px)}.says .pill{font-size:19px}
  .m{width:88px}
  summary{font-size:22px;padding-inline:28px;min-height:76px}details p{padding-inline:28px}
@@ -203,12 +207,13 @@ details p{padding:0 18px 22px;color:#D0D0D0;max-width:60ch}
  .scroll video{grid-row:1/-1;grid-column:1;height:min(768px,calc(100dvh - 48px));margin:0}
  .bar,.txt,dialog>.go{grid-column:2}.bar{grid-row:1}
  .txt{grid-row:2;overflow-y:auto;padding:28px 32px 28px}
- .txt h3{font-size:44px}
+ .txt h3{font-size:44px}.txt h3 .num{--n:52px}
 }
 @media(hover:hover){
- .go:not(.done):hover,.bar .x:hover,.arrows button:not([aria-disabled=true]):hover{background:#DBDBDB}
- .tile:hover .pill{background:var(--g);color:var(--k)}
- .top nav a:not(.on):hover,.bar button:not(.x):hover,.big a:hover{color:var(--o)}
+ .arrows button:not([aria-disabled=true]):hover,#prev:hover,#next:hover{background:rgb(243 243 243/.1)}
+ .go:not(.done):hover,.bar .x:hover{background:#DBDBDB}
+ .tile:hover .num{background:var(--g);color:var(--k)}
+ .top nav a:not(.on):hover,.big a:hover{color:var(--o)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style></head><body id="top">
@@ -238,21 +243,21 @@ details p{padding:0 18px 22px;color:#D0D0D0;max-width:60ch}
 
 <section class="block" id="install"><div class="wrap"><div class="head"><h2 class="c">установка</h2><p class="sub">скачайте архив motion-templates.zip из&nbsp;поста в&nbsp;телеграме. работаем в&nbsp;приложении на&nbsp;компьютере, все остальное сделает чат</p></div>
  <ol class="steps">
-  <li><span class="pill">1</span><div><h3>соберите папку</h3><p>сложите туда готовые материалы для первого видео: экраны, картинки, шрифты, примеры вашего стиля</p></div></li>
-  <li><span class="pill">2</span><div><h3>откройте приложение на&nbsp;компьютере</h3><ul class="apps"><li><span class="pill">claude</span>начните новый чат</li><li><span class="pill">chatgpt</span>откройте codex и&nbsp;начните чат</li></ul><p>прикрепите к&nbsp;чату свою папку и&nbsp;motion-templates.zip</p><p>если архив не&nbsp;прикрепляется, положите его прямо в&nbsp;папку</p></div></li>
-  <li><span class="pill">3</span><h3>отправьте сообщение</h3><div class="code"><p class="box" id="ask-start">Распакуй motion-templates.zip и&nbsp;установи навык, который внутри. Потом посмотри материалы в&nbsp;моей папке, выбери подходящий шаблон и&nbsp;собери первое видео. Если от&nbsp;меня что-то нужно, объясни простыми словами.</p><button class="go" data-copy="ask-start">скопировать сообщение</button></div></li>
-  <li><span class="pill">4</span><div><h3>дальше ведет чат</h3><p>у&nbsp;всех разные настройки, поэтому он&nbsp;может что-то спросить или попросить включить. просто отвечайте ему</p></div></li>
+  <li><span class="num">1</span><div><h3>соберите папку</h3><p>сложите туда готовые материалы для первого видео: экраны, картинки, шрифты, примеры вашего стиля</p></div></li>
+  <li><span class="num">2</span><div><h3>откройте приложение на&nbsp;компьютере</h3><ul class="apps"><li><span class="pill">claude</span>начните новый чат</li><li><span class="pill">chatgpt</span>откройте codex и&nbsp;начните чат</li></ul><p>прикрепите к&nbsp;чату свою папку и&nbsp;motion-templates.zip</p><p>если архив не&nbsp;прикрепляется, положите его прямо в&nbsp;папку</p></div></li>
+  <li><span class="num">3</span><h3>отправьте сообщение</h3><div class="code"><p class="box" id="ask-start">Распакуй motion-templates.zip и&nbsp;установи навык, который внутри. Потом посмотри материалы в&nbsp;моей папке, выбери подходящий шаблон и&nbsp;собери первое видео. Если от&nbsp;меня что-то нужно, объясни простыми словами.</p><button class="go" data-copy="ask-start">скопировать сообщение</button></div></li>
+  <li><span class="num">4</span><div><h3>дальше ведет чат</h3><p>у&nbsp;всех разные настройки, поэтому он&nbsp;может что-то спросить или попросить включить. просто отвечайте ему</p></div></li>
  </ol>
  <div class="sos"><div><h3>что-то не&nbsp;получается?</h3><p>беседуйте с&nbsp;чатом, он&nbsp;подскажет, что сделать. если совсем не&nbsp;выходит, пишите мне. я&nbsp;делаю такой набор впервые, где-то что-то может не&nbsp;сработать, но&nbsp;я&nbsp;помогу и&nbsp;по&nbsp;ходу разберемся</p></div><a class="go" href="https://t.me/lyuba_rusanova" target="_blank" rel="noopener">написать мне в&nbsp;телеграм</a></div>
 </div></section>
 
 <section class="block way" id="use"><div class="head"><h2><span class="c">как писать</span> <br>запрос</h2><p class="sub">запрос складывается из&nbsp;трех частей, отправляете их&nbsp;одним сообщением</p><div class="arrows"><button id="back" aria-label="Предыдущий шаг"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M17 10H3.4M9.4 3.9 3.3 10l6.1 6.1"/></svg></button><button id="fwd" aria-label="Следующий шаг"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 10h13.6M10.6 3.9l6.1 6.1-6.1 6.1"/></svg></button></div></div>
  <ol class="plan" id="plan">
-  <li class="card"><h3><span class="pill">1</span>назовите номер шаблона</h3><p>он&nbsp;стоит перед названием в&nbsp;галерее</p><p class="say">Используй шаблон&nbsp;4.</p></li>
-  <li class="card"><h3><span class="pill">2</span>приложите файлы</h3><p>и&nbsp;напишите, где какой</p><p class="say">Мокап mockup.png, сайт site.jpg</p></li>
-  <li class="card"><h3><span class="pill">3</span>опишите результат</h3><p>пара слов о&nbsp;том, что где должно быть</p><p class="say">На&nbsp;экран поставь сайт и&nbsp;пролистай его до&nbsp;конца. Формат 4:5.</p></li>
-  <li class="card full"><div><h3><span class="pill">4</span>отправьте все вместе</h3><p class="ask" id="ask-main"></p></div><button class="go" data-copy="ask-main">скопировать пример</button></li>
-  <li class="card"><h3><span class="pill">5</span>правьте словами</h3><p>сначала нейросеть соберет лист из&nbsp;12 кадров и&nbsp;проверит его, потом сделает видео. если что-то не&nbsp;так, напишите обычным языком</p>
+  <li class="card"><h3><span class="num">1</span>назовите номер шаблона</h3><p>он&nbsp;стоит перед названием в&nbsp;галерее</p><p class="say">Используй шаблон&nbsp;4.</p></li>
+  <li class="card"><h3><span class="num">2</span>приложите файлы</h3><p>и&nbsp;напишите, где какой</p><p class="say">Мокап mockup.png, сайт site.jpg</p></li>
+  <li class="card"><h3><span class="num">3</span>опишите результат</h3><p>пара слов о&nbsp;том, что где должно быть</p><p class="say">На&nbsp;экран поставь сайт и&nbsp;пролистай его до&nbsp;конца. Формат 4:5.</p></li>
+  <li class="card full"><div><h3><span class="num">4</span>отправьте все вместе</h3><p class="ask" id="ask-main"></p></div><button class="go" data-copy="ask-main">скопировать пример</button></li>
+  <li class="card"><h3><span class="num">5</span>правьте словами</h3><p>сначала нейросеть соберет лист из&nbsp;12 кадров и&nbsp;проверит его, потом сделает видео. если что-то не&nbsp;так, напишите обычным языком</p>
    <ul class="says"><li class="pill">помедленнее</li><li class="pill">фон #1E1E1E</li><li class="pill">курсор белый</li><li class="pill">без подписей</li><li class="pill">сделай 9:16 для рилса</li><li class="pill">поменяй порядок</li></ul></li>
 </ol></section>
 
@@ -276,7 +281,7 @@ details p{padding:0 18px 22px;color:#D0D0D0;max-width:60ch}
 
 <dialog id="dlg" aria-labelledby="d-name"><div class="bar"><p id="d-num"></p><button id="prev" aria-label="Предыдущий шаблон"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M17 10H3.4M9.4 3.9 3.3 10l6.1 6.1"/></svg></button><button id="next" aria-label="Следующий шаблон"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 10h13.6M10.6 3.9l6.1 6.1-6.1 6.1"/></svg></button><button class="x" id="close">закрыть</button></div>
  <div class="scroll" id="d-scroll"><video id="d-video" width="810" height="1080" muted loop playsinline disableremoteplayback></video>
-  <div class="txt" id="d-txt" tabindex="-1" autofocus><h3><span class="pill" id="d-n"></span><span id="d-name"></span></h3><p id="d-what"></p><h4>подготовьте</h4><p id="d-need"></p><p class="note" id="d-note"></p><h4>запрос, имена файлов замените на&nbsp;свои</h4><p class="ask" id="d-ask"></p></div></div>
+  <div class="txt" id="d-txt" tabindex="-1" autofocus><h3><span class="num" id="d-n"></span><span id="d-name"></span></h3><p id="d-what"></p><h4>подготовьте</h4><p id="d-need"></p><p class="note" id="d-note"></p><h4>запрос, имена файлов замените на&nbsp;свои</h4><p class="ask" id="d-ask"></p></div></div>
  <button class="go" data-copy="d-ask">скопировать запрос</button></dialog>
 
 <script src="templates.js?v=2"></script>
@@ -292,7 +297,7 @@ $('grid').append(...T.map((t,i)=>{
   const li=document.createElement('li'), b=document.createElement('button'), v=document.createElement('video'), s=document.createElement('span'), n=document.createElement('b');
   b.className='tile'; v.muted=v.loop=v.playsInline=true; v.disableRemotePlayback=true; v.preload='none'; v.poster=`poster/${t.video}.webp`; v.width=540; v.height=720; v.setAttribute('aria-hidden','true');
   v.src=`preview/${t.video}.mp4`; v.addEventListener('loadedmetadata',()=>{ v.currentTime=t.at; },{once:true});
-  n.className='pill'; n.textContent=i+1; s.append(n,typo(t.name)); b.append(v,s); b.addEventListener('click',()=>{ location.hash=t.id; }); li.append(b); return li;
+  n.className='num'; n.textContent=i+1; s.append(n,typo(t.name)); b.append(v,s); b.addEventListener('click',()=>{ location.hash=t.id; }); li.append(b); return li;
 }));
 $('ask-main').textContent=ask(T.findIndex(t=>t.id==='mockup'));
 
