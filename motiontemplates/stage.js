@@ -17,7 +17,7 @@ float sq(vec2 p,vec2 ce,float s){ vec2 q=abs(p-ce); float a=.6/D; return 1.-smoo
 const FX={
 wave:HEAD+`
 // Полотна волны: гребень бежит, за ним мягкая тень. Резкость плавает вдоль гребня, как в расфокусе.
-uniform float P;                                             // высота плашки снизу, px
+uniform float P,Q;                                             // высота плашки снизу, px
 #define UU (V.x<760.?V.x/475.:V.x/1100.)
 uniform vec2 A;                                              // волна чуть тянется за пальцем
 const mat2 RT=mat2(.848,-.530,.530,.848);
@@ -44,7 +44,7 @@ float form(vec2 p){
 }
 void main(){
   vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/D; float gr=h1(gl_FragCoord.xy+fract(T));
-  float u=UU, f=form(p); vec2 k=vec2(max(20.-min(p.x,V.x-p.x),0.),max(V.y-P+20.-p.y,0.));
+  float u=UU, f=form(p); vec2 k=vec2(max(20.-min(p.x,V.x-p.x)+(V.x-Q)*.5,0.),max(V.y-P+20.-p.y,0.));
   float gl=step(V.y-P,p.y)*step(length(k),20.);        // под плашкой размытие и тень, со скруглением
   if(gl>.5){ float b=24.*u; f=(f+form(p+vec2(b,b*.4))+form(p-vec2(b,b*.4))+form(p+vec2(-b*.4,b))+form(p+vec2(b*.4,-b)))/5.*.72; }
   float col=.051+f*1.02;
@@ -72,7 +72,7 @@ window.stage=function(cv,fx,place){
   const tex=(unit,min,mag=min)=>{ const t=gl.createTexture(); gl.activeTexture(gl.TEXTURE0+unit); gl.bindTexture(gl.TEXTURE_2D,t); for(const [k,v] of [['MIN_FILTER',min],['MAG_FILTER',mag],['WRAP_S',gl.CLAMP_TO_EDGE],['WRAP_T',gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D,gl['TEXTURE_'+k],v); return t; };
   const st={x:0,y:0,tx:0,ty:0,vis:false,raf:0,last:0,t:2,ready:true,f:0,p:0};
   tex(2,gl.NEAREST);
-  const ub={}; for(const k of ['S','K','R','D','T','C','H','V','A','F','P']) ub[k]=U(B,k);
+  const ub={}; for(const k of ['S','K','R','D','T','C','H','V','A','F','P','Q']) ub[k]=U(B,k);
   let W=0,H=0,D=1,C=8,gw=1,gh=1,heat=new Float32Array(1),bytes=new Uint8Array(1);
   function size(){ W=cv.clientWidth; H=cv.clientHeight; D=Math.min(devicePixelRatio||1,2.5); const w=Math.round(W*D),h=Math.round(H*D); if(cv.width!==w||cv.height!==h){ cv.width=w; cv.height=h; }
     C=Math.round(Math.min(5,W/104)*D)/D; const a=Math.ceil(W/C),b=Math.ceil(H/C); if(a!==gw||b!==gh){ gw=a; gh=b; heat=new Float32Array(gw*gh); bytes=new Uint8Array(gw*gh); } }
@@ -81,9 +81,9 @@ window.stage=function(cv,fx,place){
     st.x+=(st.tx-st.x)*.06; st.y+=(st.ty-st.y)*.06; st.f=still.matches?1:st.f+(st.p-st.f)*Math.min(1,dt*5);
     const f=Math.exp(-dt*.8); for(let i=0;i<heat.length;i++){ heat[i]*=f; bytes[i]=heat[i]*255; }
     gl.activeTexture(gl.TEXTURE2); gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,gw,gh,0,gl.RED,gl.UNSIGNED_BYTE,bytes);
-    const [cx,cy,s,P=0]=place(W,H);
+    const [cx,cy,s,P=0,Q=W]=place(W,H);
     gl.bindFramebuffer(gl.FRAMEBUFFER,null); gl.viewport(0,0,cv.width,cv.height); gl.useProgram(B);
-    gl.uniform1i(ub.S,0); gl.uniform1i(ub.K,2); gl.uniform2f(ub.R,cv.width,cv.height); gl.uniform1f(ub.D,D); gl.uniform1f(ub.T,t%600); gl.uniform1f(ub.C,C); gl.uniform3f(ub.H,cx,cy,s); gl.uniform2f(ub.V,W,H); if(ub.F) gl.uniform1f(ub.F,st.f); if(ub.P) gl.uniform1f(ub.P,P); if(ub.A) gl.uniform2f(ub.A,st.x,st.y);
+    gl.uniform1i(ub.S,0); gl.uniform1i(ub.K,2); gl.uniform2f(ub.R,cv.width,cv.height); gl.uniform1f(ub.D,D); gl.uniform1f(ub.T,t%600); gl.uniform1f(ub.C,C); gl.uniform3f(ub.H,cx,cy,s); gl.uniform2f(ub.V,W,H); if(ub.F) gl.uniform1f(ub.F,st.f); if(ub.P) gl.uniform1f(ub.P,P); if(ub.Q) gl.uniform1f(ub.Q,Q); if(ub.A) gl.uniform2f(ub.A,st.x,st.y);
     gl.drawArrays(gl.TRIANGLES,0,3);
   }
   const loop=now=>{ st.raf=0; if(!st.vis) return; const dt=Math.min(.05,(now-(st.last||now))/1000); st.last=now; if(!still.matches) st.t+=dt; draw(st.t,dt||.016); if(!still.matches||heat.some(v=>v>.05)) st.raf=requestAnimationFrame(loop); };
