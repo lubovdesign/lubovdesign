@@ -125,9 +125,14 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
  .soc a{height:40px;min-height:0;padding:0 14px 2px;font-size:17px}
 }
 @media(max-width:350px){.top a.t{padding:0 10px}.me{gap:9px;font-size:15px}}
-@media(hover:hover){.big:hover,.top a.buy:hover{background:#DBDBDB}.cta:hover:not(:disabled),.add:hover{background:#E6482C}.chips button:not([aria-pressed=true]):hover{border-color:var(--g)}.fonts button:not([aria-pressed=true]):hover{background:#363636}.loupe:hover{background:#383838}.shut:hover{background:#DBDBDB}.link:hover{color:var(--g)}.soc a:hover,.up:hover{background:rgb(243 243 243/.1)}}
+@media(hover:hover){.big:hover,.top a.buy:hover{background:#DBDBDB}.cta:hover:not(:disabled),.add:hover{background:#E6482C}.chips button:not([aria-pressed=true]):hover{border-color:var(--g)}.fonts button:not([aria-pressed=true]):hover{background:#363636}.fbb:hover{background:#383838}.loupe:hover{background:#383838}.shut:hover{background:#DBDBDB}.link:hover{color:var(--g)}.soc a:hover,.up:hover{background:rgb(243 243 243/.1)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
+/* отзыв */
+.fbb{position:absolute;right:12px;top:12px;min-height:44px;padding:0 15px 2px;border-radius:99px;background:var(--l);font-size:15px;transition:background .2s}
+.mid{display:block;width:100%;text-align:center;padding:4px 0 6px}
+.fb{position:fixed;inset:0;margin:auto;width:min(440px,100vw);max-width:none;height:fit-content;max-height:100dvh;overflow:auto;border:0;padding:20px var(--e) 16px;background:var(--p);color:var(--g)}.fb::backdrop{background:rgb(0 0 0/.75)}.fb[open]{display:grid;gap:14px}
+.fb h2{font:400 32px/1 "LR Sans Cut","LR Sans",sans-serif;letter-spacing:-.07em;padding:8px 56px 6px 0}.fb .lab[hidden]{display:none}
 /* видео */
 .mon{display:flex;align-items:center;justify-content:space-between;background:var(--l);margin-bottom:4px}.mon button{width:48px;height:44px;font-size:24px}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}.days button{position:relative;height:52px;background:var(--l);overflow:hidden;text-align:left}.days canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.days b{position:absolute;left:6px;top:5px;font-size:13px;line-height:1;color:var(--m)}.days canvas+b{color:#fff;text-shadow:0 0 5px #000,0 0 2px #000}.days [aria-pressed=true]{outline:2px solid var(--o);outline-offset:-2px}
@@ -154,7 +159,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 <main>
 <h1 class="vh">как прошел новый год: видео для сторис и поста</h1>
 <section class="ed" aria-label="Редактор видео">
- <div class="stage" id="stage"><span class="wait" id="wait">открываю шаблоны</span><canvas id="view" role="img" aria-label="Ваше видео" hidden></canvas></div>
+ <div class="stage" id="stage"><span class="wait" id="wait">открываю шаблоны</span><canvas id="view" role="img" aria-label="Ваше видео" hidden></canvas><button class="fbb" data-fb>отзыв</button></div>
  <div class="play"><button id="toggle" aria-label="Пауза"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path id="icon" d=""/></svg></button><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Перемотка"><output id="time"></output></div>
  <div class="rail" id="rail" role="group" aria-label="Выбор шаблона"></div>
  <div class="tabs" id="tabs" role="tablist" aria-label="Настройки"></div>
@@ -192,7 +197,13 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
  <ul class="soc"><li><a href="https://t.me/lyuba_rusanova" target="_blank" rel="noopener">telegram</a></li><li><a href="https://wa.me/77751026931" target="_blank" rel="noopener">whatsapp</a></li><li><a href="https://www.behance.net/lyubakravchuk" target="_blank" rel="noopener">behance</a></li><li><a href="https://ru.pinterest.com/lubovwebdesign/" target="_blank" rel="noopener">pinterest</a></li><li><a href="https://www.instagram.com/lubov.design" target="_blank" rel="noopener">instagram*</a></li></ul>
  <p class="star">*компания meta platforms inc. (а&nbsp;также ее&nbsp;продукты) признана экстремистской организацией на&nbsp;территории рф</p>
 </footer>
-<dialog class="done" id="done" aria-label="Готовый файл"><div id="res"></div><div><p id="d-say"></p><button class="cta" id="share">сохранить или отправить</button><button class="big" id="dload">скачать файл</button></div><button class="shut" id="shut" aria-label="Закрыть"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3.5 3.5 13 13M16.5 3.5l-13 13"/></svg></button></dialog>
+<dialog class="done" id="done" aria-label="Готовый файл"><div id="res"></div><div><p id="d-say"></p><button class="cta" id="share">сохранить или отправить</button><button class="big" id="dload">скачать файл</button><button class="link mid" data-fb>что улучшить? написать отзыв</button></div><button class="shut" id="shut" aria-label="Закрыть"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3.5 3.5 13 13M16.5 3.5l-13 13"/></svg></button></dialog>
+<dialog class="fb" id="fb" aria-labelledby="fb-h"><h2 id="fb-h">как вам конструктор?</h2>
+ <label class="lab">что понравилось, что неудобно<textarea id="fb-text" rows="5" maxlength="1500"></textarea></label>
+ <label class="lab" id="fb-l">телеграм или почта, если ждете ответ<input type="text" id="fb-who" maxlength="80" autocomplete="off"></label>
+ <input class="vh" id="fb-site" tabindex="-1" autocomplete="off" aria-hidden="true">
+ <p class="hint" id="fb-note" role="status"></p><button class="cta" id="fb-send">отправить отзыв</button><a class="cta" id="fb-tg" target="_blank" rel="noopener">написать в telegram</a>
+ <button class="shut" id="fb-shut" aria-label="Закрыть"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3.5 3.5 13 13M16.5 3.5l-13 13"/></svg></button></dialog>
 <div id="say" role="status"></div>
 <script type="module" src="app.js?v=1"></script>
 </body></html>

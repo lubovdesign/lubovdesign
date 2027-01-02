@@ -1,5 +1,6 @@
 import * as T from './template.js?v=1';
 import {THEME} from './theme.js?v=1';
+import {feedback} from './feedback.js?v=1';
 import * as X from './export.js?v=1';
 const $=id=>document.getElementById(id), view=$('view'), stage=$('stage');
 const TPL=T.TEMPLATES, KEYS=Object.keys(TPL);
@@ -47,7 +48,7 @@ function videos(run){ const o=opts(); p=o.plan; const act=new Set(T.live(p,t)); 
   if(!act.has(i)){ if(!v.paused) v.pause(); if(t<p.shots[i].at&&it.moved){ it.moved=false; face(it,i); } return; }
   const want=Math.min(it.dur-.05,it.start+t-p.shots[i].at); if(run){ if(v.paused&&want<it.dur-.1){ v.currentTime=want; v.play().catch(()=>{}); } else if(Math.abs(v.currentTime-want)>.45&&!v.seeking) v.currentTime=want; } else{ if(!v.paused) v.pause(); if(Math.abs(v.currentTime-want)>.03&&!v.seeking) v.currentTime=want; }
   if(v.readyState>=2&&!v.seeking){ it.moved=true; T.paint(it,S.tpl,i,v,it.sw,it.sh); } }); }
-let was=0; function loop(now){ requestAnimationFrame(loop); const d=Math.min(.1,(now-was)/1000); was=now; if(!ready||job||document.hidden||$('done').open) return; if(S.out==='image'||!playing){ if(S.out==='video'&&mine.some(i=>i.kind==='video')) { videos(false); render(); } return; }
+let was=0; function loop(now){ requestAnimationFrame(loop); const d=Math.min(.1,(now-was)/1000); was=now; if(!ready||job||document.hidden||$('done').open||$('fb').open) return; if(S.out==='image'||!playing){ if(S.out==='video'&&mine.some(i=>i.kind==='video')) { videos(false); render(); } return; }
   t+=d; if(t>=p.total) t=0; videos(true); render(); }
 new ResizeObserver(()=>{ size(); render(); }).observe(stage);
 // миниатюры шаблонов: финальный кадр с теми же снимками
@@ -122,6 +123,8 @@ let url; function finish({blob,ext}){ file=new File([blob],`${isCal()?'kalendar'
 $('share').onclick=()=>navigator.share({files:[file]}).catch(e=>{ if(e?.name!=='AbortError') $('dload').click(); });
 $('dload').onclick=async()=>{ if(dl) return dl.save({filename:file.name,data:file}).catch(()=>say('не получилось сохранить')); el('a',{href:url,download:file.name}).click(); };
 $('shut').onclick=()=>$('done').close(); $('done').addEventListener('close',()=>{ $('res').replaceChildren(); was=performance.now(); });
+
+feedback(()=>`${TPL[S.tpl].name}, ${S.format==='story'?'сторис':'пост'}, кадров: ${mine.length}\n${navigator.userAgent}`,say);
 
 try{ await T.load(); demo=await Promise.all(Array.from({length:THEME.demo},(_,i)=>photo(`img/demo${i+1}.webp`,{text:THEME.captions[i]||'',day:THEME.days[i]}))); ready=true; $('wait').hidden=true; view.hidden=false; $('save').disabled=false; p=opts().plan; repaint(); size(); sync(); requestAnimationFrame(loop); }
 catch(e){ console.error(e); $('wait').textContent='не получилось открыть шаблоны. обновите страницу'; }
