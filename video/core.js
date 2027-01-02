@@ -1,4 +1,5 @@
 // Общие инструменты шаблонов: текст, бумага, зерно, тени, покадровое движение. Все зависит только от времени t.
+import hand from './hand.js?v=2';
 export const W=1080, SIZES={story:[1080,1920], post:[1080,1440]}, LIMIT=20, LEAD=.9;
 // track: межбуквенное, доля кегля
 export const FONTS={
@@ -19,12 +20,12 @@ export const step=(t,f=12)=>Math.floor(t*f+1e-4)/f;
 export const boil=(seed,t,f=5)=>{ const n=seed*31+Math.floor(t*f+1e-4)*7; return [rnd(n),rnd(n+1),rnd(n+2)]; };
 
 /* материалы */
-export const art={}; let paperTile, filmTile, shade, snow, hand={};
+export const art={}; let paperTile, filmTile, shade, snow;
 const image=s=>new Promise((r,j)=>{ const i=new Image(); i.onload=()=>r(i); i.onerror=j; i.src='img/'+s+'.webp'; });
 export async function load(){
   const fonts=[...Object.values(FONTS).map(f=>`40px "${f.fam}"`),'40px "LR Sans"','400 40px "ny-inter"','700 40px "ny-inter"'];
-  const [s,th,ts,h]=await Promise.all([image('snow'),image('tree-h'),image('tree-s'),fetch('hand.json').then(r=>r.json()),...fonts.flatMap(f=>[document.fonts.load(f,'Год'),document.fonts.load(f,'Hi 2027')])]);
-  art.light=th; art.dark=ts; hand=h;
+  const [s,th,ts]=await Promise.all([image('snow'),image('tree-h'),image('tree-s'),...fonts.flatMap(f=>[document.fonts.load(f,'Год'),document.fonts.load(f,'Hi 2027')])]);
+  art.light=th; art.dark=ts;
   let seed=7; const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
   // бумага: зерно, облачность и редкие волокна
   paperTile=canvas(540,960); let x=paperTile.getContext('2d'), d=x.createImageData(540,960); for(let i=0;i<d.data.length;i+=4){ const v=246+(R()-.5)*17; d.data[i]=d.data[i+1]=d.data[i+2]=v; d.data[i+3]=255; } x.putImageData(d,0,0);
