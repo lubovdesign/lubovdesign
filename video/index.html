@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Как прошел Новый год: видео для сторис и поста</title>
+<meta name="claude:search" content="Конструктор видео для сторис и постов: шесть анимированных шаблонов (елка, кадр в центре, папка, россыпь, полароиды, календарь месяца), свои фото и видео, надписи, шрифт, цвет, снег. Готовый ролик mp4 или картинка собираются прямо в браузере. Темная страница-редактор с крупным просмотром в центре.">
+<meta name="robots" content="noindex">
+<meta name="description" content="Выберите шаблон, добавьте свои фото и видео и скачайте готовый ролик для сторис или поста.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0D0D0D">
+<link rel="icon" type="image/svg+xml" href="../assets/v2/lr.svg">
+<style>
+@font-face{font-family:"LR Sans";src:url(fonts/lrsans-Medium.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"LR Sans Cut";src:url(fonts/lrsans-CutMedium.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"LR Sans Semi";src:url(fonts/lrsans-SemiBold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"ny-tall";src:url(fonts/lrsans-tallcutbold.woff2)}
+@font-face{font-family:"ny-a24";src:url(fonts/a24.woff2)}
+@font-face{font-family:"ny-roscha";src:url(fonts/roscha.woff2)}
+@font-face{font-family:"ny-chava";src:url(fonts/chava.woff2)}
+@font-face{font-family:"ny-playi";src:url(fonts/playfair-bolditalic.woff2)}
+:root{color-scheme:dark;--k:#0D0D0D;--p:#1B1B1B;--l:#2A2A2A;--g:#F3F3F3;--m:#B4B4B4;--o:#FF5031;--top:56px;--e:16px}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:var(--k);color:var(--g);font:400 16px/1.3 "LR Sans",-apple-system,Arial,sans-serif;letter-spacing:-.03em;font-synthesis:none;-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}button,a,label{-webkit-tap-highlight-color:transparent}
+button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+ul{list-style:none;padding:0}h1,h2,b{font-weight:400}[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+.c{font-family:"LR Sans Cut","LR Sans",sans-serif}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.top{height:var(--top);display:flex;align-items:stretch;padding-left:var(--e);background:var(--k)}
+.me{display:flex;align-items:center;gap:12px;margin-right:auto;font-size:16px;line-height:1.15;letter-spacing:-.037em;white-space:nowrap}.me svg{width:26px;height:26px;flex:none}
+.me span{color:#A8A8A8}.me b{display:block;color:var(--g)}
+.top a.t{display:flex;align-items:center;padding:0 14px;font:400 15px/1 "LR Sans Semi","LR Sans",sans-serif;letter-spacing:-.02em;transition:background .2s}
+.top a.buy{background:var(--g);color:var(--k);white-space:nowrap}
+
+/* редактор: на телефоне все на одном экране, настройки листаются внутри */
+.ed{height:calc(100svh - var(--top));min-height:540px;display:grid;grid-template:minmax(0,1fr) auto auto auto minmax(172px,27svh) auto/minmax(0,1fr)}
+.stage{position:relative;display:grid;place-items:center;padding:10px 16px;background:var(--p);overflow:hidden}
+#view{display:block;touch-action:pan-y;cursor:zoom-in;box-shadow:0 14px 50px rgb(0 0 0/.45)}
+#view.grab{cursor:grab;touch-action:none}#view.grab:active{cursor:grabbing}
+.loupe{position:absolute;right:12px;top:12px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--l);transition:background .2s}.loupe svg{width:20px;height:20px}
+/* просмотр крупно */
+html:has(.zoom[open]){overflow:hidden}
+.zoom{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;background:rgb(13 13 13/.96);color:var(--g);overflow:hidden}.zoom::backdrop{background:none}
+.pan{width:100%;height:100%;display:grid;place-items:safe center;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;padding:12px}.pan::-webkit-scrollbar{display:none}
+#big{display:block;cursor:zoom-in}#big.x2{cursor:zoom-out}
+.shut{position:absolute;right:12px;top:12px;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:var(--g);color:var(--k);box-shadow:0 2px 14px rgb(0 0 0/.4)}.shut svg{width:20px;height:20px}
+.stage.over::after{content:"отпустите файлы";position:absolute;inset:0;display:grid;place-items:center;background:rgb(13 13 13/.8);font-size:32px;letter-spacing:-.06em}
+.add{position:absolute;left:50%;bottom:14px;translate:-50% 0;background:var(--o);color:#fff;height:44px;padding:0 20px 2px;border-radius:99px;white-space:nowrap;box-shadow:0 6px 24px rgb(0 0 0/.35)}
+.add{display:none}.wait{position:absolute;color:var(--m)}
+.rail{display:flex;gap:8px;padding:10px var(--e) 8px;overflow-x:auto;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.rail button{flex:none;position:relative;display:grid;place-items:center;border-radius:2px}
+.rail canvas{display:block;height:56px;width:auto;opacity:.6;transition:opacity .2s}
+.rail button:hover canvas,.rail [aria-pressed=true] canvas{opacity:1}.rail [aria-pressed=true]{outline:2px solid var(--o);outline-offset:2px}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:1 0 auto;height:44px;padding:0 13px;color:var(--m);font:400 15px/1 "LR Sans Semi","LR Sans",sans-serif;letter-spacing:-.02em}
+.tabs [aria-selected=true]{background:var(--p);color:var(--g)}
+.panel{overflow-y:auto;overscroll-behavior:contain;background:var(--p);scrollbar-width:thin;scrollbar-color:#444 transparent}
+.sec{display:none;gap:14px;padding:16px var(--e) 22px;align-content:start}.sec.on{display:grid}
+.sec h2{display:none}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.seg{display:flex;background:var(--l)}.seg button{flex:1;min-height:44px;padding:0 14px 1px;white-space:nowrap;transition:background .2s}
+.seg [aria-pressed=true]{background:var(--g);color:var(--k)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:44px;padding:0 15px 2px;border-radius:99px;border:1.2px solid #555;transition:background .2s,border-color .2s}
+.chips [aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--k)}
+textarea,input[type=text]{display:block;width:100%;font:inherit;font-size:16px;line-height:1.25;letter-spacing:-.03em;color:var(--g);background:var(--l);border:0;border-radius:0;padding:12px 14px;resize:none}
+textarea::placeholder{color:#8a8a8a}
+.lab{display:grid;gap:7px;color:var(--m);font-size:15px}
+.fonts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.fonts button{display:grid;justify-items:center;align-content:center;gap:5px;height:72px;background:var(--l);color:var(--m);font-size:12.5px;line-height:1;transition:background .2s}
+.fonts button b{font-size:24px;line-height:1;height:30px;display:grid;place-items:center;color:var(--g);letter-spacing:0;white-space:nowrap}
+.fonts [aria-pressed=true]{background:var(--g);color:var(--k)}.fonts [aria-pressed=true] b{color:var(--k)}
+.range{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:12px;color:var(--m);font-size:15px;min-height:44px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:var(--track,#4a4a4a)}
+input[type=range]::-moz-range-track{height:6px;border-radius:9px;background:var(--track,#4a4a4a)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:var(--g);border:0;box-shadow:0 1px 6px rgb(0 0 0/.5)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--g);border:0}
+#hue{--track:linear-gradient(90deg,#f0708f,#e88a3c,#c2a72e,#6bb55c,#27b6a5,#4a9ff0,#9b86f0,#d873c9,#f0708f)}
+.sw{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.sw button{aspect-ratio:1;border-radius:50%;position:relative;min-height:34px;border:1px solid rgb(255 255 255/.16)}
+.sw i{position:absolute;inset:27%;border-radius:50%}
+.sw [aria-pressed=true]{outline:2px solid var(--g);outline-offset:2px}
+.own{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;padding:0 6px 0 14px;background:var(--l);text-align:left}
+.own i{width:64px;height:36px;border-radius:99px;border:1px solid rgb(255 255 255/.16)}
+.mix{display:grid;gap:4px;scroll-margin:12px}.sv{position:relative;height:136px;border-radius:6px;touch-action:none;cursor:crosshair;background:linear-gradient(transparent,#000),linear-gradient(90deg,#fff,transparent),var(--h)}
+.sv i{position:absolute;width:24px;height:24px;margin:-12px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px rgb(0 0 0/.35),0 2px 8px rgb(0 0 0/.4);pointer-events:none}
+#spec{--track:linear-gradient(90deg,red,#ff0,lime,cyan,blue,#f0f,red)}#spec::-webkit-slider-runnable-track{height:14px}#spec::-moz-range-track{height:14px}#spec::-webkit-slider-thumb{margin-top:-5px}
+.own.on{outline:2px solid var(--g);outline-offset:-2px}
+.big{display:grid;place-items:center;min-height:52px;width:100%;background:var(--g);color:var(--k);font:400 16px/1 "LR Sans Semi","LR Sans",sans-serif;letter-spacing:-.02em;transition:background .2s}
+.hint{color:var(--m);font-size:14px;line-height:1.3}
+.link{color:var(--m);text-decoration:underline;text-underline-offset:3px;min-height:44px;text-align:left;justify-self:start}
+.out{display:grid;grid-template-columns:auto minmax(0,1fr)}
+.out .seg button{flex:auto;min-height:60px;font-size:15px;padding:0 12px 1px}
+.cta{display:grid;place-items:center;min-height:60px;background:var(--o);color:#fff;font:400 17px/1 "LR Sans Semi","LR Sans",sans-serif;letter-spacing:-.02em;transition:background .2s}
+.cta:disabled{opacity:.6}
+#say{position:fixed;left:50%;bottom:84px;translate:-50% 0;z-index:9;background:var(--g);color:var(--k);padding:12px 18px 14px;border-radius:14px;max-width:min(420px,calc(100vw - 32px));opacity:0;pointer-events:none;transition:opacity .2s}#say.on{opacity:1}
+
+/* блок для клиентов */
+.lead{padding:96px 0 0;text-align:center}
+.lead h2{font-size:clamp(44px,11vw,96px);line-height:.9;letter-spacing:-.084em;padding:0 12px}
+.lead p{max-width:40ch;margin:22px auto 40px;padding:0 var(--e);font-size:18px;color:#D0D0D0;text-wrap:balance}
+.two{display:grid}.two a{min-height:68px}.two .big{font-size:17px}
+/* подвал как на lyubov.site */
+.foot{--u:calc(100vw/475);padding:calc(48*var(--u)) calc(16*var(--u)) calc(28*var(--u));font-size:calc(18*var(--u));line-height:1.25;letter-spacing:-.037em;display:grid;grid-template-columns:1fr auto;align-items:center}
+.who{display:flex;align-items:center;gap:calc(14*var(--u))}.who svg{width:calc(30*var(--u));height:calc(30*var(--u));flex:none}
+.who span{color:#A8A8A8}.who b{display:block;color:var(--g)}
+.up{display:grid;place-items:center;width:max(44px,calc(48*var(--u)));height:max(44px,calc(48*var(--u)));border:max(1px,calc(1.2*var(--u))) solid var(--g);border-radius:50%}.up svg{width:18px;height:18px}
+.soc{display:flex;flex-wrap:wrap;gap:calc(8*var(--u));grid-column:1/-1;margin:calc(36*var(--u)) 0 calc(32*var(--u))}
+.soc a{display:flex;align-items:center;height:max(44px,calc(48*var(--u)));padding:0 calc(17*var(--u)) calc(2*var(--u));border:max(1px,calc(1.2*var(--u))) solid var(--g);border-radius:99px;font:400 calc(23*var(--u))/1 "LR Sans Cut","LR Sans",sans-serif;letter-spacing:-.05em}
+.star{grid-column:1/-1;text-wrap:balance;font-size:max(11px,calc(13*var(--u)));line-height:1.35;letter-spacing:-.02em;color:#8C8C8C}
+@media(min-width:600px){.foot{--u:1px;font-size:17px}.soc a{font-size:19px}.two{grid-template-columns:1fr 1fr}.sw{grid-template-columns:repeat(8,44px)}}
+@media(min-width:760px){:root{--top:64px;--e:24px}.top a.t{padding:0 26px;font-size:16px}.me{font-size:17px}}
+@media(min-width:1000px){
+ .ed{grid-template:minmax(0,1fr) 60px/132px minmax(0,1fr) clamp(380px,29vw,460px);min-height:600px}
+ .rail{grid-row:1/-1;flex-direction:column;overflow:hidden auto;padding:14px 0;gap:12px;align-items:center;justify-content:safe center}
+ .rail canvas{height:min(150px,calc((100svh - 64px - 100px)/4.6))}
+ .stage{grid-row:1;grid-column:2;padding:28px}.play{grid-column:2;grid-row:2;padding:0 20px;height:60px}
+ .add{display:block}.tabs{display:none}.panel{grid-column:3;grid-row:1;border-left:2px solid var(--k)}.out{grid-column:3;grid-row:2;border-left:2px solid var(--k)}
+ .sec{display:grid;padding:22px 24px 28px;border-bottom:2px solid var(--k)}.sec h2{display:block;font:400 30px/1 "LR Sans Cut","LR Sans",sans-serif;letter-spacing:-.07em;margin-bottom:2px}
+ .sw{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .chips button,.seg button{min-height:40px}
+ .lead{padding-top:140px}
+ .foot{grid-template-columns:1fr auto 1fr;padding:36px 32px 24px;font-size:15px}.soc{grid-column:2;grid-row:1;margin:0}.up{justify-self:end;grid-column:3;width:44px;height:44px}.star{text-align:center;margin-top:32px;font-size:12px}
+ .soc a{height:40px;min-height:0;padding:0 14px 2px;font-size:17px}
+}
+@media(max-width:350px){.top a.t{padding:0 10px}.me{gap:9px;font-size:15px}}
+@media(hover:hover){.big:hover,.top a.buy:hover{background:#DBDBDB}.cta:hover:not(:disabled),.add:hover{background:#E6482C}.chips button:not([aria-pressed=true]):hover{border-color:var(--g)}.fonts button:not([aria-pressed=true]):hover{background:#363636}.loupe:hover{background:#383838}.shut:hover{background:#DBDBDB}.link:hover{color:var(--g)}.soc a:hover,.up:hover{background:rgb(243 243 243/.1)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* видео */
+.mon{display:flex;align-items:center;justify-content:space-between;background:var(--l);margin-bottom:4px}.mon button{width:48px;height:44px;font-size:24px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}.days button{position:relative;height:52px;background:var(--l);overflow:hidden;text-align:left}.days canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.days b{position:absolute;left:6px;top:5px;font-size:13px;line-height:1;color:var(--m)}.days canvas+b{color:#fff;text-shadow:0 0 5px #000,0 0 2px #000}.days [aria-pressed=true]{outline:2px solid var(--o);outline-offset:-2px}
+.play{display:flex;align-items:center;gap:12px;padding:0 var(--e) 0 8px;height:48px;background:var(--p)}
+.play button{width:44px;height:44px;display:grid;place-items:center;flex:none}.play svg{width:20px;height:20px}
+.play output{color:var(--m);font-size:14px;font-variant-numeric:tabular-nums;flex:none;width:74px;text-align:right;letter-spacing:0}
+.rail button{justify-items:center;gap:5px;font-size:13px;line-height:1;color:var(--m);letter-spacing:-.02em}.rail canvas{height:56px}.rail [aria-pressed=true]{outline:0;color:var(--g)}.rail [aria-pressed=true] canvas{outline:2px solid var(--o);outline-offset:2px}
+.rail{gap:12px;padding-top:12px}
+.shots{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px;margin:-3px}
+.shots button{position:relative;flex:none;width:58px;height:77px;background:var(--l);overflow:hidden;border-radius:4px}.shots canvas{width:100%;height:100%;display:block;object-fit:cover}
+.shots [aria-pressed=true]{outline:2px solid var(--o);outline-offset:1px}.shots i{position:absolute;left:4px;bottom:4px;font:400 11px/1 "LR Sans Semi";background:rgb(13 13 13/.75);padding:3px 5px 4px;border-radius:9px}
+.acts{display:flex;gap:6px}.acts button{flex:1;min-height:44px;background:var(--l)}.acts button:disabled{opacity:.35}
+.sw{grid-template-columns:repeat(6,minmax(0,1fr))}
+.done{position:fixed;inset:0;margin:auto;width:min(440px,100vw);max-width:none;height:min(860px,100dvh);max-height:none;border:0;padding:0;background:var(--k);color:var(--g)}.done::backdrop{background:rgb(0 0 0/.75)}
+.done[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}.done>div:first-child{display:grid;place-items:center;padding:16px;min-height:0}.done video,.done img{max-width:100%;max-height:100%;min-height:0;display:block}
+.done p{padding:0 var(--e) 14px;text-align:center;color:var(--m);font-size:15px}.done .cta,.done .big{width:100%}
+@media(min-width:1000px){.rail{gap:16px;padding:18px 0}.rail canvas{height:min(118px,calc((100svh - 64px - 190px)/6))}.shots{flex-wrap:wrap}}
+</style></head><body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lr" viewBox="0 0 20 20"><path fill="currentColor" d="M3.10845 17.5H12.4347V20H0V0H3.10845V17.5ZM20 20H16.8504V15H20V20ZM16.8504 2.5H10.5512V7.5H16.8504V15H13.7008V10H10.5512V10.0039H7.40157V0H16.8504V2.5ZM20 7.5H16.8504V2.5H20V7.5Z"/></symbol></svg>
+
+<header class="top"><a class="me" href="https://lyubov.site/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lr"/></svg><span><b>любовь русанова</b>мультидизайнер</span></a>
+ <a class="t buy" href="https://lyubov.site/" target="_blank" rel="noopener">узнать обо мне</a></header>
+
+<main>
+<h1 class="vh">как прошел новый год: видео для сторис и поста</h1>
+<section class="ed" aria-label="Редактор видео">
+ <div class="stage" id="stage"><span class="wait" id="wait">открываю шаблоны</span><canvas id="view" role="img" aria-label="Ваше видео" hidden></canvas></div>
+ <div class="play"><button id="toggle" aria-label="Пауза"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path id="icon" d=""/></svg></button><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Перемотка"><output id="time"></output></div>
+ <div class="rail" id="rail" role="group" aria-label="Выбор шаблона"></div>
+ <div class="tabs" id="tabs" role="tablist" aria-label="Настройки"></div>
+ <div class="panel" id="panel">
+  <section class="sec" id="s-shots" data-name="кадры"><h2>фото и видео</h2>
+   <button class="cta" id="pick">добавить фото и видео</button><input class="vh" type="file" id="file" accept="image/*,video/*" multiple tabindex="-1" aria-label="Файлы с фото и видео">
+   <div id="cal" hidden><div class="mon"><button id="m-prev" aria-label="Предыдущий месяц">‹</button><span id="m-name"></span><button id="m-next" aria-label="Следующий месяц">›</button></div><div class="days" id="days" role="group" aria-label="Дни месяца"></div></div>
+   <div class="shots" id="shots" role="group" aria-label="Кадры по порядку"></div>
+   <div id="one" hidden style="display:grid;gap:10px">
+    <div class="acts"><button id="prev">раньше</button><button id="next">позже</button><button id="del">убрать</button></div>
+    <label class="lab" id="l-cap">подпись на снимке<input type="text" id="cap" maxlength="28" placeholder="без подписи"></label>
+    <label class="range">крупнее<input type="range" id="zoom" min="100" max="300"></label>
+    <label class="range" id="l-from">начало<input type="range" id="from" min="0" max="1000"></label></div>
+   <p class="hint" id="hint"></p></section>
+  <section class="sec" id="s-text" data-name="надпись"><h2>надпись</h2>
+   <label class="lab">в начале<input type="text" id="title" maxlength="48"></label>
+   <label class="lab">в конце<input type="text" id="final" maxlength="36"></label>
+   <div class="fonts" id="font" role="group" aria-label="Шрифт"></div></section>
+  <section class="sec" id="s-color" data-name="цвет"><h2>цвет</h2><div class="sw" id="pal" role="group" aria-label="Готовые сочетания"></div></section>
+  <section class="sec" id="s-more" data-name="снег и звук"><h2>снег, звук, файл</h2>
+   <div class="chips"><button id="snow">падающий снег</button><button id="sound">звук из видео</button></div>
+   <div class="seg" id="out"><button data-v="video">видео</button><button data-v="image">картинка</button></div>
+   <p class="hint" id="h-out"></p></section>
+ </div>
+ <div class="out"><div class="seg" id="format"><button data-v="story">сторис</button><button data-v="post">пост</button></div><button class="cta" id="save" disabled>скачать</button></div>
+</section>
+
+<section class="lead"><h2><span class="c">нужен дизайн</span><br>для вашего дела?</h2>
+ <p>я люба, мультидизайнер. создаю сайты, айдентику и&nbsp;контент, а&nbsp;эти шаблоны собрала, чтобы вы поделились своим новым годом</p>
+ <div class="two"><a class="big" href="https://lyubov.site/#cases" target="_blank" rel="noopener">смотреть портфолио</a><a class="cta" href="https://t.me/lyuba_rusanova" target="_blank" rel="noopener">заказать дизайн</a></div></section>
+</main>
+<footer class="foot">
+ <a class="who" href="https://lyubov.site/"><svg aria-hidden="true"><use href="#lr"/></svg><span><b>любовь русанова</b>мультидизайнер</span></a>
+ <a class="up" href="#top" aria-label="Наверх"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 17V3.4M3.9 9.4 10 3.3l6.1 6.1"/></svg></a>
+ <ul class="soc"><li><a href="https://t.me/lyuba_rusanova" target="_blank" rel="noopener">telegram</a></li><li><a href="https://wa.me/77751026931" target="_blank" rel="noopener">whatsapp</a></li><li><a href="https://www.behance.net/lyubakravchuk" target="_blank" rel="noopener">behance</a></li><li><a href="https://ru.pinterest.com/lubovwebdesign/" target="_blank" rel="noopener">pinterest</a></li><li><a href="https://www.instagram.com/lubov.design" target="_blank" rel="noopener">instagram*</a></li></ul>
+ <p class="star">*компания meta platforms inc. (а&nbsp;также ее&nbsp;продукты) признана экстремистской организацией на&nbsp;территории рф</p>
+</footer>
+<dialog class="done" id="done" aria-label="Готовый файл"><div id="res"></div><div><p id="d-say"></p><button class="cta" id="share">сохранить или отправить</button><button class="big" id="dload">скачать файл</button></div><button class="shut" id="shut" aria-label="Закрыть"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3.5 3.5 13 13M16.5 3.5l-13 13"/></svg></button></dialog>
+<div id="say" role="status"></div>
+<script type="module" src="app.js?v=1"></script>
+</body></html>
