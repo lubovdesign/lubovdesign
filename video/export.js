@@ -1,5 +1,5 @@
 // Сборка файла прямо в браузере: кадр за кадром рисуем шаблон и кодируем в mp4. Ничего никуда не отправляется.
-import * as T from './template.js?v=1';
+import * as T from './template.js?v=2';
 const FPS=30;
 const seek=(v,t)=>new Promise(r=>{ const end=()=>{ clearTimeout(k); v.removeEventListener('seeked',end); r(); }, k=setTimeout(end,1500); v.addEventListener('seeked',end); v.currentTime=t; });
 
@@ -32,7 +32,7 @@ export async function video(o,{sound,tick,signal}){
       if(mp4&&!(await M.canEncodeAudio(ac,q))) (await import('./lib/aac.js')).registerAacEncoder(); // на старых iPhone и части Android своего кодировщика нет
       if(!(await M.canEncodeAudio(ac,q))) throw 0; as=new M.AudioBufferSource({codec:ac,bitrate:160e3}); out.addAudioTrack(as); } }catch(e){ console.warn(e); as=null; mute=true; }
   await out.start(); if(as){ await as.add(buf); as.close(); }
-  const N=Math.round(p.total*FPS), open=new Map();
+  const N=Math.round(p.total*FPS), open=new Map(); o={...o,last:{}};
   try{ for(let f=0;f<N;f++){ if(signal.aborted) throw new DOMException('','AbortError'); const t=f/FPS, on=new Set(T.live(p,t));
       for(const i of on){ const it=o.items[i]; if(it.kind!=='video') continue;
         if(!open.has(i)){ const ts=[]; for(let g=f;g<N&&g/FPS<p.shots[i].at+p.shots[i].play;g++) ts.push(Math.min(it.dur-.04,(it.start||0)+g/FPS-p.shots[i].at)); open.set(i,await frames(M,it,ts)); }

@@ -1,27 +1,28 @@
-import * as T from './template.js?v=1';
-import {THEME} from './theme.js?v=1';
-import {feedback} from './feedback.js?v=1';
-import * as X from './export.js?v=1';
+import * as T from './template.js?v=2';
+import {THEME} from './theme.js?v=2';
+import {feedback} from './feedback.js?v=2';
+import * as X from './export.js?v=2';
 const $=id=>document.getElementById(id), view=$('view'), stage=$('stage');
 const TPL=T.TEMPLATES, KEYS=Object.keys(TPL);
-const S={tpl:KEYS[0],format:'story',sound:true,out:'video',year:THEME.year,month:THEME.month,look:Object.fromEntries(KEYS.map(k=>[k,{pal:TPL[k].pal,font:TPL[k].font}])),
-  txt:{holiday:{title:THEME.title,final:THEME.final,snow:THEME.effect},month:{title:null,final:null,snow:false}}}; // null: слова подставляются по выбранному месяцу
+const S={tpl:KEYS[0],format:'story',sound:true,out:'video',year:THEME.year,month:THEME.month,look:Object.fromEntries(KEYS.map(k=>[k,{pal:0,font:TPL[k].font||'tall'}])),
+  txt:{}, snow:{}, anim:true}; // пока человек не написал свое, слова берутся из темы
 let demo=[], mine=[], sel=-1, tab='s-shots', t=0, playing=!matchMedia('(prefers-reduced-motion:reduce)').matches, p, ready=false, job=null, dl=null, file=null, want=0;
 window.claude?.use?.('downloads').then(d=>dl=d).catch(()=>{}); // только для просмотра внутри claude
-const group=(k=S.tpl)=>TPL[k].group||'holiday', isCal=(k=S.tpl)=>group(k)==='month', txt=(k=S.tpl)=>S.txt[group(k)], look=()=>S.look[S.tpl];
-const words=(k=S.tpl)=>{ const w=txt(k), m=T.MONTHS[S.month]; return {title:(w.title??m).trim(),final:(w.final??`таким был ${m}`).trim()}; };
+const group=(k=S.tpl)=>TPL[k].group||'holiday', isCal=(k=S.tpl)=>group(k)==='month', isNote=(k=S.tpl)=>group(k)==='note', txt=(k=S.tpl)=>S.txt[isNote(k)?k:group(k)]??={}, look=()=>S.look[S.tpl];
+const words=(k=S.tpl)=>{ const w=txt(k), m=T.MONTHS[S.month], d=isCal(k)?[m,`таким был\n${m}`]:THEME.words[k]||THEME.words[group(k)]; return {title:w.title??d[0],final:w.final??d[1]}; };
+const snowy=(k=S.tpl)=>(S.snow[k]??TPL[k].snow)&&S.out==='video';
 // в календаре кадры идут по дням, в остальных шаблонах по порядку добавления, и берутся первые, сколько помещается
 const its=(k=S.tpl)=>{ const all=mine.length?mine:demo; if(!isCal(k)) return all.slice(0,mine.length?TPL[k].max:6); const d=T.month(S.year,S.month).days; return all.filter(i=>i.day&&i.day<=d).sort((a,b)=>a.day-b.day); };
-const opts=(tpl=S.tpl)=>{ const items=its(tpl); Object.assign(T.env,{format:S.format,year:S.year,month:S.month}); return {tpl,format:S.format,...words(tpl),rows:THEME.rows,side:'итоги месяца',snow:txt(tpl).snow&&S.out==='video',font:S.look[tpl].font,pal:T.PALS[S.look[tpl].pal],items,plan:TPL[tpl].plan(items)}; };
+const opts=(tpl=S.tpl)=>{ const items=its(tpl); Object.assign(T.env,{format:S.format,year:S.year,month:S.month}); const o={tpl,format:S.format,...words(tpl),words:THEME.rows,stamp:THEME.stamp,side:'итоги месяца',snow:snowy(tpl),anim:S.anim&&S.out==='video',font:S.look[tpl].font,pal:TPL[tpl].pals[S.look[tpl].pal],items}; o.plan=TPL[tpl].plan(items,o); return o; };
 const el=(n,o={},...k)=>{ const e=Object.assign(document.createElement(n),o); e.append(...k); return e; };
 let sayT; const say=m=>{ $('say').textContent=m; $('say').classList.add('on'); clearTimeout(sayT); sayT=setTimeout(()=>$('say').classList.remove('on'),4200); };
 
 /* файлы */
 const still=(s,w,h)=>{ const k=Math.min(1,(isCal()?1100:1500)/Math.max(w,h)), c=T.canvas(w*k,h*k); c.getContext('2d').drawImage(s,0,0,c.width,c.height); return c; };
-async function photo(src,more={}){ const i=new Image(); i.src=src; await i.decode(); const c=still(i,i.naturalWidth,i.naturalHeight); return {kind:'photo',src:c,sw:c.width,sh:c.height,text:'',zoom:1,px:0,py:0,...more}; }
+async function photo(src,more={}){ const i=new Image(); i.src=src; await i.decode(); const c=still(i,i.naturalWidth,i.naturalHeight); return {kind:'photo',src:c,sw:c.width,sh:c.height,zoom:1,px:0,py:0,...more}; }
 const on=(v,e,ms=8000)=>new Promise((r,j)=>{ const k=setTimeout(()=>j(new Error(e)),ms); v.addEventListener(e,()=>{ clearTimeout(k); r(); },{once:true}); v.addEventListener('error',()=>{ clearTimeout(k); j(new Error('video')); },{once:true}); });
 async function clip(f){ const v=el('video',{muted:true,playsInline:true,preload:'auto'}); v.setAttribute('playsinline',''); v.setAttribute('muted',''); v.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1'; document.body.append(v);
-  try{ const m=on(v,'loadedmetadata'); v.src=URL.createObjectURL(f); v.load(); await m; const it={kind:'video',file:f,video:v,dur:v.duration||1,start:0,sw:v.videoWidth,sh:v.videoHeight,text:'',zoom:1,px:0,py:0}; if(!it.sw) throw new Error('video'); await poster(it); return it; }catch(e){ v.remove(); throw e; } }
+  try{ const m=on(v,'loadedmetadata'); v.src=URL.createObjectURL(f); v.load(); await m; const it={kind:'video',file:f,video:v,dur:v.duration||1,start:0,sw:v.videoWidth,sh:v.videoHeight,zoom:1,px:0,py:0}; if(!it.sw) throw new Error('video'); await poster(it); return it; }catch(e){ v.remove(); throw e; } }
 // заставка: первый кадр выбранного отрезка
 async function poster(it){ const v=it.video, s=on(v,'seeked',3000).catch(()=>{}); v.pause(); v.currentTime=Math.min(it.dur-.05,it.start+.01); await s; if(v.readyState<2) await on(v,'loadeddata',3000).catch(()=>{}); it.src=still(v,it.sw,it.sh); }
 // дата съемки: сначала из самого снимка (exif), потом дата файла
@@ -38,8 +39,7 @@ async function add(list){ const fs=[...list].filter(f=>/^(image|video)\//.test(f
   mine=[...mine,...got]; settle(); if(bad) say('часть файлов браузер не смог открыть. сохраните их как jpg или mp4'); if(mine.some(i=>i.kind==='video')&&S.out==='image') S.out='video'; sel=-1; t=0; playing=true; repaint(); sync(); }
 
 /* отрисовка */
-const ink='#22201e';
-function face(it,i,tpl=S.tpl){ T.paint(it,tpl,i,it.src,it.src.width,it.src.height); if(T.TEMPLATES[tpl].polaroid) T.caption(it,S.look[tpl].font==='tall'?'roscha':S.look[tpl].font,ink); }
+function face(it,i,tpl=S.tpl){ T.paint(it,tpl,i,it.src,it.src.width,it.src.height); }
 const repaint=()=>opts().items.forEach((it,i)=>face(it,i));
 function size(){ const [w,h]=T.SIZES[S.format], cs=getComputedStyle(stage), k=Math.max(.05,Math.min((stage.clientWidth-2*parseFloat(cs.paddingLeft))/w,(stage.clientHeight-2*parseFloat(cs.paddingTop))/h)), d=Math.min(2,devicePixelRatio||1), W=Math.round(Math.min(900,w*k*d)); view.style.width=w*k+'px'; view.style.height=h*k+'px'; if(view.width!==W||view.height!==Math.round(W*h/w)){ view.width=W; view.height=Math.round(W*h/w); } }
 function render(){ if(!ready||job) return; const o=opts(); p=o.plan; if(S.out==='image') t=p.total-.05; t=Math.min(t,p.total); const x=view.getContext('2d',{alpha:false}), k=view.width/1080; x.setTransform(k,0,0,k,0,0); T.draw(x,t,o);
@@ -52,7 +52,7 @@ let was=0; function loop(now){ requestAnimationFrame(loop); const d=Math.min(.1,
   t+=d; if(t>=p.total) t=0; videos(true); render(); }
 new ResizeObserver(()=>{ size(); render(); }).observe(stage);
 // миниатюры шаблонов: финальный кадр с теми же снимками
-let thT; const thumbs=()=>{ clearTimeout(thT); thT=setTimeout(()=>{ if(job) return; for(const b of $('rail').children){ const tpl=b.dataset.v, c=b.firstChild, [w,h]=T.SIZES[S.format]; c.width=180; c.height=180*h/w; const copy=its(tpl).map(i=>({...i,face:null,key:null})), o={...opts(tpl),items:copy,snow:false}; copy.forEach((it,i)=>face(it,i,tpl)); const x=c.getContext('2d'); x.scale(1/6,1/6); T.draw(x,o.plan.total-.05,o); for(const i of copy) if(i.face) i.face.width=0; } },300); };
+let thT; const thumbs=()=>{ clearTimeout(thT); thT=setTimeout(()=>{ if(job) return; for(const b of $('rail').children){ const tpl=b.dataset.v, c=b.firstChild, [w,h]=T.SIZES[S.format]; c.width=180; c.height=180*h/w; const copy=its(tpl).map(i=>({...i,face:null,key:null})), o={...opts(tpl),items:copy,snow:false,anim:false}; copy.forEach((it,i)=>face(it,i,tpl)); const x=c.getContext('2d'); x.scale(1/6,1/6); T.draw(x,TPL[tpl].thumb??o.plan.total-.05,o); for(const i of copy) if(i.face) i.face.width=0; } },300); };
 
 /* панель */
 const press=(box,v)=>{ for(const b of box.querySelectorAll('button')) b.setAttribute('aria-pressed',b.dataset.v===String(v)); };
@@ -60,13 +60,15 @@ const choose=(id,fn)=>$(id).addEventListener('click',e=>{ const b=e.target.close
 $('rail').append(...Object.entries(T.TEMPLATES).map(([k,v])=>{ const b=el('button',{},el('canvas'),v.name); b.dataset.v=k; return b; }));
 $('tabs').append(...[...document.querySelectorAll('.sec')].map(s=>{ const b=el('button',{textContent:s.dataset.name}); b.dataset.v=s.id; b.setAttribute('role','tab'); return b; }));
 $('font').append(...Object.entries(T.FONTS).map(([k,f])=>{ const b=el('b',{textContent:'год'}); b.style.fontFamily=`"${f.fam}"`; const u=el('button',{},b,f.name); u.dataset.v=k; return u; }));
-$('pal').append(...T.PALS.map(([b,f],i)=>{ const u=el('button',{ariaLabel:'Сочетание '+(i+1)}), d=el('i'); u.style.background=b; d.style.background=f; u.append(d); u.dataset.v=i; return u; }));
+// у каждого шаблона свои сочетания
+let palOf; const pals=()=>{ if(palOf===S.tpl) return; palOf=S.tpl; $('pal').replaceChildren(...TPL[S.tpl].pals.map(([b,f,a],i)=>{ const u=el('button',{ariaLabel:'Сочетание '+(i+1)}); u.style.background=b; for(const c of [f,a]) if(c?.[0]==='#'){ const d=el('i'); d.style.background=c; u.append(d); } u.dataset.v=i; return u; })); };
 choose('rail',v=>{ for(const i of mine) i.video?.pause(); S.tpl=v; t=0; sel=-1; playing=true; if(isCal()) settle(); repaint(); sync(); }); choose('tabs',v=>{ tab=v; sync(false); $('panel').scrollTop=0; });
 choose('format',v=>{ S.format=v; repaint(); size(); sync(); }); choose('font',v=>{ look().font=v; repaint(); sync(); }); choose('pal',v=>{ look().pal=+v; sync(); });
-$('snow').onclick=()=>{ const w=txt(); w.snow=!(w.snow&&S.out==='video'); if(w.snow&&S.out==='image'){ S.out='video'; t=0; playing=true; say('со снегом это уже видео'); } sync(); };
+$('snow').onclick=()=>{ const on=S.snow[S.tpl]=!snowy(); if(on&&S.out==='image'){ S.out='video'; t=0; playing=true; say('со снегом это уже видео'); } sync(); };
+$('anim').onclick=()=>{ S.anim=!S.anim; t=0; playing=true; sync(); };
 $('sound').onclick=()=>{ S.sound=!S.sound; sync(false); };
 choose('out',v=>{ if(v==='image'&&mine.some(i=>i.kind==='video')) return say('среди кадров есть видео, поэтому файл будет видео'); S.out=v; if(v==='video'){ t=0; } sync(); });
-for(const id of ['title','final']) $(id).oninput=e=>{ txt()[id]=e.target.value; t=id==='title'?1.7:p.total-.3; playing=false; sync(); };
+for(const id of ['title','final']) $(id).oninput=e=>{ txt()[id]=e.target.value; playing=false; p=opts().plan; t=id==='title'&&!isNote()?Math.min(1.6,p.end-.05):p.total-.1; sync(); };
 const ICON={play:'M5 3.2v13.6L16.5 10z',pause:'M5 3.5h3.6v13H5zM11.4 3.5H15v13h-3.6z'};
 $('toggle').onclick=()=>{ playing=!playing; if(playing&&t>=p.total-.1) t=0; if(!playing) videos(false); sync(false); };
 $('seek').oninput=e=>{ playing=false; t=e.target.value/1000*p.total; videos(false); sync(false); };
@@ -78,7 +80,6 @@ function move(d){ const list=its(), it=cur(); if(isCal()){ const n=T.month(S.yea
   else{ const o=list[sel+d]; if(!o) return; const a=mine.indexOf(it), b=mine.indexOf(o); [mine[a],mine[b]]=[mine[b],mine[a]]; } repaint(); sync(); show(its().indexOf(it)); }
 $('prev').onclick=()=>move(-1); $('next').onclick=()=>move(1);
 $('del').onclick=()=>{ const [it]=mine.splice(mine.indexOf(cur()),1); if(it.video){ it.video.pause(); URL.revokeObjectURL(it.video.src); it.video.remove(); } sel=-1; t=0; repaint(); sync(); };
-$('cap').oninput=e=>{ cur().text=e.target.value; face(cur(),sel); render(); thumbs(); };
 $('zoom').oninput=e=>{ cur().zoom=e.target.value/100; face(cur(),sel); render(); thumbs(); };
 let fromT; $('from').oninput=e=>{ const it=cur(); it.start=e.target.value/1000*Math.max(0,it.dur-1.5); clearTimeout(fromT); fromT=setTimeout(async()=>{ await poster(it); face(it,its().indexOf(it)); render(); thumbs(); strip(); },160); };
 let drag=null; view.addEventListener('pointerdown',e=>{ if(!cur()) return; drag=[e.clientX,e.clientY]; view.setPointerCapture(e.pointerId); });
@@ -92,15 +93,15 @@ function grid(){ const m=T.month(S.year,S.month), list=mine.length?its():[]; $('
 choose('days',v=>{ const i=mine.length?its().findIndex(x=>x.day===+v):-1; if(i>=0) return show(i===sel?-1:i); want=+v; $('file').click(); });
 const turn=d=>{ const k=S.year*12+S.month+d, y=Math.floor(k/12); if(y<2026||y>2027) return; S.year=y; S.month=k%12; sel=-1; t=0; playing=true; settle(); repaint(); sync(); };
 $('m-prev').onclick=()=>turn(-1); $('m-next').onclick=()=>turn(1);
-function strip(){ const cal=isCal(); $('cal').hidden=!cal; if(cal) grid(); $('shots').replaceChildren(...(cal||!mine.length?[]:its()).map((it,i)=>{ const c=pic(it,116,154), b=el('button',{ariaLabel:`Кадр ${i+1}`},c); if(S.tpl==='around'&&!i) b.append(el('i',{textContent:'центр'})); else if(it.kind==='video') b.append(el('i',{textContent:'видео'})); b.dataset.v=i; b.setAttribute('aria-pressed',i===sel); return b; })); $('shots').hidden=cal||!mine.length; }
+function strip(){ const cal=isCal(); $('cal').hidden=!cal; if(cal) grid(); $('shots').replaceChildren(...(cal||!mine.length?[]:its()).map((it,i)=>{ const c=pic(it,116,154), b=el('button',{ariaLabel:`Кадр ${i+1}`},c); if(it.kind==='video') b.append(el('i',{textContent:'видео'})); b.dataset.v=i; b.setAttribute('aria-pressed',i===sel); return b; })); $('shots').hidden=cal||!mine.length; }
 choose('shots',v=>show(+v===sel?-1:+v));
 function sync(redo=true){ const it=cur();
   for(const x of document.querySelectorAll('.sec')) x.classList.toggle('on',x.id===tab); for(const b of $('tabs').children) b.setAttribute('aria-selected',b.dataset.v===tab);
-  press($('rail'),S.tpl); press($('format'),S.format); press($('font'),look().font); press($('pal'),look().pal); press($('out'),S.out);
-  $('snow').setAttribute('aria-pressed',txt().snow&&S.out==='video'); $('sound').setAttribute('aria-pressed',S.sound);
-  { const w=txt(), q=words(); for(const id of ['title','final']){ const v=w[id]??q[id]; if($(id).value!==v) $(id).value=v; } }
+  press($('rail'),S.tpl); $('l-final').hidden=$('anim').hidden=$('font').hidden=false; if(isNote()) $('l-final').hidden=$('font').hidden=true; else $('anim').hidden=true; $('t-title').textContent=isNote()?'текст':'в начале'; $('title').maxLength=isNote()?220:60; $('title').rows=isNote()?6:2; $('anim').textContent=TPL[S.tpl].hand?'пишется от руки':'печатается'; press($('format'),S.format); press($('font'),look().font); pals(); press($('pal'),look().pal); press($('out'),S.out);
+  $('snow').setAttribute('aria-pressed',snowy()); $('anim').setAttribute('aria-pressed',S.anim); $('sound').setAttribute('aria-pressed',S.sound);
+  { const q=words(); for(const id of ['title','final']){ const v=q[id]; if($(id).value!==v) $(id).value=v; } }
   $('pick').textContent=mine.length?'добавить еще':'добавить фото и видео'; $('pick').hidden=mine.length>=TPL[S.tpl].max; $('prev').textContent=isCal()?'день раньше':'раньше'; $('next').textContent=isCal()?'день позже':'позже'; strip();
-  $('one').hidden=!it; $('one').style.display=it?'grid':'none'; if(it){ $('prev').disabled=isCal()?it.day===1:!sel; $('next').disabled=isCal()?it.day===T.month(S.year,S.month).days:sel===its().length-1; $('cap').value=it.text; $('l-cap').hidden=S.tpl!=='polaroid'; $('zoom').value=it.zoom*100; $('l-from').hidden=it.kind!=='video'||it.dur<2; $('l-from').style.display=$('l-from').hidden?'none':''; $('from').value=it.start/Math.max(.01,it.dur-1.5)*1000; }
+  $('one').hidden=!it; $('one').style.display=it?'grid':'none'; if(it){ $('prev').disabled=isCal()?it.day===1:!sel; $('next').disabled=isCal()?it.day===T.month(S.year,S.month).days:sel===its().length-1; $('zoom').value=it.zoom*100; $('l-from').hidden=it.kind!=='video'||it.dur<2; $('l-from').style.display=$('l-from').hidden?'none':''; $('from').value=it.start/Math.max(.01,it.dur-1.5)*1000; }
   const max=TPL[S.tpl].max; $('hint').textContent=it?'двигайте кадр пальцем или мышкой прямо на ролике':!mine.length?(isCal()?'нажмите на день или добавьте все сразу: снимки встанут на свои даты. ':`до ${max} штук. `)+'сейчас показаны примеры. файлы остаются на вашем устройстве и никуда не отправляются':mine.length>max?`в этом шаблоне видны первые ${max} кадров`:isCal()?'нажмите на кадр, чтобы сдвинуть или перенести на другой день':'нажмите на кадр, чтобы сдвинуть, увеличить или поменять порядок';
   $('h-out').textContent=S.out==='image'?'готовый кадр без движения. включите снег, и получится видео':'ролик до 20 секунд, в хорошем качестве. музыку удобнее наложить уже в соцсети';
   view.classList.toggle('grab',!!it); $('icon').setAttribute('d',playing&&S.out==='video'?ICON.pause:ICON.play); $('toggle').setAttribute('aria-label',playing?'Пауза':'Смотреть'); document.querySelector('.play').style.visibility=S.out==='image'?'hidden':'';
@@ -126,5 +127,5 @@ $('shut').onclick=()=>$('done').close(); $('done').addEventListener('close',()=>
 
 feedback(()=>`${TPL[S.tpl].name}, ${S.format==='story'?'сторис':'пост'}, кадров: ${mine.length}\n${navigator.userAgent}`,say);
 
-try{ await T.load(); demo=await Promise.all(Array.from({length:THEME.demo},(_,i)=>photo(`img/demo${i+1}.webp`,{text:THEME.captions[i]||'',day:THEME.days[i]}))); ready=true; $('wait').hidden=true; view.hidden=false; $('save').disabled=false; p=opts().plan; repaint(); size(); sync(); requestAnimationFrame(loop); }
+try{ await T.load(); demo=await Promise.all(Array.from({length:THEME.demo},(_,i)=>photo(`img/demo${i+1}.webp`,{day:THEME.days[i]}))); ready=true; $('wait').hidden=true; view.hidden=false; $('save').disabled=false; p=opts().plan; repaint(); size(); sync(); requestAnimationFrame(loop); }
 catch(e){ console.error(e); $('wait').textContent='не получилось открыть шаблоны. обновите страницу'; }

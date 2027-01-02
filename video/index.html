@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <title>Как прошел Новый год: видео для сторис и поста</title>
-<meta name="claude:search" content="Конструктор видео для сторис и постов: шесть анимированных шаблонов (елка, кадр в центре, папка, россыпь, полароиды, календарь месяца), свои фото и видео, надписи, шрифт, цвет, снег. Готовый ролик mp4 или картинка собираются прямо в браузере. Темная страница-редактор с крупным просмотром в центре.">
+<meta name="claude:search" content="Конструктор видео для сторис и постов: восемь анимированных шаблонов (марка, елка, архив бумаг, записка от руки, заметка айфона, конверт из кальки, вокруг, календарь месяца), свои фото и видео, надписи, шрифт, цвет, снег. Готовый ролик mp4 или картинка собираются прямо в браузере. Темная страница-редактор с крупным просмотром в центре.">
 <meta name="robots" content="noindex">
 <meta name="description" content="Выберите шаблон, добавьте свои фото и видео и скачайте готовый ролик для сторис или поста.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -11,11 +11,20 @@
 @font-face{font-family:"LR Sans";src:url(fonts/lrsans-Medium.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"LR Sans Cut";src:url(fonts/lrsans-CutMedium.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"LR Sans Semi";src:url(fonts/lrsans-SemiBold.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"ny-tall";src:url(fonts/lrsans-tallcutbold.woff2)}
+@font-face{font-family:"ny-tall";src:url(fonts/lrsans-tallcutmedium.woff2)}
 @font-face{font-family:"ny-a24";src:url(fonts/a24.woff2)}
 @font-face{font-family:"ny-roscha";src:url(fonts/roscha.woff2)}
 @font-face{font-family:"ny-chava";src:url(fonts/chava.woff2)}
-@font-face{font-family:"ny-playi";src:url(fonts/playfair-bolditalic.woff2)}
+@font-face{font-family:"ny-serif";src:url(fonts/playfair-normal-latin.woff2);unicode-range:U+0-2FF,U+2000-2FFF}
+@font-face{font-family:"ny-serif";src:url(fonts/playfair-normal-cyrillic.woff2);unicode-range:U+400-4FF}
+@font-face{font-family:"ny-italic";src:url(fonts/playfair-italic-latin.woff2);unicode-range:U+0-2FF,U+2000-2FFF}
+@font-face{font-family:"ny-italic";src:url(fonts/playfair-italic-cyrillic.woff2);unicode-range:U+400-4FF}
+@font-face{font-family:"ny-type";src:url(fonts/type.woff2)}
+@font-face{font-family:"ny-hand";src:url(fonts/denistina.woff2)}
+@font-face{font-family:"ny-inter";src:url(fonts/inter-latin-400-normal.woff2);unicode-range:U+0-2FF,U+2000-2FFF}
+@font-face{font-family:"ny-inter";src:url(fonts/inter-cyrillic-400-normal.woff2);unicode-range:U+400-4FF}
+@font-face{font-family:"ny-inter";font-weight:700;src:url(fonts/inter-latin-700-normal.woff2);unicode-range:U+0-2FF,U+2000-2FFF}
+@font-face{font-family:"ny-inter";font-weight:700;src:url(fonts/inter-cyrillic-700-normal.woff2);unicode-range:U+400-4FF}
 :root{color-scheme:dark;--k:#0D0D0D;--p:#1B1B1B;--l:#2A2A2A;--g:#F3F3F3;--m:#B4B4B4;--o:#FF5031;--top:56px;--e:16px}
 *{box-sizing:border-box;margin:0;min-width:0}
 body{background:var(--k);color:var(--g);font:400 16px/1.3 "LR Sans",-apple-system,Arial,sans-serif;letter-spacing:-.03em;font-synthesis:none;-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-text-size-adjust:100%}
@@ -64,9 +73,9 @@ html:has(.zoom[open]){overflow:hidden}
 .chips button{min-height:44px;padding:0 15px 2px;border-radius:99px;border:1.2px solid #555;transition:background .2s,border-color .2s}
 .chips [aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--k)}
 textarea,input[type=text]{display:block;width:100%;font:inherit;font-size:16px;line-height:1.25;letter-spacing:-.03em;color:var(--g);background:var(--l);border:0;border-radius:0;padding:12px 14px;resize:none}
-textarea::placeholder{color:#8a8a8a}
+textarea.words{line-height:1;letter-spacing:-.06em;font-size:19px;field-sizing:content;max-height:180px}textarea::placeholder{color:#8a8a8a}
 .lab{display:grid;gap:7px;color:var(--m);font-size:15px}
-.fonts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.fonts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 .fonts button{display:grid;justify-items:center;align-content:center;gap:5px;height:72px;background:var(--l);color:var(--m);font-size:12.5px;line-height:1;transition:background .2s}
 .fonts button b{font-size:24px;line-height:1;height:30px;display:grid;place-items:center;color:var(--g);letter-spacing:0;white-space:nowrap}
 .fonts [aria-pressed=true]{background:var(--g);color:var(--k)}.fonts [aria-pressed=true] b{color:var(--k)}
@@ -79,7 +88,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 #hue{--track:linear-gradient(90deg,#f0708f,#e88a3c,#c2a72e,#6bb55c,#27b6a5,#4a9ff0,#9b86f0,#d873c9,#f0708f)}
 .sw{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
 .sw button{aspect-ratio:1;border-radius:50%;position:relative;min-height:34px;border:1px solid rgb(255 255 255/.16)}
-.sw i{position:absolute;inset:27%;border-radius:50%}
+.sw button{display:flex;align-items:center;justify-content:center;gap:2px}.sw i{width:30%;aspect-ratio:1;border-radius:50%}
 .sw [aria-pressed=true]{outline:2px solid var(--g);outline-offset:2px}
 .own{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;padding:0 6px 0 14px;background:var(--l);text-align:left}
 .own i{width:64px;height:36px;border-radius:99px;border:1px solid rgb(255 255 255/.16)}
@@ -170,13 +179,14 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
    <div class="shots" id="shots" role="group" aria-label="Кадры по порядку"></div>
    <div id="one" hidden style="display:grid;gap:10px">
     <div class="acts"><button id="prev">раньше</button><button id="next">позже</button><button id="del">убрать</button></div>
-    <label class="lab" id="l-cap">подпись на снимке<input type="text" id="cap" maxlength="28" placeholder="без подписи"></label>
     <label class="range">крупнее<input type="range" id="zoom" min="100" max="300"></label>
     <label class="range" id="l-from">начало<input type="range" id="from" min="0" max="1000"></label></div>
    <p class="hint" id="hint"></p></section>
   <section class="sec" id="s-text" data-name="надпись"><h2>надпись</h2>
-   <label class="lab">в начале<input type="text" id="title" maxlength="48"></label>
-   <label class="lab">в конце<input type="text" id="final" maxlength="36"></label>
+   <label class="lab"><span id="t-title">в начале</span><textarea class="words" id="title" rows="2" maxlength="60"></textarea></label>
+   <label class="lab" id="l-final">в конце<textarea class="words" id="final" rows="2" maxlength="60"></textarea></label>
+   <div class="chips"><button id="anim">пишется от руки</button></div>
+   <p class="hint">новая строка: shift + enter или просто enter</p>
    <div class="fonts" id="font" role="group" aria-label="Шрифт"></div></section>
   <section class="sec" id="s-color" data-name="цвет"><h2>цвет</h2><div class="sw" id="pal" role="group" aria-label="Готовые сочетания"></div></section>
   <section class="sec" id="s-more" data-name="снег и звук"><h2>снег, звук, файл</h2>
@@ -205,5 +215,5 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
  <p class="hint" id="fb-note" role="status"></p><button class="cta" id="fb-send">отправить отзыв</button><a class="cta" id="fb-tg" target="_blank" rel="noopener">написать в telegram</a>
  <button class="shut" id="fb-shut" aria-label="Закрыть"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3.5 3.5 13 13M16.5 3.5l-13 13"/></svg></button></dialog>
 <div id="say" role="status"></div>
-<script type="module" src="app.js?v=1"></script>
+<script type="module" src="app.js?v=2"></script>
 </body></html>
